@@ -1,9 +1,9 @@
 {
   "schema_id": "apv2_public_repo_staging_manifest/v1",
   "repo_id": "APV2-GL-OpenWorld-Chinese",
-  "generated_at": "2026-06-14T23:38:36",
+  "generated_at": "2026-06-14T23:44:20",
   "file_count": 759,
-  "total_bytes": 36199844,
+  "total_bytes": 36204082,
   "items": [
     {
       "path": ".gitignore",
@@ -292,8 +292,8 @@
     },
     {
       "path": "docs/Release_APV2_NewsArticle_20260614.md",
-      "bytes": 6119,
-      "sha256": "1a224769f5d2f640dd65ee9f428275f52e0b4aa98f774ce9822b75d2eab29ab9"
+      "bytes": 6411,
+      "sha256": "84836ab3a03fc62887fa6a7d662e0387490d2bae07541ec22095f5639d21ac1d"
     },
     {
       "path": "education/__init__.py",
@@ -3627,8 +3627,8 @@
     },
     {
       "path": "memory/spacetime/transition_store.py",
-      "bytes": 12349,
-      "sha256": "eb501dc619acd3d47d6b632a9233e6a691263083bc3475fb6ca6c446c76f50f7"
+      "bytes": 12672,
+      "sha256": "541dca60a2728f5174f0e9c8490b69456ef9ff975e6a6e044817a2ec8eafccc2"
     },
     {
       "path": "memory/store/__init__.py",
@@ -3637,8 +3637,8 @@
     },
     {
       "path": "memory/store/memory_store.py",
-      "bytes": 318798,
-      "sha256": "a13f813af5c5b8418e0c7009f93885fd9be8404a65981efe5f4507c972e25f37"
+      "bytes": 322421,
+      "sha256": "216ee7cdd797c12222e958a8fb93c27cb15a8037a24a9c2745cb0bb78c558394"
     },
     {
       "path": "NOTICE.md",
