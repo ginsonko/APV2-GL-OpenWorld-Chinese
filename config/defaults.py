@@ -124,6 +124,11 @@ class MemoryConfig:
     relation_context_limit: int = 8192
     relation_score_weight: float = 0.68
     relation_focus_score_weight: float = 0.92
+    # Residual Bn recall deepens the search after an initial Bn match. It is
+    # useful for broad offline probes, but realtime dialogue can first accept a
+    # high-grasp primary Bn and only deepen when grasp is low.
+    residual_recall_deepen_grasp_threshold: float = 1.01
+    residual_recall_min_primary_rows: int = 1
     # Temporal applicability is a slow humanlike memory-age modulator. It does
     # not delete old memories and does not filter SA types; it only changes how
     # much current grasp an old all-SA snapshot receives before Bn/Cn energy
@@ -133,6 +138,7 @@ class MemoryConfig:
     temporal_tick_seconds: float = 0.1
     temporal_fatigue_window_ticks: int = 80
     temporal_fatigue_strength: float = 0.92
+    temporal_fatigue_recovery_exponent: float = 1.0
     temporal_recent_gain_window_ticks: int = 864_000
     temporal_recent_gain: float = 0.14
     temporal_long_half_life_ticks: int = 25_920_000
@@ -158,6 +164,8 @@ class AttentionConfig:
     attention_gain_weight: float = 0.8
     fatigue_weight: float = 0.5
     continuation_bias: float = 0.35
+    real_energy_weight: float = 0.0
+    virtual_energy_weight: float = 0.25
     focus_family_budget_enabled: bool = True
     focus_family_text_max: int = 4
     focus_family_vision_max: int = 3
