@@ -1,0 +1,3799 @@
+{
+  "schema_id": "apv2_public_repo_staging_manifest/v1",
+  "repo_id": "APV2-GL-OpenWorld-Chinese",
+  "generated_at": "2026-06-14T21:23:45",
+  "file_count": 758,
+  "total_bytes": 35953869,
+  "items": [
+    {
+      "path": ".gitignore",
+      "bytes": 200,
+      "sha256": "a1c810bd54125073354bbcdcfbc4314b761a933b1c9dac5537c9e76b51c144d9"
+    },
+    {
+      "path": "channels/__init__.py",
+      "bytes": 55,
+      "sha256": "928ce9d19da8a6ba92d572ceec1f21c6e8c5cff09aee0a799dd9d78a0f64ebec"
+    },
+    {
+      "path": "channels/cognitive_feelings/__init__.py",
+      "bytes": 73,
+      "sha256": "7ce431fe28125893ba1ae74c675d7f43cb2b38704a7bb04cd4193e7662545570"
+    },
+    {
+      "path": "channels/cognitive_feelings/channel.py",
+      "bytes": 25586,
+      "sha256": "52fe994e4e45c61b59a3354e92bd3dca9b9b44a3bf9f2d709851ec78356513be"
+    },
+    {
+      "path": "channels/expectation_pressure/__init__.py",
+      "bytes": 277,
+      "sha256": "10850ded7eee61439f0e81621898e89cc489cea4684e7d39ed7de0f05d51003c"
+    },
+    {
+      "path": "channels/expectation_pressure/anchor_verifier.py",
+      "bytes": 22664,
+      "sha256": "0422ba13bdf4d670c7e522ded924d1a3ddb9e194589e154eaca5c86ab180ef44"
+    },
+    {
+      "path": "channels/expectation_pressure/channel.py",
+      "bytes": 8963,
+      "sha256": "2cff510ccaca05ce4b62078ecdc17040c2ede85ec0e7874d0cc4d58d13952a6c"
+    },
+    {
+      "path": "channels/rhythm/__init__.py",
+      "bytes": 68,
+      "sha256": "831ff19cb4f59627c25b76511ff23fa45a2220d195617c70ac6cb27d6165083b"
+    },
+    {
+      "path": "channels/rhythm/channel.py",
+      "bytes": 9582,
+      "sha256": "4e73c62d4cfd480f053f83fe9e2f08bfc85a04ee61b048b0269fac0c4517b7e4"
+    },
+    {
+      "path": "channels/runtime_load.py",
+      "bytes": 10298,
+      "sha256": "f8768d28fa124cf9c5515b538bd5abc009ae6be6668e8bc04c6793aaaa930a95"
+    },
+    {
+      "path": "channels/task_feeling/__init__.py",
+      "bytes": 77,
+      "sha256": "0fb8616db90cd63216ea5dc97705000c5e5864686384d47740d0ebc82ead4b17"
+    },
+    {
+      "path": "channels/task_feeling/channel.py",
+      "bytes": 7579,
+      "sha256": "e86223f4dd469e097e176c263c4f1118935f914466e0b34b1665fefeb405d0dc"
+    },
+    {
+      "path": "channels/time/__init__.py",
+      "bytes": 44,
+      "sha256": "4ab83e40dd3bc20b0d2480e43604381a2c22fb87590158428e51a55853537ab6"
+    },
+    {
+      "path": "channels/time/channel.py",
+      "bytes": 8231,
+      "sha256": "3b66461e92531d4188f10eb73bb190cea6dff94299260e91086004a19b2693b4"
+    },
+    {
+      "path": "config/__init__.py",
+      "bytes": 147,
+      "sha256": "b38b5b2a296c9da97955c325baa45c23df50eedb3783e7e0da2132cf157c4942"
+    },
+    {
+      "path": "config/defaults.py",
+      "bytes": 19020,
+      "sha256": "2fa7de38dafa8dc6104fc35d4b7844b377411b623cbba21600066b86ddd376b7"
+    },
+    {
+      "path": "config/performance_profiles.py",
+      "bytes": 19929,
+      "sha256": "c35086179c215c3e289126c63b0752f405ffcfe136bb682c4673879fc5f32487"
+    },
+    {
+      "path": "config/persistence.py",
+      "bytes": 1764,
+      "sha256": "915c12d73882f5d99b75a6b518f0682d12a665931bd2a863bb56b72efaa245b1"
+    },
+    {
+      "path": "core/__init__.py",
+      "bytes": 72,
+      "sha256": "ff3500d87c187f970d0f47e5e89fcbaecf1ec033b80534fcec6b0ba4f5189584"
+    },
+    {
+      "path": "core/action/__init__.py",
+      "bytes": 934,
+      "sha256": "8f6f3d7f735d2820ec696830737dba775dbc920e5d72ed09f5ba86e71dec60cc"
+    },
+    {
+      "path": "core/action/consequence_evaluator.py",
+      "bytes": 19778,
+      "sha256": "bda08323fecaee71f3ac462fb7e713daa72dbb6a013a770d5a5f4c82d414a8a3"
+    },
+    {
+      "path": "core/action/control_effects.py",
+      "bytes": 31485,
+      "sha256": "4da975094e65db6951c35979f4ef4686726bb93ac723354b0cba06fd2b22bc0b"
+    },
+    {
+      "path": "core/action/focus_actuators.py",
+      "bytes": 13586,
+      "sha256": "f39d859169850274cc83dddbef4c10b9c8a922b603f9c08e09e30e3d47fd82f2"
+    },
+    {
+      "path": "core/action/outcome_memory.py",
+      "bytes": 11208,
+      "sha256": "73ba0293f909b35e58d390626baf43f26224853b1f899f6cdd2ccda6ff3c4ba4"
+    },
+    {
+      "path": "core/action/parameter_memory.py",
+      "bytes": 26864,
+      "sha256": "55e19b3aea429c8bc53bd10529843dcd5bd4b181f8b3f35ea9b70bcb8e70ded7"
+    },
+    {
+      "path": "core/action/planner.py",
+      "bytes": 351788,
+      "sha256": "9025275332d091324bae7c1ec29c3616c2d861788ee44f48d5dc43ff5a254f62"
+    },
+    {
+      "path": "core/action/registry.py",
+      "bytes": 14055,
+      "sha256": "b3d6c8b4e1afe26346f024af77479370ffc1852b55e8539be4d9a52083d94a08"
+    },
+    {
+      "path": "core/action/safety_gate.py",
+      "bytes": 13241,
+      "sha256": "794235d90ce208bcd1188f96d5bee83a4286fe906ea9d2d84449c7f38a9cddbc"
+    },
+    {
+      "path": "core/action/text_actuator.py",
+      "bytes": 60843,
+      "sha256": "1c05214e66c82e35cdce609521544d4f44bd909a3c6f9432ea44b90e40ccfaa2"
+    },
+    {
+      "path": "core/attention/__init__.py",
+      "bytes": 76,
+      "sha256": "28cba0135683420648adc20bf627a1b5cbeecc140823333a7b1de68945f6d592"
+    },
+    {
+      "path": "core/attention/selector.py",
+      "bytes": 14507,
+      "sha256": "bcdb90939495501c53a58275e55777a984b6f487a6f44fb64977ef379c19f547"
+    },
+    {
+      "path": "core/cognition/__init__.py",
+      "bytes": 65,
+      "sha256": "cfe92ad493c9e53c745199ac70d41618879462b636233c47690926fc290fef8b"
+    },
+    {
+      "path": "core/cognition/sa_registry.py",
+      "bytes": 6584,
+      "sha256": "fe19f31a4b0c8697253cd8bc05dfdda9eb123bcce90dfed91ab40679b7ce2618"
+    },
+    {
+      "path": "core/emotion/__init__.py",
+      "bytes": 291,
+      "sha256": "965112e6e3ee8950064c5fde0f79e547f865117f93f63f60836f42a235b83ebc"
+    },
+    {
+      "path": "core/emotion/emotion_modulator.py",
+      "bytes": 10780,
+      "sha256": "a78f3ac8f6184118d119a5c429bec5c1ff6af72e37c55640715e17731f341b61"
+    },
+    {
+      "path": "core/emotion/emotion_state.py",
+      "bytes": 5558,
+      "sha256": "7c854e22a7a92b338c4b4089ae74740fdde7222e44b9a4175ecfb0230518b230"
+    },
+    {
+      "path": "core/innate/__init__.py",
+      "bytes": 153,
+      "sha256": "2ecfea3552b29bf6e56c034da7a6f811d21f126b2203b35886b9ac226f606545"
+    },
+    {
+      "path": "core/innate/default_rules.py",
+      "bytes": 17131,
+      "sha256": "156b6842a3e1ab390ff0786200ccf082b032f2717dee9a1aa790c945cf59a00f"
+    },
+    {
+      "path": "core/innate/engine.py",
+      "bytes": 49650,
+      "sha256": "98d1ded99f30a51eeaace8636e6c386ada0dd0bec34e5235bcc46b11559abade"
+    },
+    {
+      "path": "core/learning/__init__.py",
+      "bytes": 240,
+      "sha256": "58911698451c76504a7d4257467d5ddf1e539dec6793fdd467993cd6cd636c8f"
+    },
+    {
+      "path": "core/learning/event_builder.py",
+      "bytes": 126,
+      "sha256": "facb19b409a2006212bd034370451a4193889094485dedb1c9fcf68a23de8420"
+    },
+    {
+      "path": "core/learning/innate_event_router.py",
+      "bytes": 7974,
+      "sha256": "4f9775af1cec4a0d428c6cb759e3024d3847f7b3aca8e931a98a7811fbc99706"
+    },
+    {
+      "path": "core/release_identity.py",
+      "bytes": 1271,
+      "sha256": "290d56f4c3c0e37744fe91b382d559110d45983544d2a220943ab69ff2436c82"
+    },
+    {
+      "path": "core/runtime/__init__.py",
+      "bytes": 64,
+      "sha256": "30bc865a8f793900bf637f23febefc46458d27d0c6b808fd8f8b75b603b9f1f5"
+    },
+    {
+      "path": "core/runtime/budget_controller.py",
+      "bytes": 11833,
+      "sha256": "ea825dcf02901860ee025df97d39015810b6f309e3a8ec6f0d56a553fa0c6789"
+    },
+    {
+      "path": "core/runtime/engine.py",
+      "bytes": 343049,
+      "sha256": "954528f12a04b3690a039d19dd2c744bab36325dd1a0def44521a1c81cf23aa1"
+    },
+    {
+      "path": "core/state_pool/__init__.py",
+      "bytes": 106,
+      "sha256": "541f47387fdabaef71fc7d9cb73c9f92fe2e3810bf358dc87537385f3f9d2155"
+    },
+    {
+      "path": "core/state_pool/energy_updater.py",
+      "bytes": 6154,
+      "sha256": "96fb7269932a220c404a54a21268bca0b76b7713733451bc8455d63b917de6b7"
+    },
+    {
+      "path": "core/state_pool/energy_view.py",
+      "bytes": 11430,
+      "sha256": "faffb020c95c32e2f39c28a1792d311dde1ea786ac5f3b5187f19176dfd7c510"
+    },
+    {
+      "path": "core/state_pool/residual_tracker.py",
+      "bytes": 7405,
+      "sha256": "aa3ac6fdd027ed569931576c3e44a535e0d84faf93b105d55e8a06829932670d"
+    },
+    {
+      "path": "core/state_pool/state_pool.py",
+      "bytes": 82980,
+      "sha256": "ffa35f03dd82e615cac83dbce7bac1e676f794c0fa2e4daaaaffa66306ef07ae"
+    },
+    {
+      "path": "core/tuner/__init__.py",
+      "bytes": 122,
+      "sha256": "186e92101c5378f41c339e065c2613354ded05ee80026278f62818adf34bf3ff"
+    },
+    {
+      "path": "core/tuner/adaptive_tuner.py",
+      "bytes": 23209,
+      "sha256": "2a6ab3fb8122c7e0a41f93bd16694b7c528c325d7ff7afdba46a2c8b48223615"
+    },
+    {
+      "path": "docs/APV21_GL_Learning_Protocol_Formal_zh_20260610.md",
+      "bytes": 18847,
+      "sha256": "b00e027a3e17e2de866e6ae5ce991b5c36504610de8f9ce4c6a14497f0562009"
+    },
+    {
+      "path": "docs/ColdSave_APV21_LanguageLearning_ImitationSuccessorAggregation_20260609.md",
+      "bytes": 23198,
+      "sha256": "69e8b54c75b8f40c143cf41a269192a3fb50348aa0a76ef46371acdc2d999020"
+    },
+    {
+      "path": "docs/Release_APV2_FinalPaper_20260614.md",
+      "bytes": 18143,
+      "sha256": "231eece9535470f234d0454b3623540b007554c55d89f19a9d263da664b6d28e"
+    },
+    {
+      "path": "docs/Release_APV2_NewsArticle_20260614.md",
+      "bytes": 5299,
+      "sha256": "68795e9e790ae9d58e1d37f8d8f76bba77d3dd6ed28997e5c0ceb67deab6d348"
+    },
+    {
+      "path": "education/__init__.py",
+      "bytes": 1092,
+      "sha256": "16ce98371ba4be9863de1178199e84ac729f51eb7014d0e0321e1be366256d78"
+    },
+    {
+      "path": "education/fake_llm_teacher.py",
+      "bytes": 16024,
+      "sha256": "aaae29d2be566844bd3d9f9d7ff575abd60ad5375b3829b6193bc24eb9b41e5b"
+    },
+    {
+      "path": "education/intervention.py",
+      "bytes": 10038,
+      "sha256": "1ac1e0d04145d6ce425273dd47b6471d979047fedef14af575b02a778eb52dc0"
+    },
+    {
+      "path": "education/llm_teacher.py",
+      "bytes": 12215,
+      "sha256": "803f2da7022497d04d344e8ba5c090fcc42f1453ecfa82c2299940545d29ac53"
+    },
+    {
+      "path": "education/skill_protocol_v2.py",
+      "bytes": 26425,
+      "sha256": "fa2bf436c4c9b2c7da706c5bf483cbbf30da8c36b7dcfd26ab14cab29ff03ea4"
+    },
+    {
+      "path": "education/skill_scaffold.py",
+      "bytes": 17848,
+      "sha256": "459299b948ffcfbc1289c9dae52a0181bae2a473953acb726ff4e0af2c2d4f75"
+    },
+    {
+      "path": "EDUCATION_PROTOCOL.md",
+      "bytes": 40477,
+      "sha256": "aefb5930b37a939aacc963b06aba589d0ee975a4eb2cccc094806d914c3e8627"
+    },
+    {
+      "path": "experiments/apv22_core_loop_acceptance.py",
+      "bytes": 19245,
+      "sha256": "ad79e92a9ec6c020611a79f63c88c67864d60531bba7175fb58c65730c08eb0d"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/ap_learned_skill_registry.json",
+      "bytes": 22026,
+      "sha256": "9300926ed722c1d3ca55f94adadbe3306b6406a1bfea6a92d03dd5a0a43cfd78"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/AP_LearnedSkillRegistry_Report_20260603.md",
+      "bytes": 9048,
+      "sha256": "ac2c919e72d92d14690b8d357c6d57cbe4822d3c4024de77607e7429b5a2615d"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/packages/countloop0_object_quantity_experience_package.json",
+      "bytes": 4887,
+      "sha256": "683162379967a9134dd2d4c0d65820e0cb7e5201580437435c8dbf1262229cad"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/packages/elementary_math_nosolver0_skill_package.json",
+      "bytes": 16013,
+      "sha256": "20ab0811d11ceb450b4d58a7d381fd6e78441f6bd3a0a1f7fecfdf0e7741be2c"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/packages/elementary_math_nosolver1_skill_package.json",
+      "bytes": 23224,
+      "sha256": "9ffd9a69721cbfe5dbe257053152a04c25884072498dab60b957c6a13ab5cbd0"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/packages/elementary_math_nosolver2_skill_package.json",
+      "bytes": 28818,
+      "sha256": "e89f04741b7f99ce0a7ab49485597751b33432e57d1b395e0923ef0571d58823"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/packages/elementary_math_nosolver3_skill_package.json",
+      "bytes": 271646,
+      "sha256": "f4a3640ae409cb7b6564630e60241ef327a66599d3f7e2fe1a4e5a4366540f92"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/packages/elementary_math_nosolver4_skill_package.json",
+      "bytes": 240620,
+      "sha256": "5a65faf2228b90a531da1a135faff55109a9657e465cb8294af4ab0e81436487"
+    },
+    {
+      "path": "GL_TaskBuilder/ap_core_skill_registry_reference/packages/math_fullchain1_skill_package.json",
+      "bytes": 45517,
+      "sha256": "4b978fc704af720e7e7069bc942c7a73095c71b82e21c4b4e1b1c66aa38f345f"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/en-US_21d7d3e2a73601c0.mp3",
+      "bytes": 6336,
+      "sha256": "0236385aeb6d23b6c54b9639182caa393f7a1a1ab925184f9ab840e2ce607993"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/en-US_71c84e5eb62c0202.mp3",
+      "bytes": 5952,
+      "sha256": "d6422402e5881254d9becf16a09ba33b0c62029ecb2d5b2f489c15379567e1bc"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/en-US_b0d6b868b825127b.mp3",
+      "bytes": 5952,
+      "sha256": "397747415b2064b5b8304b1d3e213699cae2d7089790251c8c85425bfbfd489c"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/en-US_b3e91b34a40b0bca.mp3",
+      "bytes": 5952,
+      "sha256": "4f0dd7a4c523811b92c4c86a798d74e943e1426a10d8e456f555255d22360d6e"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/en-US_f5f91d7f781af7b4.mp3",
+      "bytes": 5568,
+      "sha256": "faf90782f63cf8e168fac41d9a5e8f92cc449c000977a2fbdecb562438cd7184"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/en-US_fff28f0c63aa37c0.mp3",
+      "bytes": 6912,
+      "sha256": "401f55a09d5bbb36aed6d31b65e3f7ce420a3f0d96fa63f0863e2ea990437362"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_002b78acc998dea6.mp3",
+      "bytes": 6912,
+      "sha256": "a0bb1d0f671831490ddecadfe49c9e465b23fae2c2547f796370b43c41896849"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_006aa1f0ebb050c1.mp3",
+      "bytes": 8256,
+      "sha256": "346c782e1a471d248ec40796add3388d24d11a4e018a128df06dcbd59e36954b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_00ccc6f0e75c6996.mp3",
+      "bytes": 8640,
+      "sha256": "70039e19ee10dac0b3f6a7889a0fc90d662e577d12fa0afe0adf01a0f1aa1fce"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_05071372031008f8.mp3",
+      "bytes": 8640,
+      "sha256": "cb5a4027af9c6083577a141957bb1e4ba4359b858b287238e3f4bc938b71fd7a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_058471665f3fdeb4.mp3",
+      "bytes": 7680,
+      "sha256": "e3b864bdaed98b3b7810845ecfb4b61f979400389ba067e6405882182ddb8e5c"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_059a923fc0d4f2b3.mp3",
+      "bytes": 10368,
+      "sha256": "566c5f2e75e5f06687b76112581b89cbb199d4d0356813c888147167cbb64d4d"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_07e5277bcf33dd1d.mp3",
+      "bytes": 7104,
+      "sha256": "6245c2d61535ac8fa415b84e153f8a4706bcd97325c7828fab903d1e83ea6626"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_0a87e9f21ec0fb85.mp3",
+      "bytes": 6912,
+      "sha256": "3f11d4948f676e7563ea9aac1012a753363468b179453357e8de6db725075313"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_0baa2ea057d44d14.mp3",
+      "bytes": 7104,
+      "sha256": "817b4660ec98ed16b2a8f2c2695665df17133c696fd94ee8f6b8d2b2a4c7af5a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_13590f9216039f19.mp3",
+      "bytes": 12480,
+      "sha256": "1add67848d2473cff7203b04e91fea3ffe26782e5a1c3138a10c4c619f0d12f3"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_1549edc513950f93.mp3",
+      "bytes": 6720,
+      "sha256": "ec51c40f0d3163693169bb441fe06587b3c900466c31ece15bc8b6a291275c23"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_19e4bbe8a97a226e.mp3",
+      "bytes": 7104,
+      "sha256": "7f5e766b5c625f59165cca8c3388d7d174ce3b6a71d065ffeae9b719bd651ebe"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_1b286dbf12d054c9.mp3",
+      "bytes": 9216,
+      "sha256": "200294609c261c7bddc72770987ae7dcf9b31e4efbf8980ad3e7981d63724094"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_1d24bbdc1bc071c7.mp3",
+      "bytes": 9024,
+      "sha256": "3a7ac16b822a24d82d895e0a0e056264d9429cd8502a6b4b5a0cc0b9d4120cc8"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_1f343caaccccbd13.mp3",
+      "bytes": 6528,
+      "sha256": "84bd45c31b0a46bf417cf990d279664c003ece719dbf06eaa5cd499c69415315"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_2159d97381b8e67e.mp3",
+      "bytes": 11520,
+      "sha256": "332fde64f293795b5ab4412457cfccfd1744c2346052935a48334837b7890664"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_230205389f658f15.mp3",
+      "bytes": 6144,
+      "sha256": "b064605e8ce1b88c2b58e0cceac45d4cd2a6ff032efe3c5394660cbee4bdb112"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_2307c595d8f5f5b6.mp3",
+      "bytes": 11328,
+      "sha256": "9dd6024711b2192d7de797f5564d3d71541e18a7a7ed298a644a7a0fd3386efc"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_231a3400653bf404.mp3",
+      "bytes": 9984,
+      "sha256": "9d31d1136b2318c0844cee608955a9968d1892990b5fead6ecc9af06872c1998"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_23b2471ea2c9e0db.mp3",
+      "bytes": 9216,
+      "sha256": "7b46bd47ca1ab5b6a25776a67d69c5123dff0db820e3b4e5e19408eccd83227e"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_258a2b40e7d31928.mp3",
+      "bytes": 6912,
+      "sha256": "188565d5ba14f1b1477df7eca850ef20cd831ac4066ec85a6cb3ad6a7660e398"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_263de1bc8387abd7.mp3",
+      "bytes": 8256,
+      "sha256": "190716e13cd41ffb5d25a4b459eb74eccb25b8b9515cb35270192a79fce83e9c"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_2723ec8ffe4c1c1f.mp3",
+      "bytes": 13248,
+      "sha256": "fef040b4546a7ebc83329769a3908c8d398ff43a461b0bf7bde4ce72b16f8a34"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_28ff9ecde220d2a5.mp3",
+      "bytes": 6720,
+      "sha256": "57456bc07fb5414862d46db0b840fefbbebadd5dbf3db118c48680e2be2fdbad"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_2bc61460d4ff1986.mp3",
+      "bytes": 6336,
+      "sha256": "e98a800a08f1eb0b59ec136a1df782e0672ec5585ee18c437462bbeee825b02f"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_2c155f31f8f45ebe.mp3",
+      "bytes": 7104,
+      "sha256": "eb6a64cc13c47938c205597295f6455e790ba4867deda2af60a67d8e602e1a08"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_2c93482f1ce65f95.mp3",
+      "bytes": 14784,
+      "sha256": "0aaa2f4f3e860aa7acfcd60039c0aed9b7b0520cbd4093d2409107b2c86389bb"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_3010556230a8ab1b.mp3",
+      "bytes": 9408,
+      "sha256": "70f13f2ca652ff3a5dec458ba40426d335b9d19287d455be05838dd7aaf49f1b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_352b27ca702ee9f7.mp3",
+      "bytes": 6720,
+      "sha256": "65d8e63f6e1d5717c3b77783a60e9f8be2f1d2a4e86aa0d0b56c47deb4be36c9"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_3adc80ed12926624.mp3",
+      "bytes": 8448,
+      "sha256": "4f88d07426b9c2c8bd9570d00532a3b9827b2ed679accc4c9c271d8b4a9ed23d"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_3ae8c54825bec653.mp3",
+      "bytes": 8448,
+      "sha256": "451dfb16fd13d27a942a94ef822db4ef3a99a53254c1f2aa0d8afc2253881df4"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_3c5d2039cb9c3549.mp3",
+      "bytes": 7104,
+      "sha256": "0755e7a3abc92ed741106b77fe7dc413b9e04e47f157fa085d02ee418f8b0d17"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_3d6ec9907b735355.mp3",
+      "bytes": 17856,
+      "sha256": "9c7fc7412fe1e83a1456577a9ddc7752e8caaa61df96b095811f7e4ce79bc8c4"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_3f983d231a66c3a2.mp3",
+      "bytes": 6912,
+      "sha256": "2d187dc7911638d44246814c2ac951c21702687d80402ab797e4f6840071e232"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_46ac0596d083fe8e.mp3",
+      "bytes": 8064,
+      "sha256": "e588a4ff0dee5c566063d42869758b5da3f329e0e4fc23bde86043af599b74f4"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_47e5ec581f8bf5cc.mp3",
+      "bytes": 7680,
+      "sha256": "cea18476aed9003e1f97cb20d7e34f6cf7d1b85eada110a3672bbc7d7a498362"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_484a4da740f78a07.mp3",
+      "bytes": 6528,
+      "sha256": "7254cf0749a7b03208a8d37477b46c3f5d506c37fd9073bab76138063d64c3db"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_4bd26e07cfbbdbaa.mp3",
+      "bytes": 7488,
+      "sha256": "18c9b1858d9dd69f4dc41e4f720e0f899184a15284c9e29d900bfc4ed17706c0"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_4f45b662aef96b3e.mp3",
+      "bytes": 9024,
+      "sha256": "92b51d135d745bad4f2869b889d31065bcb4a1ab24cea672557dadfc0703a5a4"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_4fc38e3504718823.mp3",
+      "bytes": 9216,
+      "sha256": "6b1f1d1ec3d1ee6cfa21f74ed9b4f16be15efce706cc423062e6d30fc435a504"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_53b11badde12580d.mp3",
+      "bytes": 8256,
+      "sha256": "9d755511846ce8d2b6adf60764888d4ce4234f5ceca2bece2730d786ec229921"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_5690df0acf4747fc.mp3",
+      "bytes": 9024,
+      "sha256": "348e5980b32223177d0a7b9fb0175ca5dfde316caf3ab1ec28e645f47690832c"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_57200e5c972efad0.mp3",
+      "bytes": 7680,
+      "sha256": "407ca73a848ece1c394acd3a2230ab461829b4da4ed09299eaf52d14b970276a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_59f9a664244ee8bb.mp3",
+      "bytes": 9024,
+      "sha256": "899bd292c9ebf12bc7927473796a6c199a8824531d7432b3c5541ff019f0d349"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_5a606690fae7b4ed.mp3",
+      "bytes": 8640,
+      "sha256": "80e09055a1d697bd0d4bb856ed506c373731647a3ce401653d21ec36006cb02d"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_5b188508b470c96c.mp3",
+      "bytes": 6528,
+      "sha256": "2ab3cc1372922df399d791bbd38527a8dc5729f9bb860824d172203e78c829a4"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_5bb2b3bfd5d6fb38.mp3",
+      "bytes": 8640,
+      "sha256": "f554858972bf5c2d424152f8aaf5ee3e6f10f6a5d860a494ca41ae855749fc87"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_5e4532ef7cdbba29.mp3",
+      "bytes": 13056,
+      "sha256": "35d47c61939fe8f8c0d08844a9479ea7c82766334922e7b0e530ce6f9f61cd00"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_606f15321bc7c87e.mp3",
+      "bytes": 9024,
+      "sha256": "8b78726b698ca003831a0787bb516d59d7c57cf3732049c46cda4ac3f1aadd40"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_623d277a0f275497.mp3",
+      "bytes": 16512,
+      "sha256": "9ca913b479db3acedad6f0f91315e0f2416d0a4de279a0d95ed7102acf89d836"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_66137d6b74a45457.mp3",
+      "bytes": 12288,
+      "sha256": "2e6d30b0f8d33f483e6dede9a0b76847adfd269152025f922afc45d3d6b9fbff"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_67a5e4803700e488.mp3",
+      "bytes": 6528,
+      "sha256": "6e7068391b252a10b65a29d1307bd4d54817e058d4fe8b1beb2b70d91f1a28bb"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_6bd93fb6273ea18a.mp3",
+      "bytes": 7104,
+      "sha256": "f7c4c6f18c418d1644f86bd658ef6619eed241c323e0322fa2f5ec81d4aaca05"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_6c5eed62fce65737.mp3",
+      "bytes": 6720,
+      "sha256": "9f85c422dc98faa889172993e756e15a107b961392a033bddea9a8022a1cd924"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_6ca3a47e29884563.mp3",
+      "bytes": 13440,
+      "sha256": "138fefbd600ffbf76eba64f5a47965c26a8b5ab0f8106b18b337e3b8fed694b5"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_6d9dd764459058d1.mp3",
+      "bytes": 8448,
+      "sha256": "d6aaa724dac50ecc15deacbcbdc9beadd873c1d6847db8036d95fd8cf61ec3d0"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_6f24f9711b1963ea.mp3",
+      "bytes": 4992,
+      "sha256": "3aa3e9c25148035904ff545e097968326899d2f26deff520e231fcc0a1c9852b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_7007e54c5a2289d8.mp3",
+      "bytes": 7872,
+      "sha256": "1540f5a8cd756940fc81bea9dc35288455e07a6748da7f23a18893f7c32b6d46"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_701c560e6326fb23.mp3",
+      "bytes": 6336,
+      "sha256": "2d7cf3124ea906a3f3a449ec635dfbee7961838b473dee7452ea4dac9111ff26"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_7396c52902dda5e7.mp3",
+      "bytes": 7488,
+      "sha256": "ba079ae3f0f1eb1090c20a8f2edae985fd502a94967c5b2a723284e20800f47d"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_743b72116b8e7720.mp3",
+      "bytes": 6336,
+      "sha256": "70274a7ca147da86b3c75244c75b7410a63580aa4904f981f2729fa199fcc479"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_75578aba04196ecc.mp3",
+      "bytes": 16128,
+      "sha256": "2ab7312fc89c47e740e269c5c127717da5908fa15dbd2ac09201b795a0146a89"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_757c9811efae68f7.mp3",
+      "bytes": 12288,
+      "sha256": "327e608bddfc675de9f568f3b61f31a4ed777816e7955b62c7185e00caed4e86"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_75a23c5908d9a8db.mp3",
+      "bytes": 7104,
+      "sha256": "0ce2291bc0c7eab994d2121c51203884e2bb0304ff77a717042cd7f60a8463b9"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_75b037e89925e284.mp3",
+      "bytes": 8640,
+      "sha256": "05e04e91f17706acdb992d0a181b969ac2a9d45b6d2b570b3b19c9acf5737336"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_7732fee19eb8d132.mp3",
+      "bytes": 8064,
+      "sha256": "f9096b703cd57c0ff24c8b124fec55055dc202877a2af329ebdf02ea5543e48f"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_789a97f7e17c21bd.mp3",
+      "bytes": 8448,
+      "sha256": "6976ae89f2d27145d8a25d28b96f427d71169f7c09db4565096add4e23bcb5de"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_7aa4870a9f0ccb5e.mp3",
+      "bytes": 7104,
+      "sha256": "41d43de4e06735f5a6875c4b5afa704691d62a8363eab86d5ac5cebbee7767eb"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_7aae1df8a665f117.mp3",
+      "bytes": 7488,
+      "sha256": "33120ec384efbc1fd2d70a9a27a52451839ba01a4833d3fbbf0ea79e1b58a6ce"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_814b223819e2dd68.mp3",
+      "bytes": 7872,
+      "sha256": "0776e3418f958d8a92b244d8ca5e7741be1e6c0b5c3048bf9099faee313f4785"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_830949cb6a7bbb92.mp3",
+      "bytes": 6528,
+      "sha256": "6cf40d234dbbd7b785765caf6c470c2d77012993ec8001df88cfb3acb2e23c39"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_832e271ecb010a14.mp3",
+      "bytes": 9600,
+      "sha256": "8952014ae3a1e895933642d69aae1c8e85cff095f2666c54eed81006627b425f"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_84f251412ac9d6ea.mp3",
+      "bytes": 8640,
+      "sha256": "d9711834a55e20cc115dccb3a0c79461f536eab72af955dad44ff5c8bbbe6527"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_85cadb1e4c82e521.mp3",
+      "bytes": 8064,
+      "sha256": "32de3e973783f9e9f641a1d0198bfd8ac2421c270d5faa8220ddf196d9a44db6"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_860df10390ade861.mp3",
+      "bytes": 6528,
+      "sha256": "fdce39cbbcd3b396266b99b3ea708bb7a06812139898ea13a2d069eb4b88d649"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_87400a1e86116ea0.mp3",
+      "bytes": 8064,
+      "sha256": "6432562a5bb0fbdfebd4da791c8f86c224101c8394f8a106a6f566f420d01341"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_8774a63feeb846c4.mp3",
+      "bytes": 7296,
+      "sha256": "1e1bf64d3b1f98956b831a8dace6ca088c4b3a500219f71d3fad150a0dce7325"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_87b371e6346c177f.mp3",
+      "bytes": 9216,
+      "sha256": "9e4455258a6e86f840259d59321e6bba1d762caac30b6b2bdd8fbbb35750e92d"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_8d8b46d2613183b8.mp3",
+      "bytes": 6144,
+      "sha256": "af85738f228196d68372ccbc8905200fb3726d4c6175b567a365bcbea33b8f7a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_8e44e89aff57753b.mp3",
+      "bytes": 8640,
+      "sha256": "378f3c26b20d1895d7316a580f77182cc9309c685e7d31d1abb62096cef4695a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_929c4c3ff46700df.mp3",
+      "bytes": 8064,
+      "sha256": "d1cb2e9caa37fa2d39e0b1b371bb31da26360779c3ffb910f3c3169f5a50828e"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_92dacd5d72b6424f.mp3",
+      "bytes": 9216,
+      "sha256": "120855acc9b84021972447258de496cb91ecf52735c50d5b7e06baa6de4375be"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_94b1308a8b138adf.mp3",
+      "bytes": 6528,
+      "sha256": "07ff8ad2e929e066a57103a5422177fb875bdc4cdbe111a1a22d2d4b9ea2a362"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_966c07733d388d6b.mp3",
+      "bytes": 6912,
+      "sha256": "323d789f0cf9c21725fd1db70e2faf05218edd1e79f7d8f2ae61ee2ee63d7bf9"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_975c8973f9ad13b7.mp3",
+      "bytes": 6720,
+      "sha256": "bd3182a7896e98cf5a73c3dca1247e84ff5f382821de6eb76eb9b549e1db44cd"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_9822d2e725f54e05.mp3",
+      "bytes": 6912,
+      "sha256": "76a27b5a3eaf646f7b4fd88647a8ecd0f6ba1686af19fe0085bd0a83469368f0"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_994737aa543fea37.mp3",
+      "bytes": 6144,
+      "sha256": "6b35fd8bd4d2f3e507bf939d7d37f2b714683e152326ee70655e220d366ca111"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_9a1fa298c0c12708.mp3",
+      "bytes": 7296,
+      "sha256": "6cfb9915f5a7f14adac8a728d1b077ba95be4aef2ac2abc1394c7d92b75cd79c"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_9a5ba23e690b277c.mp3",
+      "bytes": 9408,
+      "sha256": "c51aca6b6b767ddbbb7aca675ade085f4988efa577212842de24df52744866a5"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_9ca3fac082a7e139.mp3",
+      "bytes": 7680,
+      "sha256": "2001847f045565094abd11a307bfad2f45056b632f13fa78466f39fbc21bae10"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_9e1ec9525c9693e2.mp3",
+      "bytes": 6912,
+      "sha256": "a3bd46439ef48da502f3cf86ce5130d53849cb853ba26fdd5595e7f2e02911ad"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_9e23218ad2111fb2.mp3",
+      "bytes": 14208,
+      "sha256": "4bb0da73701d965813a1ac80171c00e3ded35d5671e096c22fdcdfb3d68c0729"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_9ebb032fa245e741.mp3",
+      "bytes": 8832,
+      "sha256": "46c63bd5bbe0d28d089fa01f0b83e3598d348a49a6c0eee2c25c7192597bbd6b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_a096039b1aac9105.mp3",
+      "bytes": 6912,
+      "sha256": "e1355e0c584bfd8dd760045f65b7a66e330b17b4a0122f21f4d56b06cf965f2f"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_a0a5d84ce1b968da.mp3",
+      "bytes": 6720,
+      "sha256": "04edab6b02855a580b3bbe67c968518077cba98650020d413cfe9891b185c995"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_a4ae96cfae8f949a.mp3",
+      "bytes": 7296,
+      "sha256": "a710a855bb5c2cbb6a40a1abb9dbf6a13133142dd19d001a0e8a09fa8a8a6ddb"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_a92c5995d5b18ffb.mp3",
+      "bytes": 6336,
+      "sha256": "dc69dee26dd09119659bb8ca1be204243d5102cd083bde18c0f5c43de8519164"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_aa37196dffae0624.mp3",
+      "bytes": 6144,
+      "sha256": "9344e80a68a015ea423f2035f552395e642fbecc600c3b89b0ed8a0011a6f2cd"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_ad1e5210cf2f781c.mp3",
+      "bytes": 5952,
+      "sha256": "fa9501c786e849ffb8ba866cb041a85312c22a53d8829f60403d0adcce4d73e2"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_af47ada3d600f812.mp3",
+      "bytes": 8064,
+      "sha256": "59d422b5de99469c0f4dab7b94b0b3ced15ec8b9447c8b60ab0b6d208deac620"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_b0cd89dcb3cf1fdf.mp3",
+      "bytes": 9408,
+      "sha256": "aa6e6e76e791898b49af49933da800ef74b77ff6b2a123c91c2fbccbd063ecc8"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_b10f0340658537d4.mp3",
+      "bytes": 8832,
+      "sha256": "69195a694af49727e47cba56d73fb4e4da811ac787e6424fac5efdcf2a9a62f8"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_b158b52389a435bf.mp3",
+      "bytes": 6720,
+      "sha256": "1e0835c7d5bc7bd506cb42f88eba41351b81482c49c7bc3407db0296830be2e5"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_b62de48b404b22b2.mp3",
+      "bytes": 14400,
+      "sha256": "a7a492a8fe01d5ad15798daa65af819a5d77c8c53f1241ba6f895bd5511a8a5a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_b71e3bbeb9dd5b34.mp3",
+      "bytes": 11904,
+      "sha256": "8d6ddf6c2978b5ba3f0477f31249cc1ce0f1351c1f0a6539e2a1f844a91deb74"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_bcdb34f6fef6a8ba.mp3",
+      "bytes": 8256,
+      "sha256": "e0c3d051b3e479c61bfda2b9b26a6c586ff3e2a80992e3c9632a924816c3708b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c1b326d6f09d3701.mp3",
+      "bytes": 7104,
+      "sha256": "8015fcbe669b1dd8b651644b7340d60a434737e9cbf0f09e990dcb959855e5bd"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c24d5590459fe34b.mp3",
+      "bytes": 9024,
+      "sha256": "99647c075787e091b9d95f89b95ee9c1561a6cbae568b77df2afde1bc00ec7c5"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c31b55614c40a6f3.mp3",
+      "bytes": 7104,
+      "sha256": "d096438b9037cbcad29edf4f09473796b624f848f5051ad590a20e1775c273ef"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c348b4565b0d248e.mp3",
+      "bytes": 11136,
+      "sha256": "f03a9ed52c22f2f5bb0a6852b71b41af7564faf1c2c623b71c97b4313fc5afc5"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c5e89c83645298a4.mp3",
+      "bytes": 8832,
+      "sha256": "6b2d080f87d306e86d433556f2ea1ab33101f18b8aa17c9e2fee56a7ebfe1562"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c6de07a3293d675d.mp3",
+      "bytes": 8064,
+      "sha256": "850229c997bf7d99ed40e26d58add1ac3c0c15f7253d6db6d550df5f3be8688e"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c7e46e9a6ddfb16b.mp3",
+      "bytes": 11136,
+      "sha256": "71a85412a2fe05aa5abd67cce63666e9b5c19215db351149214a5f24017c9b97"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_c9a6b08de0f0929e.mp3",
+      "bytes": 6336,
+      "sha256": "da6942c4030feb8786e8822f537ced2dc3bc508f530cec6cbd9ad6383602da45"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_ca9eff815fbdd8c9.mp3",
+      "bytes": 18624,
+      "sha256": "f8d790ba10537a0730f4463ddfa6013f3ca7c40c9f8cd0b1bbdfaa619641b399"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_cbd88bce38bba365.mp3",
+      "bytes": 7296,
+      "sha256": "3a5b0ebbb856626c34c04ce58219aa563d5787e2460cea41d80219848a749708"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_ced4424d8e6b06df.mp3",
+      "bytes": 8832,
+      "sha256": "5ae66a56a8cd3ea5dc18a9c5a10e80b2282a9773712cd9d86e79a44fad67197c"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_d05af7dc5b737059.mp3",
+      "bytes": 6336,
+      "sha256": "631beeb7535ac8b7cc0b0c284c5037b5789bdc1477e70a54b8623d8a04061d58"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_d0c1b6ec6ec30adf.mp3",
+      "bytes": 14016,
+      "sha256": "fb2306b5d139b78ee852d5f104cbe3a2ea8e8a7af4d73cf10e2f3bc97824e9a3"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_d157e74908ccbe8b.mp3",
+      "bytes": 7296,
+      "sha256": "857da019c118ad065a75bb7ef038b555cf152ce1cd6734e9c9ce2b6db067e31e"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_d1a6bae9ce9441d2.mp3",
+      "bytes": 8640,
+      "sha256": "e1d0f96b6725ab3259f4aab13349d7b226ab18fe36437481f47f39995dc82e4a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_d49961d719512056.mp3",
+      "bytes": 6912,
+      "sha256": "cb2cfcade635ce2cd5018bef802b586e3562d267c1d7724e25b6992b7924051b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_d519880e80c3418b.mp3",
+      "bytes": 9024,
+      "sha256": "fea0a99e6bcd1819c26027a6e08e6d1da400bcef2e7ac939748c33bc99879e8e"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_e3a7ae1a86385ff8.mp3",
+      "bytes": 6528,
+      "sha256": "59b42fc0209a6ce1467250ffa6050b5d1f034a1452344f29b9c44b63de8e1fe4"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_e4a0e42900d6cde5.mp3",
+      "bytes": 6528,
+      "sha256": "ddef0e8dbb227d8f26f02233b11c126fd444d6ced786d1e7f53e9567729b8102"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_e4c11741766eb55d.mp3",
+      "bytes": 7296,
+      "sha256": "1762f0126c5a433088c4ba03ea704844219b1f444818ecf6bb84d5a04a7b2c14"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_e4dfb8fa601b89ad.mp3",
+      "bytes": 9216,
+      "sha256": "074d56b6d8c6d8be618a8b5642bcf7242de3b8e684551ba92ac64c3c2b08b38b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_e4ee58787ce976f7.mp3",
+      "bytes": 7488,
+      "sha256": "60fa98365ebe923aff110628cce771b417a90f61126387edf4cd19bef4bfe864"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_ea9ed66629ae940d.mp3",
+      "bytes": 9024,
+      "sha256": "6481e2aeddf63074ad5c9384a23757fa451d79e4fcf686d5d4e331795f5dbe66"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_ec8ea28d86ef274c.mp3",
+      "bytes": 14208,
+      "sha256": "13bc3f122585fdbd4406f4e1bf09cccfd1b8c14133be452ac62edde96ad6c3bd"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_ed8d6d1977e9ffd4.mp3",
+      "bytes": 7296,
+      "sha256": "5063e8eb86315d6ad3a03ac5bc3e5c7962aa2a9ab47def44d6377d539db08e7a"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_f146c6d400493482.mp3",
+      "bytes": 6720,
+      "sha256": "790cc3a2bb073f4d95ca68fe5af8c246642d1f8371393aa39fa5498747f480f1"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_f2032a830e7ee548.mp3",
+      "bytes": 9408,
+      "sha256": "dd8fee69527c3b6f88cc568e6e38714c1fd76c30e8ad38a95b2a0a62892c1b9b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_f30dc6116092d69b.mp3",
+      "bytes": 6336,
+      "sha256": "a612898f172eb6c821310feadbf2461bd38b89f05ca583949bec8097688cfc66"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_f56cdb16a3e6cc65.mp3",
+      "bytes": 11520,
+      "sha256": "90f6c235e30b198d858ddb79dbf1786d776a377daff3b111ea9f766eeb697030"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_f73defff7a00ec84.mp3",
+      "bytes": 8448,
+      "sha256": "80662bb6d7492371d5df7ac2e6e72b41b2f7d80407c76a74e438bf55f9a353a2"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_f87db26a75bf79b2.mp3",
+      "bytes": 6144,
+      "sha256": "ede0948c502c6aa20a8c56c57ee304ed382477baa48a8f200bf1e9dce26cb05b"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_fa6cafe2a7cd1c5f.mp3",
+      "bytes": 8256,
+      "sha256": "4a3aeada734ded5be88a535585126dc1d64922475957412fd1049d7db9c7e115"
+    },
+    {
+      "path": "GL_TaskBuilder/assets/tts_pronunciation_cache/zh-CN_fe785eda3ee02c56.mp3",
+      "bytes": 7488,
+      "sha256": "91cbb1ddea323f4ce6cca121cdaefb13cad571bd4eeb491a01edac6a094ae967"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/__init__.py",
+      "bytes": 43,
+      "sha256": "a94680a7d6d3b0bb5b56137dab300588493a9e6031268204feb735ff9723a3d7"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/free_dialogue_fresh300_training.py",
+      "bytes": 57602,
+      "sha256": "bff31dd752dc5f2f2df96c3f7ed1b5d58e19f5c31a998e282c7ba25dac770118"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/integrate_gl_successful_skills.py",
+      "bytes": 113826,
+      "sha256": "0e32a98e7725d281545e42d890fdc2fe4ed4691d00210795f150193d7de7e506"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/prefix_binding_narrow_probe.py",
+      "bytes": 13540,
+      "sha256": "b9e96ac14da3949b13e1c9a68cb50fe8518130b1762a0f13b6323b9bfe3abaf4"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/reports/free_dialogue_lab_report.json",
+      "bytes": 33160,
+      "sha256": "f227f13f5a1f5fb4dcb7fa623588d5c780f1ba6752c95dca314073f3cab94f5e"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/reports/OpenWorld_FreeDialogueLab_Report.html",
+      "bytes": 3833,
+      "sha256": "e4b783aca5d7783d102f391f33b3b4df783e76b74d360b232cc7a353bc9fc8d8"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/seed_dialogue_skill_package.py",
+      "bytes": 24055,
+      "sha256": "ef127b29bee37b9080a71807feb144df8156d31a611b6a53b1d16c3fe973b9b8"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/seed_free_dialogue_memory.py",
+      "bytes": 37651,
+      "sha256": "f52d98f58158b612ef3ae3b816ca9e70f28b0636a66badc3be2476581ab0252c"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/server.py",
+      "bytes": 135008,
+      "sha256": "7f679444a3c0f6f4aae8017f4e8e730401e123fb28aebedbf0032f80b37c1372"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/short_term_slot_interoceptor_probe.py",
+      "bytes": 13412,
+      "sha256": "f9d1912a83e5e5e91f5dbbc7024eeec62b2e0b5b50451deb4b0402932a927c64"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/skill_recall_runtime_probe.py",
+      "bytes": 11392,
+      "sha256": "02c8376f6f6a20fef46a1e079c58199e0215df398902c626ad740f43e469afe3"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/stage6_platform_parity_replay.py",
+      "bytes": 39264,
+      "sha256": "5e29caf8237c8e495e5cbd1b3791fbc6bb8731513ac0177288a54780b514065c"
+    },
+    {
+      "path": "GL_TaskBuilder/dialogue_lab/validate_free_dialogue_lab.py",
+      "bytes": 13714,
+      "sha256": "cec28672639fa05dad148aed0b80e35f1880fff31915c89753354a56ea543b34"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_OpenWorldControlledLiveFresh300Run_design_20260611.md",
+      "bytes": 1299,
+      "sha256": "24bbfc753a5d3671addf9f7de562923c2a69ca1fe894269a1ff588464563b28e"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_OpenWorldControlledLiveFresh300Run_final_summary_20260611.md",
+      "bytes": 783,
+      "sha256": "bc51afc0453db736c80e3ba6d125638293ef0c5af1329d115e8cbc8d5fef0f52"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_OpenWorldControlledLiveFresh300Run_self_review_20260611.md",
+      "bytes": 795,
+      "sha256": "bec605a467e0ca4b22a704e13362492a8162029659c343129f969bd4b66e518b"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_Skill38_CodexFresh300TeacherOffRun_design_20260611.md",
+      "bytes": 1049,
+      "sha256": "a4ff59ec35abcdd1d9878ba7ad7f1feafcfe70a27994c17e1fcb0d45c42ebaaf"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_Skill38_CodexFresh300TeacherOffRun_final_summary_20260611.md",
+      "bytes": 848,
+      "sha256": "5b41efcb1b376ab5f39cbb167e44a3784b3c2c8fb2c1ab58d0d329981003ca84"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_Skill38_CodexFresh300TeacherOffRun_self_review_20260611.md",
+      "bytes": 949,
+      "sha256": "f4edb9866b7a1387260cc3ffbd440f7465be1d4786eaadd91c0f501ec0fcfe1b"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_Skill38_OpenDialogueFresh300Readiness_design_20260611.md",
+      "bytes": 827,
+      "sha256": "da90cf315553490125d9c9dd0f697da7ca3d2bd3909bee3039bf265bcb3c21f2"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_Skill38_OpenDialogueFresh300Readiness_final_summary_20260611.md",
+      "bytes": 511,
+      "sha256": "ba030e64fa0b8ed4fba410561b70d6992ba0f41b65dd1438bf1d848ea169d56d"
+    },
+    {
+      "path": "GL_TaskBuilder/docs/ColdSave_GL_Skill38_OpenDialogueFresh300Readiness_self_review_20260611.md",
+      "bytes": 1271,
+      "sha256": "662e840dcd818209131d55763f2491f5cba801bc5c3ceec464152557d1329ff6"
+    },
+    {
+      "path": "GL_TaskBuilder/EDUCATION_PROTOCOL.md",
+      "bytes": 29331,
+      "sha256": "47e3f709c4abc6fdd7b5684ef3b882cfc4729eb3dea144a84704dd2cfc9c1f5a"
+    },
+    {
+      "path": "GL_TaskBuilder/EXPERIMENT_INDEX.md",
+      "bytes": 102196,
+      "sha256": "792a8421fa57894164c7d2de9a1aac78cc40f6324c245a580b11cdd43a436755"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/__init__.py",
+      "bytes": 44,
+      "sha256": "194c468fb18fd69921a96e32c4ab667202d5ae24e274dd149e99858818de0243"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/apv22_core_loop_acceptance.py",
+      "bytes": 19245,
+      "sha256": "ad79e92a9ec6c020611a79f63c88c67864d60531bba7175fb58c65730c08eb0d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/audiosense0_inner_audio_diagnostics.py",
+      "bytes": 48611,
+      "sha256": "0f37f86a525b602dc513191d887d689db786ba3aef4775c755e92990bc3848c9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill0_basic_action_contract.py",
+      "bytes": 52448,
+      "sha256": "3c6780a4c436c9416563e7807813c241dc7599b4c8f2b262043c26677b005441"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill10_geometry_symbol_annotation.py",
+      "bytes": 50527,
+      "sha256": "d3e996f4a53ac2a1e3fcf29ee436cbffc9e6d0932f5c3e761a4ebe63c7498278"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill11_combined_geometry_problem_replay.py",
+      "bytes": 65733,
+      "sha256": "f7887c5643f0c18dd1b41568d6d5a23abb0a5a5f5be0ae00b99a3ed2d3590f1e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill12_controlled_user_geometry_input.py",
+      "bytes": 103381,
+      "sha256": "0e4addd2741bcb942aed715b5ade2bd1199cf83ea933e036f141700554e49ce6"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill13_product_selftest_shell.py",
+      "bytes": 40491,
+      "sha256": "ffb0a72b0b695b003ad43b5ce1dfb444e61f0ddb04bc5b947675f27104f8bd15"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill1_coordinate_axes.py",
+      "bytes": 60714,
+      "sha256": "57e0fca78a4667d6b17f2b4a59d1edc0aea6a48682c918a6fe77052471d6d6bd"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill2_text_driven_coordinate_drawing.py",
+      "bytes": 64147,
+      "sha256": "a3824ba05dd9ce88fded3c07d0fe7f989d22a39c0f9a6ec77bc1e724436d2b08"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill3_geometry_auxiliary_lines.py",
+      "bytes": 67437,
+      "sha256": "90d8507cda89edaa55ef67a1413db02fa9db286629fe5f07b07c79e86b995723"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill4_geometry_proof_draft.py",
+      "bytes": 60353,
+      "sha256": "e45e3b1d6c7505da9e3a04be0a57b48451b9ce56bb8eb20957bf76312f416d88"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill5_proof_draft_retention_interference.py",
+      "bytes": 34334,
+      "sha256": "99b283f3b4951df743d60eff612450a6f45358e1da1d67381a8a87d6b231441e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill6_proof_draft_transfer_new_combination.py",
+      "bytes": 47003,
+      "sha256": "e60f80b8c365a55eb6492690afe9f7197e3f3600ec1ee02c07f15348da80dc62"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill7_proof_language_slot_generalization.py",
+      "bytes": 67390,
+      "sha256": "0900d65168e7c69a8c08deca7ea7bc61902d71912656cca5b7bd2d13c700fb06"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill8_no_llm_user_test_interface.py",
+      "bytes": 44263,
+      "sha256": "9db3ce3353a1702c0eb63a1eb8e8ee0e1953c07baf673d1c254d915e9baa0693"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/canvasskill9_handwriting_stroke_replay.py",
+      "bytes": 49396,
+      "sha256": "1911892736538469705436ae0a542fe9d8ccfe65a5cb90fed5056ff906855e00"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/chinesegrammar0_relation_word_use.py",
+      "bytes": 51782,
+      "sha256": "ec5c14e939b914683de502823bffc974eafbe082a2d456c1f7929b1875af740d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/chinesegrammar1_common_word_usage_expansion.py",
+      "bytes": 65692,
+      "sha256": "5823c2696fe6bd92ab99ad372cdd297082e14d45900fa78299a0cb79a235cdec"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/chinesegrammar2_mixed_retention_dialogue_bias.py",
+      "bytes": 76216,
+      "sha256": "79b898a4b0526ffa247be947017b722858d48c14e45c36741e447a9b5a1a48d1"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/chinesegrammar3_daily_dialogue_selftest.py",
+      "bytes": 83199,
+      "sha256": "3a84792f66fa9dd8b7599deba7a7bf83343af4e24b3cb774926d0d5582b2ce4d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/chinesegrammar4_open_family_stress.py",
+      "bytes": 69752,
+      "sha256": "ad52f736df8a0b75ff335cd4dccb1d9b14ae2445ce8ad9aa83467d7e27f717c7"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense0_daily_language_bricks.py",
+      "bytes": 45825,
+      "sha256": "c4e7f14fa22be34710420f4407d469922a8dcf0635bed3eeb4156082f2d07a77"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense1_multiturn_dialogue_retention.py",
+      "bytes": 55502,
+      "sha256": "c00524caa88cdd370307369f9e625a131b4ab4e3e6fba9769a967f1b8cc738b2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense2_daily_dialogue_random_retention.py",
+      "bytes": 54575,
+      "sha256": "c0bec303eeba741edafe17ede37e66762a09bccfa0582a49deaf556cc2408551"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense3_open_daily_dialogue_interference_retention.py",
+      "bytes": 71084,
+      "sha256": "137b34a9a8afb53b7f394b03fde1b6111c3b3718312d0d12259e567714b27297"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense4_open_dialogue_long_retention.py",
+      "bytes": 33989,
+      "sha256": "6f56cacf62713df45ce64570b24386857c10a528b99b801d0be96bbc3d407b66"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense5_memory_cooled_dialogue_rehab.py",
+      "bytes": 28692,
+      "sha256": "a355c2c0e39bc66411855780b229398e66a56989e44319cb56d27d257747901f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense6_dialogue_fatigue_boundary.py",
+      "bytes": 53407,
+      "sha256": "66f6f443cbbf95b5a0b4f1013b601f3cc393ac1169d0d929a9f780836412f3f2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/commonsense7_mixed_daily_dialogue_retention.py",
+      "bytes": 52015,
+      "sha256": "940a1a74b27af5cc3108a0c04764cba56cdaef5a39366ce27ec6854a82ef774e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill0_chinese_relation_commonsense_bridge.py",
+      "bytes": 66788,
+      "sha256": "8b4324aba1af78e702e4e220e64536d3375c6b861bc044f40155482a831d6cb3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill10_llm_remedial_relation_naturalness.py",
+      "bytes": 48886,
+      "sha256": "ed8f12be4dd78b0ffbda3d5b1adc4e90bc1ae07ef6af760fe0ea3fd2fab67058"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill11_second_remedial_semantic_generalization.py",
+      "bytes": 58566,
+      "sha256": "49d54f76140255b4b62b4ab754076ea5dfcb0561eabf0f9e4d0bdfe79f47d75d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill12_live_failure_semantic_router.py",
+      "bytes": 74630,
+      "sha256": "3041dc43507c415111bcc4f659f7d6da5c1fd89acab67564c5cd35178775e969"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill13_open_dialogue_relation_router.py",
+      "bytes": 81820,
+      "sha256": "c36ffd77ee2a51e18218439af0bba7d67b8327fdaacc39fb5ec7355324c912a9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill14_concept_life_event_router.py",
+      "bytes": 88912,
+      "sha256": "3f0df42e2de5346f07e161dd577f8875ab91974fd51455fdd52c34632799dc20"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill15_llm_teacher_remedial_memory_pack.py",
+      "bytes": 85210,
+      "sha256": "a320ef08671a36cd53a7c1d9e0151e9df286d4398946906b5bc5b2ba76786c2a"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill16_cognitive_feeling_lexical_closure.py",
+      "bytes": 85949,
+      "sha256": "52c2bb28da597620c797794fb58007242af9dbbf8c0b2eee24febb667754611b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill17_desktop_pet_relation_bigpack.py",
+      "bytes": 83595,
+      "sha256": "8f8654750646a20b19e82e629ba9bda99b7eb5e68b3611cfb3d79e9d5a44036e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill18_desktop_pet_remedial_relation_curriculum.py",
+      "bytes": 69710,
+      "sha256": "7e91e296960781f8fdd07b656ec0df46321774d00b23d0329c0de827e59838d3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill19_live20_failure_remedial_curriculum.py",
+      "bytes": 81893,
+      "sha256": "160fcf333e3284fad3c0b663c8b0274b461589f5229489bf100caf60264a58bd"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill1_multiturn_slang_retention_interference.py",
+      "bytes": 55241,
+      "sha256": "0c706414071477d58490d6a501a3ff71bb608e94d949ec0c247a31d8fa7f83c3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill20r_reward_successor_temporal_memory_curriculum.py",
+      "bytes": 68306,
+      "sha256": "1a9176bcdd3818ed45a53fd0947e0509fa3497e24faddb0d4e5ffb2bf5dbf3e3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill21_concise_long_context_continuity.py",
+      "bytes": 45580,
+      "sha256": "a8b649a2e2f21c058ba9855837d20d0a04cafba142e3be42a065e23b078da571"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill22_spontaneous_user_teaching_recall.py",
+      "bytes": 44321,
+      "sha256": "a7664e520c41ce0ef2a02c9081680aa25bd87abb2d45e4a1edadadf09551960d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill23_memorystorev2_import_teacher_off_recall.py",
+      "bytes": 48374,
+      "sha256": "2dc11b555e1eb26387070108b9b38e3e17107af00d037c979f272809f2e5b432"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill24_runtimev2_persistent_memory_teacher_off_recall.py",
+      "bytes": 53274,
+      "sha256": "c66e93b54028492a316b881e898db34a7227521d7bc09c9321e723669e456914"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill25_interference_reread_self_correction.py",
+      "bytes": 57760,
+      "sha256": "50f2af0dd5abc042d72ed72693bd2f1cdf6b602476814213db1e96c5cbb0d9e3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill26_medium_scale_chinese_selftest.py",
+      "bytes": 83108,
+      "sha256": "700cc232b7449ec7e9c700abdb93048d1e81ee67a073b869ebf360e57f1a0293"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill27_expression_flexibility_selftest.py",
+      "bytes": 71631,
+      "sha256": "8887c345bd8308cda57a88cd94c053f24f4de480d5303824fe65b1da681fd44f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill28_high_frequency_daily_dialogue_coverage.py",
+      "bytes": 85638,
+      "sha256": "21466fef98b1827fe4eb31acbb1006b0adaad10fd254bc6ae25d279d7e422dc5"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill29_short_reply_topic_retention.py",
+      "bytes": 41842,
+      "sha256": "3bd126fbaa5ea07e8b7c5fb8cf51e8e84943cbacc115c84f17067ddc25dd27fe"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill2_controlled_user_dialogue_selftest.py",
+      "bytes": 43012,
+      "sha256": "2f342b0495ccb205033272aef7df6f94e3b853731889fb259443266c0f41a4b7"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill30_common_daily_dialogue_benchmark.py",
+      "bytes": 45962,
+      "sha256": "be7012b7bd654ce5ed45caf507bd65c468649a01926a95c26334a7280e75479a"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill31_high_frequency_desktop_pet_dialogue_pack.py",
+      "bytes": 84442,
+      "sha256": "d79616dfd7ceaba35fd2ca318af8c9a6bdfbbbbbedbd90afbd4ef58de606861c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill32_continuous_tick_text_context_recall.py",
+      "bytes": 80371,
+      "sha256": "0c6b32f410c2075c012f250ff233099f76ebbf5c636ee8474f06281914305a52"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill33_open_learning_focus_cognitive_feeling_binding.py",
+      "bytes": 93220,
+      "sha256": "2958e02072fddcf5b71438fd895f71ac6af45b6a857759379147266e43e344d0"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill34_process_grounded_emotion_modulation.py",
+      "bytes": 59666,
+      "sha256": "ccc0b5e9f191ba62aa8379f0d7aadbe1c3a573700c0b93ba0ec4c254149b10d9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill35_v2_process_anchor_dialogue_curriculum.py",
+      "bytes": 98831,
+      "sha256": "dbee925ebbc3879bfabee139cd687e09d7eeb196831469f7cbbf68691d1089b5"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill36_successor_packet_online_learning.py",
+      "bytes": 111633,
+      "sha256": "bc1aa72e993f27c53c80c927314467029d81c5f778848835d265eef26d413c1b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill37_dynamic_llm_judged_humanlike_process_curriculum/run_live_llm_dynamic_eval.py",
+      "bytes": 2586,
+      "sha256": "6ff086ce8886f2ffda427e27ecd53042861048e1850cf0a2f0b438bb2f935f28"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill37_dynamic_llm_judged_humanlike_process_curriculum/run_live_llm_dynamic_eval_strict_chunks.py",
+      "bytes": 9182,
+      "sha256": "d4bfd5d9cedf069cfedb9b4ae2c46a3090d7839c53bdb1ba7714033af16056af"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill37_dynamic_llm_judged_humanlike_process_curriculum.py",
+      "bytes": 707929,
+      "sha256": "69ea8fd7e67a7848d08d24f3c6ac59bea65471334d3cd89bd47d1b3218fce9fb"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill3_public_showcase_chatbox.py",
+      "bytes": 40808,
+      "sha256": "bf4677b1eb87cc3a1006addba78a1d6cf1e06fb3b7ada5f2c86b25a452e2fb54"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill4_charwise_draft_revision.py",
+      "bytes": 48500,
+      "sha256": "1f3d698d79f32ee2d2b9e4a6894321f9d92dc0acd10125c5e63958ab79d4a069"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill5_relation_memory_charwise_generation.py",
+      "bytes": 81717,
+      "sha256": "6dc4b76eea6d5dbd7d5d7dd5ebdef7e1b389964d29690cf6f15935070ef991d3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill6_large_scale_daily_chinese_trainer.py",
+      "bytes": 73645,
+      "sha256": "1febd159031695b831bd7d98f50b8bdf20725494e87cbb26e719d56ab51bcb8e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill7_natural_semantic_dialogue_eval.py",
+      "bytes": 65495,
+      "sha256": "435a1244fd39f7eefaa9eac7569cc994f19ad4b3ae15d58d50d7a5e5047b74f1"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill8_llm_teacher_openworld_semantics.py",
+      "bytes": 67701,
+      "sha256": "38f2d4a67a6c13b313ef148963bdd9d26d392d58047937b4e9efeaa4d00c3993"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/dailydialogueskill9_live_llm_teacher_random300_audit.py",
+      "bytes": 47453,
+      "sha256": "bea0ebe9c76832141978308f3509dacbceab6427a33b5d1c99bbe38ec3873a8b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext0_synthetic_ui_action_sandbox.py",
+      "bytes": 52591,
+      "sha256": "d0477d9ed4d0cbb82fec11cbcbf4e7840dc1aefdd073ffca10256b77c313526d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext10_real_desktop_dryrun_adapter.py",
+      "bytes": 51442,
+      "sha256": "c571546f5370c2fdc608a9f8a7eb60ba1701340d9b5b0c6a4d5c6be429702c83"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext11_long_dryrun_session_retention.py",
+      "bytes": 83052,
+      "sha256": "d3ab8d1d53271152140079895ca5e59141dbeb884385d81f57f8d4b826982ce9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext12_phrase_guided_dryrun_bridge.py",
+      "bytes": 77124,
+      "sha256": "6f5c39662b0cdd0330318383c5b90384dea8393ac05b2866764c024b5165a104"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext12b_visual_only_phrase_dryrun_audit.py",
+      "bytes": 52531,
+      "sha256": "0957e500dbe9e86cf895227eb37e9d90569af5e57dc40e8d3fe3786e7ce10a29"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext13_screenshot_like_phrase_action_dryrun.py",
+      "bytes": 42509,
+      "sha256": "90e07bba767d6d81862ca34c112ca95ea5357ed7b4f611cf11a6ada989547a7a"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext14_long_screenshot_like_dryrun_retention.py",
+      "bytes": 26735,
+      "sha256": "9774a4ba8f8093615672644b98f8e7321ee93467ee4c963ac9704aa54360d775"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext15_public_multitask_showcase.py",
+      "bytes": 19302,
+      "sha256": "20cdc7cd408cb3724ada29c3f14a9ca0744ea8c6b42047775c7bf7d31458fff3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext16_live_desktop_safety_contract.py",
+      "bytes": 36014,
+      "sha256": "27e3d75b09ab9492605dc03d79f1eae37b196989dadc3c1644e4d994835dea71"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext17_live_adapter_sandbox_handoff.py",
+      "bytes": 48419,
+      "sha256": "3083af5072550cf94693c5ff40ce1095b2a18627b0f3fd7aee3edeff28afbf12"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext18_product_adapter_ui_sandbox.py",
+      "bytes": 56417,
+      "sha256": "5cf2fae8b0e53ed73014906f68487793a0406541770938a1d348c5839716d7e4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext19_tiny_live_probe_protocol.py",
+      "bytes": 45404,
+      "sha256": "0ef2c4fbc0b6de2c29bc75ef330d0d791b46c8c30c7839ab59214a0a31673222"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext1_synthetic_ui_input_sequence.py",
+      "bytes": 53328,
+      "sha256": "ea1ba6f6edc515d590c2e686007a80e73faa466acb0a687998a9de42b20f30e8"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext20_tiny_live_probe_execution.py",
+      "bytes": 31106,
+      "sha256": "9fb8e46111ec871e381f676ee82c3f9248058d0b3ab4d4acc946a0145ead35e9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext21_exact_readback_screenshot_probe.py",
+      "bytes": 35015,
+      "sha256": "a1852ca4741f52637adbe5d6366a9c77935996517c4f1f631c2e421e93542907"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext22_real_window_sanitized_sensor_probe/desktoptext22_probe_window.py",
+      "bytes": 1543,
+      "sha256": "56caad538df02db66ba2c33f29544a7a5819bed0e972ec9fcf0dba3f41d2aa66"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext22_real_window_sanitized_sensor_probe.py",
+      "bytes": 44718,
+      "sha256": "b54279be6bc7346da2db0b2582c75ea97acfb09ed5aba275eb8fc104c6cefa3a"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext23_whitelisted_visual_sensor_fusion.py",
+      "bytes": 56892,
+      "sha256": "86d40d3811e6ae6031efe827425dc0cd2237fbf563e73ff3d38bb958af377054"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext24_low_risk_action_preview.py",
+      "bytes": 55273,
+      "sha256": "a3024638ce34bf4c09c204bc6fa0499a9d3bd925f84154f98b85270c32cb06d0"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext27_sanitized_readonly_action_separation.py",
+      "bytes": 54432,
+      "sha256": "961452f327c0290e0ad918b0b7c3ba5bf9ad15f94d1e4f929d76032d8f941f49"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext28_sns_live_probe_panel_contract.py",
+      "bytes": 65431,
+      "sha256": "06247abae671a8478a75df5878b6e575132bc58a1ab41927982dc6da78c5fce7"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext2_synthetic_result_selection.py",
+      "bytes": 50964,
+      "sha256": "0ad5fe8aa1cb78609305204c638da7dd8c2932e69aefff29a05debeda3aec533"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext30_stable_whitelist_live_harness.py",
+      "bytes": 60140,
+      "sha256": "ab2f8abfb4867d2ec046c889515bfbd23aed2256f7397c0f0de6b4dfa5b2b50d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext31_real_window_low_risk_candidate_pretest.py",
+      "bytes": 49616,
+      "sha256": "e0bb2d3982428bf6982e059562df78364699664f32ec160cbb05f71f49384308"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext3_synthetic_content_browse_preference.py",
+      "bytes": 52631,
+      "sha256": "42612873443f84de85d9219fbc52145f761093157bd678c1133a4a64d71405a4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext4_multiround_synthetic_browse_flow.py",
+      "bytes": 48577,
+      "sha256": "01d693b2734595883086846ce1bbf02fbe0fc3ba6ef82969575f56d5dc5fa2cf"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext5_multiwindow_multitask_ui_flow.py",
+      "bytes": 48582,
+      "sha256": "31a2d3611df6badcd63cccb66d9b1b4d03a489b2f9018b5138352e8b86b52e53"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext6_safe_desktop_gate_sandbox.py",
+      "bytes": 51684,
+      "sha256": "cb8fa9bdcd6f5b7cabe9be71c83ff0ac8fa356f5f58936cefea3dc9170e0b641"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext7_long_multiapp_workflow_sandbox.py",
+      "bytes": 57454,
+      "sha256": "2ee30664f1ddb559ee1e8c8c29d0c4c9dde990a4bff17bccf0c811509323bfc3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext8_delayed_verification_memory_sandbox.py",
+      "bytes": 46715,
+      "sha256": "7d7978215f03b1a02b5009fbf8036483b81bfc5af7073c0ac0235627f6ea73f9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/desktoptext9_distractor_memory_competition.py",
+      "bytes": 60704,
+      "sha256": "8868f3470d16473a6589d175efb967fe42e765465fa85d4711b9d314285fda3b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_core_loop_base_migration/APV22_GL_core_loop_base_migration.html",
+      "bytes": 4530,
+      "sha256": "bb6c3cf481f6c4da67a5c961b057ecc9b12aa7d47b548a0a84c4f87ad796b5bc"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_core_loop_base_migration/APV22_GL_core_loop_base_migration_report.md",
+      "bytes": 5437,
+      "sha256": "dea73b1f6b726790b75a5a6911985176e3c0a85c2c587cadb9b263ad821c59ea"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_core_loop_base_migration/gl_apv22_core_loop_base_migration_package.json",
+      "bytes": 19467,
+      "sha256": "ba70331f4f846cfd25a1f824df12df3bc226907453aa84601879ae06994bdaa6"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_core_loop_base_migration/gl_apv22_core_loop_base_migration_report.json",
+      "bytes": 32070,
+      "sha256": "5182410cb0cff060f64cac42447425dd6c2052b1084b51830d51b886e277cde5"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_core_loop_base_migration.py",
+      "bytes": 35320,
+      "sha256": "96d28cf9b0cf6b2a2759d560933c59b2dbf49ae4a95a21a520dd048214e16492"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_open_noise_stage_ladder/APV22_GL_open_noise_stage_ladder.html",
+      "bytes": 8123,
+      "sha256": "6a59c41f2ec124139d5f2c58cddf52d556aaf0082236559b39c364e070913a73"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_open_noise_stage_ladder/APV22_GL_open_noise_stage_ladder_report.md",
+      "bytes": 2438,
+      "sha256": "1dc93c9770ff628001bbafd4e1becae619607a45d0b2963011acb8bc055399ad"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_open_noise_stage_ladder/gl_apv22_open_noise_stage_ladder_package.json",
+      "bytes": 73527,
+      "sha256": "df2d967cc5fcf7818ed682d4346d4b4aa9b5d3571b05a393a8f3d44178726f89"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_open_noise_stage_ladder/gl_apv22_open_noise_stage_ladder_report.json",
+      "bytes": 74408,
+      "sha256": "da0d543d28452ddbca4a7ab5ef40f4b946b2358c73c2f8d82e20e7988f2b5b9a"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_open_noise_stage_ladder.py",
+      "bytes": 43984,
+      "sha256": "6c5a46c0e82eef9ea7317ac738419c466afbf6fdd1f991fdab7a8c3e194fc4f0"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_stage0_6_learning_ladder/APV22_GL_stage0_6_learning_ladder.html",
+      "bytes": 2400,
+      "sha256": "d18d3fc9bfb274daa92d4a39e0ba409edf1422c0c1e58e4e0ff44510db3ae664"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_stage0_6_learning_ladder/APV22_GL_stage0_6_learning_ladder_report.md",
+      "bytes": 3114,
+      "sha256": "d22a9d705f854616b8b2f2767af5c1076fa0bb1bb052d8c4a1330c3ddf0b6d70"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_stage0_6_learning_ladder/gl_apv22_stage0_6_learning_ladder_package.json",
+      "bytes": 57652,
+      "sha256": "8367fa23edac795fd6a908bb1e8c87e8cc8a3395314783d6a546775284e1af26"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_stage0_6_learning_ladder/gl_apv22_stage0_6_learning_ladder_report.json",
+      "bytes": 58291,
+      "sha256": "858b4290dd94858fd091f4b7c30dfa152c33d3e7344d60ede27afb9419877b73"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_apv22_stage0_6_learning_ladder.py",
+      "bytes": 39187,
+      "sha256": "3e8ce5484e7eeaa72f48c507f87a6d2f3093bbfcd5b4216aafc8781972a47ae5"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_claude_persona_expression_alignment.py",
+      "bytes": 64355,
+      "sha256": "d5237f3ebfb45d66ed471f8a62a2ece2d9668ed6ff42ca82c55cdacf4d6b099c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_cognitive_feeling_paradigm_registry.py",
+      "bytes": 47586,
+      "sha256": "b84b2c592c94fb692b5b40d33aeaa7325bfb908296b495b5abb214fc868762a3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_controlled_live_fresh300_run/gl_openworld_controlled_live_fresh300_run_package.json",
+      "bytes": 12033,
+      "sha256": "e7b4054edd1663a4c09c9eb01d3e61ebe8915df729bfc672b2c48377b4253885"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_controlled_live_fresh300_run/gl_openworld_controlled_live_fresh300_run_report.json",
+      "bytes": 3297986,
+      "sha256": "05db1d6cf68561e7e2ce98218fa08dcc0993ac978db31b3627bd70715fb5337e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_controlled_live_fresh300_run/OpenWorld_ControlledLiveFresh300.html",
+      "bytes": 21936,
+      "sha256": "7d524963d5043807cb31ff12d93f93816ca0ab0bc9a219d5e09180959144365f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_controlled_live_fresh300_run/OpenWorld_ControlledLiveFresh300_PromptBank.json",
+      "bytes": 585318,
+      "sha256": "97f9dd38fcb2080328aba0911078979405bb6abc3779948addf34b1fbeb6c55e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_controlled_live_fresh300_run/OpenWorld_ControlledLiveFresh300_Report.md",
+      "bytes": 713,
+      "sha256": "b9791867ff9c11b8da4b5a59069e3ccfb07d2c710671df64250a497511aa78d9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_controlled_live_fresh300_run/OpenWorld_ControlledLiveFresh300_Results.csv",
+      "bytes": 53826,
+      "sha256": "0b056e537e4141ac3e3a98a271202fe65016643882913c887c3a08c07eba722c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_controlled_live_fresh300_run.py",
+      "bytes": 64165,
+      "sha256": "91e85a09ec4540a493eaff66d632f2bf394d908a92f1e1d0287384dd6f16af44"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_deferred_intention_opportunity_trigger.py",
+      "bytes": 70381,
+      "sha256": "b126da5301f27d97b1e0b1651a2c13e535281e36e30f0cf615e3d77f9b4c87be"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_expression_variant_fatigue.py",
+      "bytes": 56712,
+      "sha256": "d967ad160cb21242bff5f1bdcbd6274c1dc6e68562171b4406cd0d28d1055ba6"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_foundation_300_coursepack_validation.py",
+      "bytes": 78319,
+      "sha256": "e91463c4b8e79d8959c1498c10cf1fc1dbbe789251c0616d4d3ac7368d7d42fc"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_foundation_bottomline_reaction.py",
+      "bytes": 71616,
+      "sha256": "9a8f992ce2e4493cab7abe328702558aea673fd2115271439324b8de39073ad4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_foundation_freshbank_validation.py",
+      "bytes": 54739,
+      "sha256": "1a92ec16756a4e010d042fd754b35fa2ea8bd413113a7a05374bf93fa91b2d10"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_live_fresh300_preflight_review.py",
+      "bytes": 54964,
+      "sha256": "deda7bbd4882bc0750829f090cea5c7f431c2068180100b60b72d793f8845760"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_paradigm_emergence_math_strict_calculation_trace.py",
+      "bytes": 74899,
+      "sha256": "ad7cb8cbea3e0b7d38d030aaa936b8fe1de7b500151ba2f0a27ef68d91609e02"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_paradigm_emergence_math_unprompted_transfer.py",
+      "bytes": 65201,
+      "sha256": "f41364a300ac61267412d5f4c6a869ebeb25051c8fafbdef4304782e527b1431"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_repetition_coursepack_integration.py",
+      "bytes": 46412,
+      "sha256": "d4330c13d0a72874b28302686898fe9f73fea23b3194dd5608df871e48fb180d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_repetition_feeling_action_evaluation.py",
+      "bytes": 60845,
+      "sha256": "2dbffc8049cc8befba10aef7e5fa0708ac058e696318997d710ed5cb6217cdd2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_runtime_continuous_dialogue_gate.py",
+      "bytes": 78399,
+      "sha256": "0e92709a4d79a50a58d0d57442095d3a1ceb8a2ae37173f0954fdfb0fa5df895"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_runtime_frozen_fresh300_bank.py",
+      "bytes": 100021,
+      "sha256": "0b56799ee4fbbe86c01f15d789ab7b7399ab480a217dd8858028339bf6b629c2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_runtime_frozen_fresh_smalltest.py",
+      "bytes": 71970,
+      "sha256": "c902bef2b638e9964f92297e00e572dd451aa0a286b88f6092a249bfaf7e9599"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_runtime_remedial_prelive_preview.py",
+      "bytes": 77638,
+      "sha256": "35d032f9e80f5806b12f11cdc6169a071ce384297d22acc5ca4a8c1839001a07"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_runtime_smallcourse_training.py",
+      "bytes": 75397,
+      "sha256": "3c1529e7e3d8c31e72018cfa2b1c3afcababfe4f9debcd4830af4ffd42259ae4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_runtime_smallscale_migration_probe.py",
+      "bytes": 56764,
+      "sha256": "3a491f21127507e665830aed426bb3df35a734cc6951e795b6ee06544bdf9e19"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage65_division_vertical_table_runtime_probe.py",
+      "bytes": 74612,
+      "sha256": "7ed107491431dba79516230a31cab86c0b36d56dd47ceabf741db6c4cc57f5a2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6_apcore_runtime_math_migration_probe.py",
+      "bytes": 67492,
+      "sha256": "929257f90ea2837e8db730753c36134db332aa35b887fdd03daaba215eb7d665"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6_continuous_runtime_math_generalization.py",
+      "bytes": 72709,
+      "sha256": "0d24db1ea58b182d8c452891e5f03829b50bb0f2bf3c4abd7b2e2f4e7e0d40a4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6_long_runtime_mainflow_trial.py",
+      "bytes": 86115,
+      "sha256": "ae63526ebd5e9579a98ae38028240e99946389043b1c7cb77a45a7b188e923f7"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6_long_runtime_native_chain_rerun.py",
+      "bytes": 86468,
+      "sha256": "b2d142f6511d46bb4842cc630894b2e00f4f1bfad1e900fc6f3c649f8a971672"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6a4_online_learned_vector_reality_check.py",
+      "bytes": 16620,
+      "sha256": "39d0b0128ff02c893412ec8f1a0662e0f2ae575f78bcbac984d6fbc332056ff6"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6a5_learned_semantic_frequency_attention.py",
+      "bytes": 19382,
+      "sha256": "6d0cd61d971709294176e99bb82d7c1fca57080789325a51171feed0b319847d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6a_attention_focus_runtime_probe.py",
+      "bytes": 56041,
+      "sha256": "ca1e45043124e059d374c3d2d5c44830987aebc3d8adf8257d9679c38b2a38c4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6a_learnable_attention_focus_action_probe.py",
+      "bytes": 26820,
+      "sha256": "00220d419e54e7dbf1e90c7289fe9789441119e732439543c59d22b01b20028f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6b_dialogue_action_family_native_chains.py",
+      "bytes": 53942,
+      "sha256": "4afb4987ff4f8b160ebc513d9bfaedf2e0549618681d6c36ee898f2bfaa43a45"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_stage6b_native_dialogue_chain_rerun.py",
+      "bytes": 61031,
+      "sha256": "7a87adb103cb816f4181f3e4bc1afb93bbf75f97765aa9e984606d3869a3f539"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_openworld_time_interval_runtime_stage0_6.py",
+      "bytes": 67954,
+      "sha256": "d3b95f89069e8e0ca0a657b8341667a1d8e6b168e00bf61b643433e5dc965029"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill37_codex_teacher_judge_bridge_assessment.py",
+      "bytes": 40836,
+      "sha256": "f8bf4c21cdc208a42155e216f21cbc3bdedb777b40b27483b31ec523927ab055"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_frozen_bank/gl_skill38_codex_fresh300_frozen_bank_package.json",
+      "bytes": 7513,
+      "sha256": "e4df22190d6ffb2014ed4850b1adaaca5391fbbda5afdce983b74c558aa40925"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_frozen_bank/gl_skill38_codex_fresh300_frozen_bank_report.json",
+      "bytes": 561332,
+      "sha256": "bbfa44ab23e4d8610731a231875c858490735267bd85d6d8e4badd3f9e186f94"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_frozen_bank/Skill38_Codex_Fresh300_Frozen_Bank.html",
+      "bytes": 8406,
+      "sha256": "84e6d0da246c865a1b0da2021c8966c677d7d0b3823f7cad01df3e5f3c513e98"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_frozen_bank/Skill38_Codex_Fresh300_Frozen_Bank.json",
+      "bytes": 522035,
+      "sha256": "329ddf72ddcc5b549179cbeda8a6bd213e8befac370fe00dfdec7cd0f423c090"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_frozen_bank/Skill38_Codex_Fresh300_Frozen_Bank_Report.md",
+      "bytes": 827,
+      "sha256": "370bb6ea54f1f8ef77159cf718e1ff059bac22cd4d765ed43fc9e648262685af"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_frozen_bank.py",
+      "bytes": 33297,
+      "sha256": "694d9732fe8cc1c9006ae0bbaec349357cacc11088e7ca05ea6172b0968873f6"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_teacher_off_run/gl_skill38_codex_fresh300_teacher_off_run_package.json",
+      "bytes": 213651,
+      "sha256": "c297175789e6dc7c34157654a7b72a44f7fc1b68ab71310626cd05d0298ffc78"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_teacher_off_run/gl_skill38_codex_fresh300_teacher_off_run_report.json",
+      "bytes": 10246809,
+      "sha256": "12d53af8db50d56f4793bf0eb78cdaaff40d875e09f4434d1a497d70c4a82c88"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_teacher_off_run/Skill38_Codex_Fresh300_TeacherOff_Run.html",
+      "bytes": 8420,
+      "sha256": "b49f508947f44d279f8253166e4399625c309eea014f7f4c5288bc8772fb055f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_teacher_off_run/Skill38_Codex_Fresh300_TeacherOff_Run_Report.md",
+      "bytes": 1358,
+      "sha256": "75a5754480f1bad8a57acc4e9c64048981326194df96e788649a602b09d32bed"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_fresh300_teacher_off_run.py",
+      "bytes": 66721,
+      "sha256": "58f286999590a32dc342c1328ca5c0161c80e6537b80662ec364da4572f4a5ed"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_codex_teacher_judge_bridge_static_package.py",
+      "bytes": 59306,
+      "sha256": "c3a4b0fc439aed84d00e02400909e083b015c6d2ffc04d24baf48fbefc939f20"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_microdomain_teacher_off_validation.py",
+      "bytes": 60381,
+      "sha256": "12191e792c3e3309c45eeea0690ededc7d838f576b1f2e758617ac63aef00115"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_open_dialogue_fresh300_readiness/gl_skill38_open_dialogue_fresh300_readiness_package.json",
+      "bytes": 286392,
+      "sha256": "87f9ea7ebf4b79c00cd3a9e7c2662bda280feb7f527a01500d975db3288a58f9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_open_dialogue_fresh300_readiness/gl_skill38_open_dialogue_fresh300_readiness_report.json",
+      "bytes": 287303,
+      "sha256": "90d43e24590cc1a1f35300915478d14a51b706062af739b30a34824f8cb3a247"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_open_dialogue_fresh300_readiness/Skill38_OpenDialogue_Fresh300_Readiness.html",
+      "bytes": 8805,
+      "sha256": "8e8afc0dce031782d6197d3dd1465db5c90446466348eb1b25e88add96e2023b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_open_dialogue_fresh300_readiness/Skill38_OpenDialogue_Fresh300_Readiness_Report.md",
+      "bytes": 2792,
+      "sha256": "92433339afd463e0f289cb31e6929f76abc60b5a281f9734c44ad19a0370ba02"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/gl_skill38_open_dialogue_fresh300_readiness.py",
+      "bytes": 56962,
+      "sha256": "fcb30a3c9984e189c56003b21ee60ff5deb65a89df6d9b836f8368e35478081f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/langmath0_word_problem_language_bricks.py",
+      "bytes": 53229,
+      "sha256": "892bde951396d99e3dc3a571de06c7540da6b5ec00946cfda0a557680a5c67c3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/langmath1_reading_variants_retention.py",
+      "bytes": 61325,
+      "sha256": "9943d79a07d58d5dd6ef46b42bc36d7c9db025d829cf29e34cbfe664ff442b85"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/langmath2_random_retention_feedback.py",
+      "bytes": 74872,
+      "sha256": "36bc49bc7347f301fddda4fac4b23cecd81f58362ad8de634cff987be17a9f19"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longmemory1_layered_fidelity_rehab_recall.py",
+      "bytes": 16296,
+      "sha256": "93fd7e4456e4d8a1def7ebaa504e0b7032a166224b14ea876512d486d6d955f9"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longmemory2_slow_focus_fast_snapshot_prefetch.py",
+      "bytes": 17071,
+      "sha256": "41a9a5fb44dd4c868fb3bf7e1c27a54f12b9473822cbd26c9a78451b0d33d2eb"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longrun0_public_evidence_report.py",
+      "bytes": 38894,
+      "sha256": "4eabbfe870dc52760d5cd8eed6e9d0b8a8c63a3ae9dc3de4bdf328dc87fa0f47"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longrun1_evidence_dashboard.py",
+      "bytes": 25552,
+      "sha256": "1d0620f3700e60cabc22f9fd79b69e9fe17a7413521454791594e9d3d856cc19"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longrun2_integrated_evidence.py",
+      "bytes": 27325,
+      "sha256": "c2b2929d14e4f903e5b76f45d9b7f0064402791a8578a44e9e70a1ff5fffa892"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longrun3_long_episode_dashboard.py",
+      "bytes": 26486,
+      "sha256": "2fb070743c7e8f4469b3282209d9a46428f1e06a6f31620795bd4ac4f2cb4937"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longrun4_persistence_replay_dashboard.py",
+      "bytes": 26534,
+      "sha256": "bdfccfcde688a457845ca60cf2db29b2e0ca22c901e34aee6b8e40ad813f250e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/longrun5_temporal_applicability_dashboard.py",
+      "bytes": 28594,
+      "sha256": "0524f3f87ebeb4d8f86d7618d390cbf5a9b31e0c17c4f72c31437c2ca98819a1"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math0_digit_quantity_sequence_blocks.py",
+      "bytes": 50714,
+      "sha256": "b43a157bd61b4666cf269d8a5ed185f5ad1a7d2132ecd83699e33b544bd5d01c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math10_two_digit_vertical_multiplication.py",
+      "bytes": 57169,
+      "sha256": "e8e18a6f114c2025ee834dc043112c64105ee3224284102f26d2e904699fc701"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math11_two_digit_multiplication_random_retention.py",
+      "bytes": 48919,
+      "sha256": "c89324ca191543a0151fac8358cc813d598c8d908429ff02e43ff08e0555b4ce"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math12_three_by_two_vertical_multiplication.py",
+      "bytes": 50082,
+      "sha256": "1e8e3d5decca94cd60012ca181109cae21c4eba44f45f17ee6970bad72a7a96b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math13_three_by_two_random_retention.py",
+      "bytes": 50295,
+      "sha256": "4802d0c181b3a2b2e3067d27d9da5609b865582cc30324383879e1565373c63a"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math14_division_prebricks.py",
+      "bytes": 62787,
+      "sha256": "2043e21cd9a60fbb0d06712be9dd31a2a611733da7ac3e10dd8102adc8e68ad3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math15_one_digit_vertical_division.py",
+      "bytes": 73143,
+      "sha256": "c8fb29295869ddf7cd47841926ca4506ee56796d79b046db256771f8dde1431d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math16_one_digit_division_random_retention.py",
+      "bytes": 68354,
+      "sha256": "51fdd4ada60e5c76906cb8a72fd819107c817f1c9771510080d8eb0a47d1dc8b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math17_zero_quotient_long_division.py",
+      "bytes": 80361,
+      "sha256": "e27dfd472c898d290f554b2c7dd3e94ca3bcb211825ea311d301d0422a4447d1"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math18_two_digit_divisor_trial_adjust.py",
+      "bytes": 70309,
+      "sha256": "fcad8f07a58f10c46b24e9366c7dd7754128df8097f8e841e5ea41703104d3d8"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math19_two_digit_divisor_vertical_division.py",
+      "bytes": 81468,
+      "sha256": "a61d3b990a2e6ba8c0562e49a9ec27c1fd427bbe086e75fee21db9c6486fa316"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math1_single_digit_add_sub_persistence.py",
+      "bytes": 44641,
+      "sha256": "c320d9c8e47e2cb84f417ee8737b4a99cb3f8e5fcdc67cc2e0b903e9ac971dab"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math20_two_digit_divisor_random_retention.py",
+      "bytes": 40462,
+      "sha256": "67b818318ba973df2d0b697807933903fc174c351ea345dd4bf9a51d484da540"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math21_division_word_problem_verification.py",
+      "bytes": 62667,
+      "sha256": "2ce6961144eb60444ed0947c926b19f3ad9bcad9c1dbc451b7dff51e2d590adf"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math21b_division_word_problem_random_retention.py",
+      "bytes": 49021,
+      "sha256": "15c9ffff78f80eaa6860319ea93b2d2e90e6acc82a88b36576dad5f251f4e367"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math22_mixed_word_problem_prebricks.py",
+      "bytes": 64726,
+      "sha256": "24dd5d3d84f1bf63622edeeef0a1448c8a92dad607408be1df49baa117a6c9a0"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math23_mixed_word_problem_bridge.py",
+      "bytes": 72532,
+      "sha256": "c227a44489c2d0381737ad249e1d14712120f13335122ba1c85fbb387bc53b67"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math24_mixed_word_problem_random_retention.py",
+      "bytes": 38299,
+      "sha256": "4a2d6cb9571f2c46b37fc73857d63c50684ef8f2609470b5b842969269844c27"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math24b_strict_vertical_word_problem_audit.py",
+      "bytes": 56836,
+      "sha256": "501b4fcd29fadffd5c4a01d83a588c1c6d119ba4b63c893d1403c06abe63939e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math25_linear_equation_prebricks.py",
+      "bytes": 40898,
+      "sha256": "06cb840107afe7613badbf3a66ca69acc3b0f0c4dbeff98176a377c9b98db240"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math26_linear_equation_random_retention.py",
+      "bytes": 38183,
+      "sha256": "bddbb31242e676ece994be5844bf2ca9a4a1bb967c10dae5bfaf27070e87d1b5"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math27_equation_word_problem_bridge.py",
+      "bytes": 47663,
+      "sha256": "cc929929c5ff6872d766c54cac0193c074040f3644a2ca4a07b7c6cdd9fb5114"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math28_equation_word_problem_interference_retention.py",
+      "bytes": 43600,
+      "sha256": "dabe0cfcbc0148537674aeaf52e5fd14d35b2300ab22acc53a5256488a809c87"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math2_random_feedback_revision_accumulation.py",
+      "bytes": 36323,
+      "sha256": "9ce484d1de508cf06f0ceedf674685dfe823985af35d2dc49ca0ad7257232d0a"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math3_ten_within_random_retention.py",
+      "bytes": 51841,
+      "sha256": "1008206683e2448c350af179e54578be913d63aa2d0097426b3e161e883d36a4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math4_carry_borrow_process_bridge.py",
+      "bytes": 48828,
+      "sha256": "ffb985ae0ccdcafe4a7a0a98f77377ddb56771edf84661bc9484fdb5ecc3372c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math5_vertical_two_digit_add_sub.py",
+      "bytes": 61826,
+      "sha256": "58a04f9687ec6ba81081629eba6f581c590768672c1562ddcde36979ea93bf51"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math6_two_digit_vertical_random_retention.py",
+      "bytes": 44681,
+      "sha256": "4089fdb460de2edf7cf522371a41523e62d0f75ad91f249cfd5d584ac55e1668"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math7_multi_digit_vertical_add_sub.py",
+      "bytes": 62267,
+      "sha256": "906056a6512b7e594b9d2f283fa46d853e8b5acaac0e7f3d51c891511778937d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math8_multi_digit_random_retention.py",
+      "bytes": 46219,
+      "sha256": "17abd35c3411145315da00f26146effcedc4c34643ea9c515b7c378d8d04eb80"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/math9_multiplication_bricks.py",
+      "bytes": 63618,
+      "sha256": "1f08a78aae116f40f19358036cf8f7eb22d02c5fefbb7bb89de2dad17aaa38b8"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/memorymerge0_daily_dialogue_persistent_import_audit.py",
+      "bytes": 41010,
+      "sha256": "30ce51de2026e4eebc6b7b616575831689161754f9d79cded3cbd46edc8a3598"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/multimodalchinese0_literacy_grounding.py",
+      "bytes": 50938,
+      "sha256": "a7bdf20b02fe9916dd59a4c31d426f115223789426e51ed428fb8f30dd0760b2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/multimodalchinese1_foundation_vocabulary.py",
+      "bytes": 69787,
+      "sha256": "d69ec2f1f3a2098fd3af69efe394c63449926acae64d41d2cdbf60f8dc81aee2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/multimodalchinese2_grammar_bridge.py",
+      "bytes": 71384,
+      "sha256": "80ae7a8ac67dab1b4347d96bb2858e0797d7baf0bb65f12227203f1e9e84512b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/multimodalchinese_ui_readout3.py",
+      "bytes": 51524,
+      "sha256": "aaf753e97140c33958009dab73062d27abda7b68bb0d8fd09485dbe0027b5d75"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/observatory_multimodal_overlay_reconstruction.py",
+      "bytes": 939,
+      "sha256": "847513c74079bc22e1d1a275b8e3ba83b9751276acb6d053a7de3c94466d3a10"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l10_multimodal_draft_revision_loop.py",
+      "bytes": 73362,
+      "sha256": "cc01615c61243043b3f52b3e5435865f5c7d31ec6594b3a0a564e0dcd9ebd21e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l11_long_multimodal_evidence_player.py",
+      "bytes": 50382,
+      "sha256": "a3be24efa9ecf788c595acd08475ff56e603395abcd96a93da09d607a07ab380"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l12_interruption_recall_teacher_off.py",
+      "bytes": 65817,
+      "sha256": "de14f2b7c6bad20fb718a3f11fa3fbb1badaa5c0085e55e13270ef2d1e56b1ac"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l13_multitask_inattention_stability.py",
+      "bytes": 74157,
+      "sha256": "0f2dca7dc0e46dddaa9f1d36bf41ac40c236d5199a6841037a7f798fec23385e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l14_multi_unfinished_multitask_teacher_off.py",
+      "bytes": 65455,
+      "sha256": "93e12e0a46f170fd077e88b54d29cf5e7e53a6f1eb500b6cd241027c6471b86c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l15_multi_error_multitask_revision_teacher_off.py",
+      "bytes": 65607,
+      "sha256": "4ab569b322ff4ab5f38044b758caa2b3ebe977ef4dc6307d6499e9515c240d36"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l16_multimodal_openworld_generalization.py",
+      "bytes": 36285,
+      "sha256": "79a294319c06c94d5597095c5ca78f2a1e865834cd9927135d0232a0440abc94"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l17_multimodal_multitask_teacher_off.py",
+      "bytes": 79301,
+      "sha256": "8bb17ccbaa4b466fc4864170f8eb9f23a0033903b8f48da057541eb85a850441"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l18_long_evidence_replay_showcase.py",
+      "bytes": 51716,
+      "sha256": "e7f0754857145a527b50100462343ac3a36aef267766dcfd5df45d7fd9f0e49f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l19_open_uncertainty_multimodal_restraint.py",
+      "bytes": 60895,
+      "sha256": "edd6cfaa5f6e19033204135fb281c0a842907371ef2479f3190dc5d56bb835e2"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l1_skill_scaffold_draft_commit.py",
+      "bytes": 31335,
+      "sha256": "244e9d5bb3041cfcef03bc21abf42a4e026be5462f6a891dcd83686d301931d6"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l20_uncertainty_restraint_replay_showcase.py",
+      "bytes": 46214,
+      "sha256": "7bedaee28354a2923d8cd9a212fc7c2a162733ae31d3c96a616d542ab1f22498"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l2_building_block_generalization.py",
+      "bytes": 32580,
+      "sha256": "d39a98eb880cb3282a7bd642ab088b1267330848b5cb8c5f3b59261069fd5a22"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l3_multi_building_block_generalization.py",
+      "bytes": 37534,
+      "sha256": "fc408bc3874932bac1550e8639d8d65a53686bcfbe59eed32af54f693893f8e1"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l4_noisy_multimodal_generalization.py",
+      "bytes": 53712,
+      "sha256": "0ed4acd1819cc7002427c94253aebcf1c674341b0e52f1923f3a27061422a7d5"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l5_long_random_generalization.py",
+      "bytes": 34230,
+      "sha256": "103b6e6a60a6cdc8bca4d4b3d37beca74067397dd94bf798ca1a9b204ce54cc8"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l6_llm_judge_multiseed_stability.py",
+      "bytes": 27833,
+      "sha256": "fc5a232de774dcd9f5e189baefab8a34cb2931e38ec8e3ffdfb4cc7d6f3d3b3d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l7_skill_scaffold_fade_retention.py",
+      "bytes": 40637,
+      "sha256": "366950ea83c00e59208fca7f900fd6742d48abc2a55c61b124e227ae4ffbdbd8"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l7b_real_virtual_revision_fade.py",
+      "bytes": 50524,
+      "sha256": "61d6d0adfd8bf96445f5485ddd4058a62c5b0e9fa326f0c1a1a6abbcfe6c590b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l8_open_draft_revision.py",
+      "bytes": 53601,
+      "sha256": "d802b00da96876b13c4b01f86e8fb37e3723a52ffc0d3627e19f0875b47c098e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1l9_feedback_only_revision_learning.py",
+      "bytes": 38744,
+      "sha256": "4bc5610c15de138880848cd85c81e96c85f8841412639e61dff881ddabab350f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1m0_prototype_convergence_math_feasibility.py",
+      "bytes": 26871,
+      "sha256": "a3731f99ecbbed3f12169ad6f055aed47b0c74efd75119f1e043801ce8783dfc"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1m1_skill_scaffold_protocol_v2.py",
+      "bytes": 32691,
+      "sha256": "c9151596dd63ce579e9c6b5a50e3f39ec5aefaa3b09ced2b283bb419ed40f0ef"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/p1m2_cognitive_feeling_factory.py",
+      "bytes": 22215,
+      "sha256": "50a0f9ea8f5582788fac2eb7bc10511757f935a154710c254e8913cfdfd0d1c4"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public1_evidence_showcase.py",
+      "bytes": 20619,
+      "sha256": "1024b53289503c3f6a5143e4422bdacfbb7ab0a4fd74c4311522b06295f6819f"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public2_apv21_humanlike_evidence_showcase.py",
+      "bytes": 31360,
+      "sha256": "83767533e4764a6b77726d96455c065d4c39d64299c450e6eefde8118193103e"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public3_apv21_learning_generalization_showcase.py",
+      "bytes": 41092,
+      "sha256": "16b40da33246d63e8a0320759bb186194189db23b6ac9d5616640dac5c78fd4b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public4_apv21_beginner_evidence_showcase.py",
+      "bytes": 32370,
+      "sha256": "39be429ccd55836ff713ec21e40aea50cf8217903f5b8bebbf18b7483235466c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public5_apv21_interruption_inattention_showcase.py",
+      "bytes": 36946,
+      "sha256": "1fa55ddbf29f49ea1ca5df76729b9850c640d4b46785cbb84579ed93a84622ac"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public_language0_commonsense_showcase.py",
+      "bytes": 21195,
+      "sha256": "1563a05c48cc7f4a73faff2ecbdc392a5d658f52e80792e88303cfb57550d50d"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public_language1_commonsense3_showcase.py",
+      "bytes": 24128,
+      "sha256": "860cbe96106189f7382805212a06a4cf73db53a6f32e63a60c901757905ee747"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public_language2_commonsense4_showcase.py",
+      "bytes": 27015,
+      "sha256": "6dd1112c9f0362d8284c2bcc297513ccba0e94f986f69363145542838a32d494"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/public_math_graduation0_showcase.py",
+      "bytes": 21127,
+      "sha256": "fb8b26a1c2442ab9576ae0d79ab85065bc7447f69c25f42e7de6ea8bfdfa7c0c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/visualtext0_chinese_glyph_focus_prebricks.py",
+      "bytes": 36814,
+      "sha256": "a6997c4db626d32a0cd5632c7ff1fac10368e10f33dafbaffb22380b2c36013c"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/visualtext1_ui_word_focus_prebricks.py",
+      "bytes": 45442,
+      "sha256": "0ab2b8af6b7a5177e96599816c3af244da42d38a896e04fd69a01a01d3f4e7a1"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/visualtext2_phrase_focus_prebricks.py",
+      "bytes": 45707,
+      "sha256": "3a1c02614331c95a67fd5c8951cc46ec6764fdb738e40ddfe6ca3f79668694d3"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/visualtext3_realistic_ui_interference_reading.py",
+      "bytes": 60277,
+      "sha256": "09814dc24f1b16c064494068f8565795f65ba46b7493d899eb2d96d6f5bdc77b"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/visualtext4_ui_reading_random_retention.py",
+      "bytes": 36152,
+      "sha256": "9eb8bc91d9b13c6c68e2399a5cd3d1feee64eb062f863084a9fe7fc2914926b5"
+    },
+    {
+      "path": "GL_TaskBuilder/experiments/visualtext5_screenshot_like_ui_dryrun.py",
+      "bytes": 34490,
+      "sha256": "14fc350d32db0be72cb6dede38276d21da53cf8c46fcf2334ebd9ed2afaa33ab"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/__init__.py",
+      "bytes": 3749,
+      "sha256": "f187e1ac34e50790ef0fb085a89ab25aed6bea6005fe0320101113ab6c81c733"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/action_registry.py",
+      "bytes": 14118,
+      "sha256": "b308305cde823986956ae7f872fdea1341344bd9fb3325d11c109c724458a96b"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/ap_first_agent_bridge.py",
+      "bytes": 26853,
+      "sha256": "0a3686b4dcd3cbbe29cd9708b62ccd236651dbaaf7277fa7842e1108b2e5452e"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/ap_runtime_contract.py",
+      "bytes": 4463,
+      "sha256": "1cceea9475aa4af352b40bf69360258b4231c20a63e1c79833823a5371f0a9fc"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/asset_catalog.py",
+      "bytes": 10219,
+      "sha256": "e3ec165e92c58846b6378e91b1e243acac2615f1a45b4e01a3cb6ebcb67fd34a"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/asset_pack_contract.py",
+      "bytes": 2644,
+      "sha256": "ecc7c2dd1da712ce562a881b6b669de7d5df799442e5eda00893291090a26007"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/audit_snapshot.py",
+      "bytes": 2136,
+      "sha256": "dabf0313854bc4b6ddcd649b0eac1ce33e70acf7dbf1e8699ec0a11bdd2b3b22"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/boundary_linter.py",
+      "bytes": 7604,
+      "sha256": "2bf8860e4de38f9701c7b68ea79f38532192a15f9398d20cb54004b531ce7fe9"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/canvas_board_contract.py",
+      "bytes": 6858,
+      "sha256": "00ceb0df1d44e4ff498774b43db31d56e16b2e1101fbf62e217b44c249df63b7"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/dashboard_contract.py",
+      "bytes": 2004,
+      "sha256": "e339359606c1db372e5bfbfcbf5c843e67889591a5ebfe27d9778c246c01ce27"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/dependency_resolver.py",
+      "bytes": 5932,
+      "sha256": "d8a8ff2dc5e4b6f294cf85545981132d623378adc39529b95459e89c4733c7b2"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/event_bus.py",
+      "bytes": 4354,
+      "sha256": "af0dd22b4574fadfd8a953ad04fce5e02414f6aaab52d54a499b6c2b5f247a46"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/fairy_gate_contract.py",
+      "bytes": 2473,
+      "sha256": "bd01c84750ffc47ae5fd970508c86b77095d3c9b7a1539e870bb4daaa89f88d7"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/game_design_config.py",
+      "bytes": 5203,
+      "sha256": "16dad6077bc71c60834b594ed404a23cda403ea0dd10fcaeafee810fd46144d5"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/manifest_tools.py",
+      "bytes": 5759,
+      "sha256": "ecda2d863be37228e434d416ba5018d0632c0b5ded510eb03eb28d8f295808ca"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/min_runtime.py",
+      "bytes": 12451,
+      "sha256": "a14b4f63869483dd2fbb24685d165e6b8bd227365a9c3b556376896b247dc1fb"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/orchestrator.py",
+      "bytes": 2917,
+      "sha256": "9445c196a7a80b94cad71bd4179caa0e7c1a07f27f3822a3c50ef181353f9486"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/permission_model.py",
+      "bytes": 5063,
+      "sha256": "797713c915b9e15343552d2b1dd1fdd66d03dba5270aec0b81da0954bf56f5fc"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/pet_state.py",
+      "bytes": 2454,
+      "sha256": "0918af339365dbf74e67eba09b369764d21825e1a22a14aca6c3aad7076545de"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/product_kernel.py",
+      "bytes": 8189,
+      "sha256": "c734a5ad302c6fe9ac208c7e2956627aaa29cd9faa7a95ea0aa55aba7c877994"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/product_kernel_assets.py",
+      "bytes": 7228,
+      "sha256": "5935e7d6932c4fd311fcf40f6d1017d5ac237b5136b21257a0623e645822c3b3"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/product_kernel_contracts.py",
+      "bytes": 8228,
+      "sha256": "73b29d908c8ccd7eb225056212c90a24ae536be96aa9676a90190f84c679c5eb"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/product_kernel_game.py",
+      "bytes": 6819,
+      "sha256": "54782e2e6b9baebf2ffdce671d9e9089cd59f090bb802be3f129c2989f911c89"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/product_manifest.py",
+      "bytes": 5199,
+      "sha256": "3d0d7e67ca1bbde2ead1fdc0e8ebfce44db3b1505e5ea8844c13cf41805149db"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/progression_system.py",
+      "bytes": 3510,
+      "sha256": "3f6b100b1df88359e6f1f12a4c59040468fc4da2c0aba4b6160bb0de671751ab"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/quest_engine.py",
+      "bytes": 5392,
+      "sha256": "8c6b4d1d6aa7519022aa2e1aa420017eb3a01e50c77a5eda012990c43bf5fecb"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/skill_inventory.py",
+      "bytes": 2522,
+      "sha256": "1f78190419bfc7b6926dc98bd49f26fd6b5d0fd8ec97815b37871a532a72cac1"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/skill_package_manager.py",
+      "bytes": 5042,
+      "sha256": "f3493ca75ca4d391d65518304d1e48b784b9a8961ff618aa2e0e21c7d125f203"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/storage_layout.py",
+      "bytes": 2600,
+      "sha256": "fa8012d32f75eadfc4f6e0ccc4829b9555851ef53bf7ec7aff968c480118cd76"
+    },
+    {
+      "path": "GL_TaskBuilder/gl_runtime/ui_flow_contract.py",
+      "bytes": 4909,
+      "sha256": "17149a9f80d15da7f84e625911fa607cfb08e4f0746df6ab538522c767a98996"
+    },
+    {
+      "path": "GL_TaskBuilder/README.md",
+      "bytes": 7569,
+      "sha256": "d2e8267c93a17e404dcc507e173f7a0dec36d20f1fe4c88a6d9ec71197cb5d6f"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/audit_standard_teacher_protocol_maturity.py",
+      "bytes": 33290,
+      "sha256": "fd3e7d3ed305d0697eefa66bab301ab3ffd4b16b5797c84cba57235c3c551e4c"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/build_domain_memory_bundles_and_dedup_dryrun.py",
+      "bytes": 30059,
+      "sha256": "cd462c42313549d16ff4152c654f03f659e0a1400dba7fb4b1e349c51896f047"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/inventory_standard_teacher_protocol_memory_shards.py",
+      "bytes": 161,
+      "sha256": "51a804bb493e6ffe087a1c3bb3a031a960d28fed6f54469f1be149defb1912fa"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/request_claude_openworld_style_teacher.py",
+      "bytes": 15994,
+      "sha256": "471dafae8e472cceee39ee1908204d6cd86adeda4a56aea6f356d8da9a854fab"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_canvasskill0_basic_action_contract.py",
+      "bytes": 582,
+      "sha256": "c5a366e863424a202e6093af3cfe633769b4cc2de4566f130d3950f520a29ebf"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_canvasskill1_coordinate_axes.py",
+      "bytes": 564,
+      "sha256": "4921ded59a712db6dc14dd68ec938cd461d3c668d640d2307a43623854ddc716"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_canvasskill2_text_driven_coordinate_drawing.py",
+      "bytes": 609,
+      "sha256": "945231d8adac1742ba3700c457e1ff7300b1ed7f59d9ff09301427deda105cc3"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_canvasskill3_geometry_auxiliary_lines.py",
+      "bytes": 589,
+      "sha256": "3a21f788ca889c2a8aa75f1afa76c57a99ce598efa9412bf0018802ace678389"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_canvasskill4_geometry_proof_draft.py",
+      "bytes": 577,
+      "sha256": "c4690d845eb1c9e2550d3a6f8e7929814fb57f9d8ac42d06f7511aba4f8d09f5"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_canvasskill5_proof_draft_retention_interference.py",
+      "bytes": 619,
+      "sha256": "24d3b5a02db21079e13202645d6be0a01417906af565315909d18434df748c45"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_canvasskill6_proof_draft_transfer_new_combination.py",
+      "bytes": 625,
+      "sha256": "44cdd51b643bf96815aa5b11f1c371709f083b2e8a058f3ae6e20b56293d1c51"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense0_daily_language_bricks.py",
+      "bytes": 580,
+      "sha256": "e0d657ca8e57c142eea7deb7bb2ad81bfadc651a63884a2ec2f80883dd84d585"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense1_multiturn_dialogue_retention.py",
+      "bytes": 601,
+      "sha256": "7885bfe79227d886b70da6c295ec3ae0c22f670ee0734d71b9f337944c7e86eb"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense2_daily_dialogue_random_retention.py",
+      "bytes": 610,
+      "sha256": "90b419621eb3e0b42f80d06630d8beb23cecec2a20317cd2398a7298fb2cc639"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense3_open_daily_dialogue_interference_retention.py",
+      "bytes": 643,
+      "sha256": "1d0be75261cd7fc34b3f0dc9f953e3e8e00f6e785bc1cd52964e1eadec5f3fe4"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense4_open_dialogue_long_retention.py",
+      "bytes": 603,
+      "sha256": "ed164c9c9148201a24744e7a6b72d383ebaa7a70fdfe5c5ae9ad321ccd49e961"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense5_memory_cooled_dialogue_rehab.py",
+      "bytes": 601,
+      "sha256": "089b104a28f8381e69412db674310f941f1d79d1d395ce3646042ddf279d12a4"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense6_dialogue_fatigue_boundary.py",
+      "bytes": 592,
+      "sha256": "9a8907ac7df82b6f9ddf9d16cabb467f7144a1abd3d0c312765b5fdceb9ad22d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_commonsense7_mixed_daily_dialogue_retention.py",
+      "bytes": 607,
+      "sha256": "13b689970267977077af63614a439ef9cc15f249857ec56fe9454dd070fd8eef"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill10_llm_remedial_relation_naturalness.py",
+      "bytes": 909,
+      "sha256": "d492f6c20604dbaba9d1f5f9a9a67cdb09f6c6f28cd9f27bc453b835b010395c"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill11_second_remedial_semantic_generalization.py",
+      "bytes": 927,
+      "sha256": "3d1dddd5f559b688137211ce1d460e7bb86d4914ef49d64284d0c58716d469ad"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill12_live_failure_semantic_router.py",
+      "bytes": 894,
+      "sha256": "ce94083bd2a02e822fbabac3139060950dbec2eafbfdf9c5176a6da9e5723c4d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill13_open_dialogue_relation_router.py",
+      "bytes": 897,
+      "sha256": "52f7fca66cc6a13f84725de5e6c30c965a1eb425c9b26289cbbf68544d29db01"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill14_concept_life_event_router.py",
+      "bytes": 885,
+      "sha256": "8b5d69b789f33e9357a043f3bf698ae2e268f68f6191306e727a4162c7cf2890"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill15_llm_teacher_remedial_memory_pack.py",
+      "bytes": 906,
+      "sha256": "9a2aa23591f38436715a8407792181ec799f98409709faffcae56147381c34dc"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill16_cognitive_feeling_lexical_closure.py",
+      "bytes": 909,
+      "sha256": "f43cd166c34f8074cb70a455c45e1cf65d515f5130b939663b7b4e27a41244ad"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill17_desktop_pet_relation_bigpack.py",
+      "bytes": 894,
+      "sha256": "0973c88c2474475b6b86d2a729a69e50545a2bdea5ac8570f5612b9b804cd258"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill18_desktop_pet_remedial_relation_curriculum.py",
+      "bytes": 930,
+      "sha256": "f04dce0184f8e0bbf3b2ad765e392bad641dc2d1e0514677c166660611e6a979"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill19_live20_failure_remedial_curriculum.py",
+      "bytes": 917,
+      "sha256": "46cd9e471c3954063c5a1f939463d9c59a510becc6334ef6a6137d6c167d9095"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill20r_reward_successor_temporal_memory_curriculum.py",
+      "bytes": 816,
+      "sha256": "06eb264d3d0039e456d034a9beb8ffc0dd6554aca2f2f5610fd5d7ca2593c121"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill21_concise_long_context_continuity.py",
+      "bytes": 775,
+      "sha256": "3ea10dc1d43e7e82a523793ca89cd23f5d24b5af8f1b95722a9d12c2280d0b07"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill22_spontaneous_user_teaching_recall.py",
+      "bytes": 778,
+      "sha256": "bd97c64656eafe4ea98fcc2b06855d4f05004a1d6bf8a81bf8e909800173a584"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill23_memorystorev2_import_teacher_off_recall.py",
+      "bytes": 799,
+      "sha256": "9af3cddbcd5fefda38074e26774ce1769893d59c171cdd0d288626e010e7b4c7"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill24_runtimev2_persistent_memory_teacher_off_recall.py",
+      "bytes": 820,
+      "sha256": "59da47d887382c80b77c78bbb849314d7b5093d52d50717f2705f0c42ce5a2cf"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill25_interference_reread_self_correction.py",
+      "bytes": 953,
+      "sha256": "de36fb80f6bcd6f70dfc754b67566801e619aa3bd066d1674186fab1a47289b0"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill26_medium_scale_chinese_selftest.py",
+      "bytes": 935,
+      "sha256": "e388949eca8d50b0bc985b22f001da9b91ca8ab7cd5f33b17cb5fa72f925cad2"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill5_relation_memory_charwise_generation.py",
+      "bytes": 624,
+      "sha256": "4d33d43078cf53145625394a875f6fe4a4079930f55fa64e70b613d775779f9d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill6_large_scale_daily_chinese_trainer.py",
+      "bytes": 907,
+      "sha256": "b4c4419443dfb7136a5540d052d9b3e0c4de9c7202ac3395975299e0675aa5b6"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill7_natural_semantic_dialogue_eval.py",
+      "bytes": 820,
+      "sha256": "5e053d6c97fecea6dd6828bcd9d5aaa3f72e82643899e8bf3b6998b1fb7d0f85"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill8_llm_teacher_openworld_semantics.py",
+      "bytes": 852,
+      "sha256": "42e737718c392031faea1d90440655eacea642b8a840c1b25fd982909df1a457"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_dailydialogueskill9_live_llm_teacher_random300_audit.py",
+      "bytes": 903,
+      "sha256": "b5eda632f03026981030848116a7e2ac02d71eae1bfc92efc423ecb59d69cc24"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext0_synthetic_ui_action_sandbox.py",
+      "bytes": 598,
+      "sha256": "530eb0e175c469f6935657d93cace97413a4b94bdd7fb7fb9d40dcfffb6601e1"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext10_real_desktop_dryrun_adapter.py",
+      "bytes": 601,
+      "sha256": "2fafd36617116b84f7c4b5d744d281f57c7c3f9663facd755f113514ebca19c3"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext11_long_dryrun_session_retention.py",
+      "bytes": 607,
+      "sha256": "849293bbb2cad557bad1833de31edab579bb1d1ff8d8d3aa6b200ba84b432283"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext12_phrase_guided_dryrun_bridge.py",
+      "bytes": 601,
+      "sha256": "81c9a14e1537437b6e0f48497e0e286b681cd887de5a4ec3823f3b9739874165"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext12b_visual_only_phrase_dryrun_audit.py",
+      "bytes": 616,
+      "sha256": "29e88f921386ef2f42213e8c10bbde8c4c2e66a9638dbc1985fb6ab1f02f2263"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext13_screenshot_like_phrase_action_dryrun.py",
+      "bytes": 630,
+      "sha256": "6a7f3ed37b53c094fd1817ae4dd751238089bbe258a8e76846a9cd5237c03d8c"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext14_long_screenshot_like_dryrun_retention.py",
+      "bytes": 633,
+      "sha256": "23b54e194c1d6d6b5735bb5e70ad524e86a6b2c95b1aa84ac8d9c6de825e04e7"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext1_synthetic_ui_input_sequence.py",
+      "bytes": 598,
+      "sha256": "c4171e8592ed0cd032d1a1d960301860bcc268321b8b2fe499bd053c39a3e37b"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext2_synthetic_result_selection.py",
+      "bytes": 595,
+      "sha256": "82e0399055e5cdc7e1bb6378c1baa375e53d74b00e9c47b01403db44f6959c2c"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext3_synthetic_content_browse_preference.py",
+      "bytes": 622,
+      "sha256": "38ebb84e3a4aaf6e32834fe5ac6a72db9f93ad4667bca09562133cdcd2c87bbf"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext4_multiround_synthetic_browse_flow.py",
+      "bytes": 613,
+      "sha256": "e566150148a6bac1c0f8c581b058be1a6e61e18122847a8e635087e5a268ba87"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext5_multiwindow_multitask_ui_flow.py",
+      "bytes": 604,
+      "sha256": "2bac8133e06e421fd99b821957cf63f253d921fc075140efd7fecb338bb1de71"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext6_safe_desktop_gate_sandbox.py",
+      "bytes": 592,
+      "sha256": "b941f70008a234fb554066f9498a710a22951d7764dd69c088e738c302199c6e"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext7_long_multiapp_workflow_sandbox.py",
+      "bytes": 607,
+      "sha256": "5ba868c594d2259ce0f97a061cc4b20fa7f052e7175d767caf466efff93f4086"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext8_delayed_verification_memory_sandbox.py",
+      "bytes": 622,
+      "sha256": "3ab3efc139bcb1dcd47368bc4d4426c260193fd70708d5fc4a519a534703b75a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_desktoptext9_distractor_memory_competition.py",
+      "bytes": 604,
+      "sha256": "9b22860fe80987d132b7b1dd28363f12bacba1977960025d3269cdb5dfd1622f"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_gl_apfirst_agent_bridge_demo.py",
+      "bytes": 585,
+      "sha256": "e006c4d85b44b169261e2e3d4596eab30c50af14b0103cc2ebdb0feec0816a24"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_gl_minruntime0_demo.py",
+      "bytes": 561,
+      "sha256": "8735236375dfd5f162d5ea0355c865d176a3230691d9503957a63bae2882ecef"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_gl_productkernel0_demo.py",
+      "bytes": 572,
+      "sha256": "945c5ca479a9b611bfef44eac976b5a39e2a2beeed1864e4d8e7ba719fcfa46a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_gl_productkernel1_contract_demo.py",
+      "bytes": 600,
+      "sha256": "fe5cc4cfe740b971f3bd24f9a5ce1cfa2d271b86f6750ab307d8698596a483f6"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_gl_productkernel2_asset_demo.py",
+      "bytes": 591,
+      "sha256": "031cf3813d0c829cb35f2101d6b4c6a236e1f7f50ce9920717439a3ddc110101"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_gl_productkernel3_game_demo.py",
+      "bytes": 587,
+      "sha256": "3ea30a9d9f2b80e8a5b54c0b31e493aac378a0b141a614fb36340f2c845df1b6"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_langmath0_word_problem_language_bricks.py",
+      "bytes": 592,
+      "sha256": "7e744083de50e07b44b6cdc4d3834326e845ed152e9325815589e95417af4898"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_langmath1_reading_variants_retention.py",
+      "bytes": 586,
+      "sha256": "b4b5f14d68d4f5906b8eb0423521c4ab30652a4536bdd38093d8e4452994c37d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_langmath2_random_retention_feedback.py",
+      "bytes": 583,
+      "sha256": "b31370015c82d73dff0e4c578d9548280da10f35eb1ceca59e491d9c5e6f7fc5"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longmemory1_layered_fidelity_rehab_recall.py",
+      "bytes": 603,
+      "sha256": "c866e01def255046a8ce6d94e07bf5bfa410eeb81b4c293cd760fdedab8da2b8"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longmemory2_slow_focus_fast_snapshot_prefetch.py",
+      "bytes": 613,
+      "sha256": "1fd341df5a5357fb6097fc0baaaf0cdf1243cc09ebb7967c98b61f93b41c90ab"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longrun0_public_evidence_report.py",
+      "bytes": 917,
+      "sha256": "f8b2eda6d1e312edb7fd7ee3d6ae08964a82bbd6991846076e62081498e2dd73"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longrun1_evidence_dashboard.py",
+      "bytes": 1021,
+      "sha256": "c694bdeb59970007fe65d647bd8eaa0fd3b7b6d45213416a95bf2ef5f9761368"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longrun2_integrated_evidence.py",
+      "bytes": 1025,
+      "sha256": "c1c8f8085e8b2b529a5ad32f55e587444e121f7006b294ee9e528a5256a24908"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longrun3_long_episode_dashboard.py",
+      "bytes": 1078,
+      "sha256": "da599fcccb1a0c282ea6fa32d5cba1a101bd2fa2780352d6c86d0ec501c8d973"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longrun4_persistence_replay_dashboard.py",
+      "bytes": 1141,
+      "sha256": "57e26c9a6610fa9e6346efe9fcf05afd8d96458a92fb8d271407ac0af1d0d5ce"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_longrun5_temporal_applicability_dashboard.py",
+      "bytes": 1238,
+      "sha256": "9d4b6f28abc83c899730398a469f43af54672fcdf0b01bd0bf4078a15c123387"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math0_digit_quantity_sequence_blocks.py",
+      "bytes": 586,
+      "sha256": "e057d32ea51abd7bc1db1c7c8f0e7e51d07d9aec3b9de851704a7ade7fb46732"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math10_two_digit_vertical_multiplication.py",
+      "bytes": 598,
+      "sha256": "2505c33d05b9b5eea69f309fef1cd22e6f91d9cff67ca12d1aa95cf004f93927"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math11_two_digit_multiplication_random_retention.py",
+      "bytes": 622,
+      "sha256": "c5acb3862f55a99291328b3b44eeee28dbcc173ac892d8825345b692bbf7d993"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math12_three_by_two_vertical_multiplication.py",
+      "bytes": 607,
+      "sha256": "88ce13109ad8a722648e5fb6e3ba95d4ac37a9e967993166522e1fdf6616932f"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math13_three_by_two_random_retention.py",
+      "bytes": 586,
+      "sha256": "504200e7617d5dc76c74a44fe4d9a27df1c24e912ac95ae981de7f4f2933f3c6"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math14_division_prebricks.py",
+      "bytes": 553,
+      "sha256": "9b9b7ee8c910eadb38e2439bbb84a0bba5c0f0b96d278209296c1962d1e8b6a1"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math15_one_digit_vertical_division.py",
+      "bytes": 580,
+      "sha256": "ed2e9da4a325371dfc2cd21292fd771ba2d8558eebaa138f44b00f9ba6229e5a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math16_one_digit_division_random_retention.py",
+      "bytes": 604,
+      "sha256": "d4c4d9403f7cc880c2c5fde496749216845b58f9548b98d44968918bfc5004ea"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math17_zero_quotient_long_division.py",
+      "bytes": 582,
+      "sha256": "d3995d68661309279a03abccdd0a6998d85e06e7d6e1cc31f1297e61e740f579"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math18_two_digit_divisor_trial_adjust.py",
+      "bytes": 591,
+      "sha256": "68dd238cc35921bfef41e1f20709b4f0103ef6334bf4e4d159430a882ce7f980"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math19_two_digit_divisor_vertical_division.py",
+      "bytes": 604,
+      "sha256": "91ae92b9e4006a9c0606a9098febdf4aa413f8c85547d337750ee8719e281f8a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math1_single_digit_add_sub_persistence.py",
+      "bytes": 592,
+      "sha256": "43125d2e3d34d38e97ba94d74e8a1211ea07fe5cc49a8f09e8be21c4363c413e"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math20_two_digit_divisor_random_retention.py",
+      "bytes": 601,
+      "sha256": "f9930ceeae664ac84e750044bb83114d38ee1948d9e666f949aa0ba6b40a4d53"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math21_division_word_problem_verification.py",
+      "bytes": 601,
+      "sha256": "b8388fed50ad02554a8ef01bc3957a04ca3f4d4ef8f5c1c958d10710a674615a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math21b_division_word_problem_random_retention.py",
+      "bytes": 616,
+      "sha256": "b3ca41e631ec8a79875e47cf911939c28b8c72fd094c5a4cc4ea92059fdb3b0e"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math22_mixed_word_problem_prebricks.py",
+      "bytes": 583,
+      "sha256": "e2453127b93cc26354c61a6f5103bd66c1c22b82ab1d7211bfda78bd7ca1b37b"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math23_mixed_word_problem_bridge.py",
+      "bytes": 574,
+      "sha256": "d55fed6d361caaaf4eb4649aa28be4b7123bca613188a9d033ae42d1451b1681"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math24_mixed_word_problem_random_retention.py",
+      "bytes": 604,
+      "sha256": "8bee902f9e3bf1f2c998913345446593cef4bd4ab5bfafead61eca44563424b3"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math24b_strict_vertical_word_problem_audit.py",
+      "bytes": 604,
+      "sha256": "24a4adf0e054606921cee9b5050a93cb3f307f0f6915c6e7c5a5f57a8455bd69"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math25_linear_equation_prebricks.py",
+      "bytes": 574,
+      "sha256": "cca4959ff1b2e282c028eb4126a0f8f65eb1adb46d87df84ec9ee4e8d1690175"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math26_linear_equation_random_retention.py",
+      "bytes": 595,
+      "sha256": "cdc04856f8b75bb32aa36c0bb130166a83399a5bab8b87350622ce30f21ce96a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math27_equation_word_problem_bridge.py",
+      "bytes": 583,
+      "sha256": "f0c2a34bba987fdeba5ca5b9d523267e59f077b31ff1ad320425d848440e5670"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math28_equation_word_problem_interference_retention.py",
+      "bytes": 631,
+      "sha256": "272c5801e5df6e8fbc34336c7522bd1a379b5d82f9ab5d2386326921af33ca4c"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math2_random_feedback_revision_accumulation.py",
+      "bytes": 607,
+      "sha256": "b214c2e452017d17130026646e3deab020bdb502e32d8d676df596a66d169fe5"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math3_ten_within_random_retention.py",
+      "bytes": 577,
+      "sha256": "d155a0e44cef9d21683a128d31cab8c3b91af5a71a095fd1b254d49f7018656d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math4_carry_borrow_process_bridge.py",
+      "bytes": 577,
+      "sha256": "3de44e12b3a05bb9188c8cf31b70b8f5c86615fdc87c0010410f80bbf156a2b0"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math5_vertical_two_digit_add_sub.py",
+      "bytes": 574,
+      "sha256": "fa5438e2261e4ad559e2688d114428109f56fd9e759a81c3b8e6900adc012441"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math6_two_digit_vertical_random_retention.py",
+      "bytes": 601,
+      "sha256": "78a457941fb0cf41cbf85e3631b96861edbe47b42a39901431573db7add56d15"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math7_multi_digit_vertical_add_sub.py",
+      "bytes": 580,
+      "sha256": "e4334234cdaaa15a51cfff5ab08f0e60c9e95c9cde90778c38c36c66053f9f59"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math8_multi_digit_random_retention.py",
+      "bytes": 580,
+      "sha256": "d8494114b782ff73f491cc7f31da0eebd7735d71fcfabb14994fcfc1de6f6816"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_math9_multiplication_bricks.py",
+      "bytes": 559,
+      "sha256": "98a9ed0ad99d35ae64a3c8f1d4fdc2f659fe391291898d28d0217f75485c87ed"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_memorymerge0_daily_dialogue_persistent_import_audit.py",
+      "bytes": 721,
+      "sha256": "9b136cf87586ff2322c843cd7fe489cbdc41115e9923d07cf3294376f629b7ae"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_multimodalchinese1_foundation_vocabulary.py",
+      "bytes": 568,
+      "sha256": "ca252ea6c2ba7a2307df886cf909c5050e0bec687ce51ff13be2335377c5f5ad"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_multimodalchinese2_grammar_bridge.py",
+      "bytes": 547,
+      "sha256": "b7155453fd91697c4bca02cbba168bf9fa1cca36d2ed163aa3a21e8a682b7d5a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_multimodalchinese_ui_readout3.py",
+      "bytes": 535,
+      "sha256": "fbdc238ff0eeebef5996ed8cdbf154d9a34a0ad8e1929dffa1c6c9b28b25e665"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l10_multimodal_draft_revision_loop.py",
+      "bytes": 586,
+      "sha256": "baec3cd988b1267c5c23810c041196e0b500f1526f1b13376ceb5d1f5e8521e9"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l11_long_multimodal_evidence_player.py",
+      "bytes": 589,
+      "sha256": "d9f9c19f802ac19e7dbee25940d214da50b293216c8373d66b73ac74c20a3aee"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l12_interruption_recall_teacher_off.py",
+      "bytes": 587,
+      "sha256": "187a350360ea2e4f9cd1a26967c03f873500aa84e680f2bf0323b6e76ec559b1"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l13_multitask_inattention_stability.py",
+      "bytes": 590,
+      "sha256": "41b1f873d22dfabd56d2c6de8ba0fc47ce15873a19d064b9bfdf1875ccae6ba4"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l14_multi_unfinished_multitask_teacher_off.py",
+      "bytes": 608,
+      "sha256": "06b78be1de39a0b70e38759a6546f3b2dc7b522c8125841e505363bf0297c41b"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l15_multi_error_multitask_revision_teacher_off.py",
+      "bytes": 620,
+      "sha256": "2ef22e3bbd96bd0c006fa0c811978c089f0ebc6900d456dc31e18b8670e18ee6"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l16_multimodal_openworld_generalization.py",
+      "bytes": 599,
+      "sha256": "4d5e804109dc17c1fa730ca3c3b09d6bb4185fcf399936003cbdf6abf3732e98"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l17_multimodal_multitask_teacher_off.py",
+      "bytes": 590,
+      "sha256": "90f82f058b5ada19aaead0f44d8b12d8ccef13ced4d4483e551d5a8af2ffc8a5"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l18_long_evidence_replay_showcase.py",
+      "bytes": 583,
+      "sha256": "9909ece030fa76fdb2cf1b86f48fdf7157848a22c05ca4550df2e694e7414220"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l19_open_uncertainty_multimodal_restraint.py",
+      "bytes": 609,
+      "sha256": "00e2d4c5228c597203e4e44c919d662c1331262378664841315e364849d2c86d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l1_skill_scaffold_draft_commit.py",
+      "bytes": 701,
+      "sha256": "f2368d21e349cb271c0fda2a8fcf992f48fec969fc4e81fe5a1730e863a922e2"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l20_uncertainty_restraint_replay_showcase.py",
+      "bytes": 607,
+      "sha256": "628201adfa3f1a729bb487df7de3dfe0828131a3660673cfe0fff26b0d40360f"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l2_building_block_generalization.py",
+      "bytes": 780,
+      "sha256": "bc24fc9d5bfbefbb41030a28d41e33867d265c74f22ac763a1d60b3224d0181a"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l3_multi_building_block_generalization.py",
+      "bytes": 800,
+      "sha256": "e8355f84063f13f66c9a66e1e6048d72933c90049450e723283b82a9acfcdbda"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l4_noisy_multimodal_generalization.py",
+      "bytes": 784,
+      "sha256": "17ae10e8a55073b84a08ab0ce5956bb0b5d3d36b99838abb63422f8ce6607573"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l5_long_random_generalization.py",
+      "bytes": 950,
+      "sha256": "b2e8ecb20ae9a110f972618c9066c0c0b031bcb8636e2d98bd5cff8b20182cdf"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l6_llm_judge_multiseed_stability.py",
+      "bytes": 997,
+      "sha256": "1ee9d5a1891213b86a8bdf9c13f323695b0ad79851e5cf2896a8a8f94bef0930"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l7_skill_scaffold_fade_retention.py",
+      "bytes": 937,
+      "sha256": "fd7ef54da632c1089d7cfed17ae63798370d0e819ec08792273624567a526b26"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l7b_real_virtual_revision_fade.py",
+      "bytes": 1002,
+      "sha256": "96cbcdeff7a6c84bf2e7049be1a0ce9efdc95e890c33eae7d43503548662a804"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l8_open_draft_revision.py",
+      "bytes": 548,
+      "sha256": "6f9b337d22eb890631b15e5051c98befae64ba0daa6eb8cb8a5beb5c873c3117"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1l9_feedback_only_revision_learning.py",
+      "bytes": 584,
+      "sha256": "1eb12b94ef9baa661f15f0daf1f6c85b195bab8ba358ecdf75b21efa3933156f"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1m0_prototype_convergence_math_feasibility.py",
+      "bytes": 607,
+      "sha256": "a25c3a6e29cadc643976121523142c73e777c1aaf131e1b83cc47fdf56475e17"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1m1_skill_scaffold_protocol_v2.py",
+      "bytes": 571,
+      "sha256": "5142ea5bd8f25f70951df133275f1a59d187ddae80fd5e43653eebc4d5c079e2"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_p1m2_cognitive_feeling_factory.py",
+      "bytes": 568,
+      "sha256": "ee78da816fa460d7d056012ed1de55f00051e74078fe07f840b70b7d408d4d38"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public1_evidence_showcase.py",
+      "bytes": 894,
+      "sha256": "5d261d143e89eaf9100b19fc493e38bebd5d64d37a72870a4c42fb47cb7cd28d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public2_apv21_humanlike_evidence_showcase.py",
+      "bytes": 1036,
+      "sha256": "7a110e6bf3ae609d98950f84b634c70dc3a45a2d70c3784faa1fe317fff06aa9"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public3_apv21_learning_generalization_showcase.py",
+      "bytes": 996,
+      "sha256": "920bafc11d0a7c03e9e14e5af214131a0f62e9e2dc4f5e146b493a4b48013a28"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public4_apv21_beginner_evidence_showcase.py",
+      "bytes": 598,
+      "sha256": "27eb7dab4ae83ac98ef2a3b6bebd6ddeb31cf9f2104b47820b8e43b2f6ff21df"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public5_apv21_interruption_inattention_showcase.py",
+      "bytes": 628,
+      "sha256": "1873d0e712902a2c85cec44dbf1b8e5dd3ec9f3eed9af55e1697144f0229564e"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public_language0_commonsense_showcase.py",
+      "bytes": 589,
+      "sha256": "bb450e98235a2eac7a4dc59b9f0d8707c36b366e13e65039ea6191261ab0ce6b"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public_language1_commonsense3_showcase.py",
+      "bytes": 592,
+      "sha256": "cf400e45c0a5f6dca8d5118eb197a40afd0a2a4b74586449ed516a06367f2c53"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public_language2_commonsense4_showcase.py",
+      "bytes": 592,
+      "sha256": "8cf49fd18f0d57b1dddafbbc1ddc52c9bee6dabe9cd214a2544ff52bce4b392f"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_public_math_graduation0_showcase.py",
+      "bytes": 574,
+      "sha256": "525d34e4059f2db9b833b51581bd485d23d8192523b2c1da88e6f846d9af5a42"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_visualtext0_chinese_glyph_focus_prebricks.py",
+      "bytes": 601,
+      "sha256": "c57261608fbd334ce229b63bc3f3645fe2444de6726a61dbcdf3b4ee7f71f05d"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_visualtext1_ui_word_focus_prebricks.py",
+      "bytes": 583,
+      "sha256": "a52e969aeb588c9ce26ab179c6b18b543651339184ad5305e8f987edb9f15a90"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_visualtext2_phrase_focus_prebricks.py",
+      "bytes": 580,
+      "sha256": "5d67ddb8b864a123acb33addcf66303dbcc0a433ce5e0c5991407f1c27287af0"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_visualtext3_realistic_ui_interference_reading.py",
+      "bytes": 613,
+      "sha256": "f42190cbf9da4f9d051489c50a9fa043da8a2861ef3e3cc740bd28aea3f91852"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_visualtext4_ui_reading_random_retention.py",
+      "bytes": 595,
+      "sha256": "e477a265f7d99d00ac38f2d986743daba1745a6809fb9e5875e956ed265e8c0c"
+    },
+    {
+      "path": "GL_TaskBuilder/scripts/run_visualtext5_screenshot_like_ui_dryrun.py",
+      "bytes": 589,
+      "sha256": "bf657cead27843b2f49ec0542adb1d6488d84f59fae05173bf1e0b80e0ac327a"
+    },
+    {
+      "path": "GL_TaskBuilder/SKILL_PACKAGES.md",
+      "bytes": 113168,
+      "sha256": "298bbba26dce25f0b584eb57476b86e837fb1a663c52c6e056e074b1395b7615"
+    },
+    {
+      "path": "GL_TaskBuilder/tests/test_gl_openworld_controlled_live_fresh300_run.py",
+      "bytes": 12393,
+      "sha256": "9048e94650cfc39e389d6759326b2141a1d23336a1e24cdbbad125663a6c618b"
+    },
+    {
+      "path": "GL_TaskBuilder/tests/test_gl_skill38_codex_fresh300_frozen_bank.py",
+      "bytes": 9063,
+      "sha256": "89dca4400505eb29481ba0b73948da223dfd793e4ef122a80fca1ca1e03804be"
+    },
+    {
+      "path": "GL_TaskBuilder/tests/test_gl_skill38_codex_fresh300_teacher_off_run.py",
+      "bytes": 12067,
+      "sha256": "b42a0512eb89a3d45f8ad30c37fe896b981dde284c339ff7db535f1fd33f4126"
+    },
+    {
+      "path": "GL_TaskBuilder/tests/test_gl_skill38_open_dialogue_fresh300_readiness.py",
+      "bytes": 10562,
+      "sha256": "f7d32b50d77d9901ecb33b0cf409ba96474939c0e88a55cff2345779b4d50b24"
+    },
+    {
+      "path": "learning_events.py",
+      "bytes": 10771,
+      "sha256": "2affb42fbd32d9644a2826b32af92756ff1b3dc1f72cd865d1cd97d0cd8873d7"
+    },
+    {
+      "path": "legacy_apv2/__init__.py",
+      "bytes": 61,
+      "sha256": "903e4ecd1e1ffc6a5545fb1e6f2cfbbe1ea95a90a008e215bbe46c694f601d7c"
+    },
+    {
+      "path": "legacy_apv2/sensors/__init__.py",
+      "bytes": 53,
+      "sha256": "f27220ffc49e69f49e24e96153113b97b89cbc8b991443479cac9afb79388bdb"
+    },
+    {
+      "path": "legacy_apv2/sensors/hearing_sensor_v1.py",
+      "bytes": 75618,
+      "sha256": "9be4cf21de17e4ad8ff31288bc1094010ee1466da2d1b38a547a193971686986"
+    },
+    {
+      "path": "legacy_apv2/sensors/stream_adapter_v1.py",
+      "bytes": 27137,
+      "sha256": "e8227264b69b8e21ed19d9dac917290e2da871bc38651b123e85c1bc0968fad8"
+    },
+    {
+      "path": "legacy_apv2/sensors/text_sensor_v2.py",
+      "bytes": 5697,
+      "sha256": "ea7f8ccdd551dd6dc1f9fbc047c1cda1d8541d4ee301275ad457c5176460d837"
+    },
+    {
+      "path": "legacy_apv2/sensors/video_decoder_v1.py",
+      "bytes": 8817,
+      "sha256": "1ed0593e19f1842a8a2d88afc8f88c09867216a2fb40753a427cc1d930885178"
+    },
+    {
+      "path": "legacy_apv2/sensors/vision_sensor_v1.py",
+      "bytes": 215569,
+      "sha256": "667532ea8410acabae0308292b2d82c43e0d2596599dc44b05d0af4821ffb8e7"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 2417,
+      "sha256": "e1db998d75606eff4858a0e0f13994a1906766547e2990bf188fa8a7007b080a"
+    },
+    {
+      "path": "memory/__init__.py",
+      "bytes": 363,
+      "sha256": "ac2b02328ec023710539f287a3214a7ec6435533f9e392ccc7baa9908d7c6964"
+    },
+    {
+      "path": "memory/assets/__init__.py",
+      "bytes": 85,
+      "sha256": "557d4237a505317f0c1627f15f1212f8175e8fce4c0d1caa897616b330806c70"
+    },
+    {
+      "path": "memory/assets/asset_store.py",
+      "bytes": 9394,
+      "sha256": "9536f32e4c9c2130a896595d21b1af8d3b8a7aec7b202b97b7f25a58cfe22d49"
+    },
+    {
+      "path": "memory/embedding/__init__.py",
+      "bytes": 65,
+      "sha256": "45d6259a71b40c605c9688187f7c8a8d798f7784564c57be60328783f8b4c041"
+    },
+    {
+      "path": "memory/embedding/online_store.py",
+      "bytes": 25505,
+      "sha256": "bf00e75f3abb6588ae8a0e9e2b8d5d01c54886d7cc89db7359efa43482949bbe"
+    },
+    {
+      "path": "memory/layered_fidelity.py",
+      "bytes": 23773,
+      "sha256": "f09aa45e13d9b84e54c3dc89d65d121800b71a1c43ffce72a726ccaaa1eac8d2"
+    },
+    {
+      "path": "memory/persistence/__init__.py",
+      "bytes": 983,
+      "sha256": "27ea925dab289501ddaaeb2005afb90a269e89306aed6880ee16deb75b4aaf82"
+    },
+    {
+      "path": "memory/persistence/base.py",
+      "bytes": 3082,
+      "sha256": "2b2060bbf3b057da5e855c5912ba9a96760edc04beefabd62e67f623108231bf"
+    },
+    {
+      "path": "memory/persistence/jsonl_store.py",
+      "bytes": 7252,
+      "sha256": "d2c6c7272940810a2f1c2c3cbea8dcf0795e25f53b0e12b14e9187a99c3bdb4f"
+    },
+    {
+      "path": "memory/persistence/pg_health.py",
+      "bytes": 5382,
+      "sha256": "8d3db03d375054b032a4c7512d7200043e2203d53ac219284bdfce9f0ddb2a88"
+    },
+    {
+      "path": "memory/persistence/postgres_store.py",
+      "bytes": 27183,
+      "sha256": "f188b07110e5ff2ab00facf7c208b66e1ff02333970bd16da4c3885bf06aed05"
+    },
+    {
+      "path": "memory/persistence/recording.py",
+      "bytes": 4865,
+      "sha256": "a3748e79cefaf94f7e94ef5ea2b6ab3c8d8a01cabc9759d77731709f25850f73"
+    },
+    {
+      "path": "memory/persistence/schema.py",
+      "bytes": 10563,
+      "sha256": "2882e292cd71ddf4d9e72e7a0fd340f59b2a70ee90d771af3d095223cb138aa3"
+    },
+    {
+      "path": "memory/persistence/sqlite_store.py",
+      "bytes": 98871,
+      "sha256": "ea6cb832c3b8d9462ec48f702c29db1b44b922bdfd7911866005df9b57aabd0e"
+    },
+    {
+      "path": "memory/relations/__init__.py",
+      "bytes": 99,
+      "sha256": "bcb1ccc3bf2d07d36779223a71f4ef7a3148b0164673e54f741fcd0268cace09"
+    },
+    {
+      "path": "memory/relations/relative_relation_store.py",
+      "bytes": 30543,
+      "sha256": "b0c1acf54e7fbd682d64f67f6f75281830346294a3cfaffa4ec3b4436a930fdf"
+    },
+    {
+      "path": "memory/retrieval/__init__.py",
+      "bytes": 149,
+      "sha256": "4fd3298329df6c5daa40be27157eee2ffaf3e9b89a07698040b2c05704060bdd"
+    },
+    {
+      "path": "memory/retrieval/faiss_index.py",
+      "bytes": 7409,
+      "sha256": "1c4be6e4dff8fe7cfeda6183a1a1f865d85ef07fdf81871c181552fed2405584"
+    },
+    {
+      "path": "memory/retrieval/hash_vector_index.py",
+      "bytes": 3756,
+      "sha256": "611dbac1a331e0d2f174b6d184ce51d15a254d435ea0e4c0a61e3637c3802490"
+    },
+    {
+      "path": "memory/retrieval/numeric_feature_index.py",
+      "bytes": 10183,
+      "sha256": "99c65286025b295e288ed4ece426d422bf81a5c9f12e169ec2d4c10f3957e31e"
+    },
+    {
+      "path": "memory/retrieval/posting_index.py",
+      "bytes": 8734,
+      "sha256": "7ead7f18f1f53a6ddef931f9cad16e0c2589e91bf70b138de1ea2e49802be35e"
+    },
+    {
+      "path": "memory/short_term/__init__.py",
+      "bytes": 371,
+      "sha256": "018b56c1082b193e639323c1c6f91c17825a38ae48f4ba123e6ba76774a5d444"
+    },
+    {
+      "path": "memory/short_term/echo_buffer.py",
+      "bytes": 21292,
+      "sha256": "1112ce5df1d1c8baeb835d396dd3ffbfa71427ed1264257d808cb581b75178a8"
+    },
+    {
+      "path": "memory/short_term/focus_buffer.py",
+      "bytes": 26781,
+      "sha256": "d8f374cd778ead605bcd79a22f73dab0e77655e5e45ed1a5b8c539a344ea35cd"
+    },
+    {
+      "path": "memory/short_term/focus_successor_bias.py",
+      "bytes": 18332,
+      "sha256": "7a5ffe75c75f97c0571fbb141d01298037b810b64345efba943d307198ce4e6a"
+    },
+    {
+      "path": "memory/short_term/memory_window.py",
+      "bytes": 33476,
+      "sha256": "07e451cb12c3ab0050cf6bab794046568eb9ea984bf8b75486dae24c242d1531"
+    },
+    {
+      "path": "memory/short_term/slot_packet.py",
+      "bytes": 23693,
+      "sha256": "56b98a290e58792fbe8fa5ff46bece46ac45c72c1feddf5841f056f3ae05d25b"
+    },
+    {
+      "path": "memory/spacetime/__init__.py",
+      "bytes": 56,
+      "sha256": "908765ab19d59ac34cbce9502aef3cd3eaf8c1f77e2b6130995274ffc3c7f82c"
+    },
+    {
+      "path": "memory/spacetime/transition_store.py",
+      "bytes": 12349,
+      "sha256": "eb501dc619acd3d47d6b632a9233e6a691263083bc3475fb6ca6c446c76f50f7"
+    },
+    {
+      "path": "memory/store/__init__.py",
+      "bytes": 68,
+      "sha256": "bdf32e0a67ffa46e56d1a085d66c7675399eaea09242b90c4cb7718b842c871e"
+    },
+    {
+      "path": "memory/store/memory_store.py",
+      "bytes": 318039,
+      "sha256": "0e09dddaf7cff0388b698ac42d2f37775140ee603eb3351f2121bcd04f4f48a3"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 977,
+      "sha256": "9f2a8107418ed7e16852b98fdb9894c1060c459b4dd91eea8861c170180a94d1"
+    },
+    {
+      "path": "observatory/__init__.py",
+      "bytes": 859,
+      "sha256": "88644279f06d6408d7a013a4fec553e40eae8949cf082f834725f63f8e94920f"
+    },
+    {
+      "path": "observatory/reconstruct.py",
+      "bytes": 70157,
+      "sha256": "200ebf9498845d6cf78f969c1197aaae3ecda45a596161c2445098dcfc98606f"
+    },
+    {
+      "path": "observatory/render_model.py",
+      "bytes": 96251,
+      "sha256": "a458c498cb2024345ba53f45f10e4125ef1177b035aa796131a12b0ccc893dc3"
+    },
+    {
+      "path": "observatory/server.py",
+      "bytes": 33202,
+      "sha256": "ea0dd3a5adc7df18f5bbf16fc21332c739cf82d1eda0a8cbfc25fa1be270deab"
+    },
+    {
+      "path": "observatory/trace_view.py",
+      "bytes": 2192,
+      "sha256": "adc8cbccb026cf90fefd9a5fb4e60701eb3b6c60eb077dd505d473619ea0d330"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1598,
+      "sha256": "c7173b006e200207764b48ddb5599230dc9527a38be5db041d2d869718e3bafb"
+    },
+    {
+      "path": "sensors/__init__.py",
+      "bytes": 137,
+      "sha256": "02db5e4de9205ec06bcce4742ae8d1f4f3da9500bf15c954a89a8e0184e554c3"
+    },
+    {
+      "path": "sensors/audio/__init__.py",
+      "bytes": 163,
+      "sha256": "613f5a54395d9c747e7a231fb4be7d4d32bb677c308bcad73f5c8789fbb4a5da"
+    },
+    {
+      "path": "sensors/audio/legacy_bridge.py",
+      "bytes": 3581,
+      "sha256": "85be07497f8bed4d160ea39520744f2f768f8819693fc06f4c1b5d6d02b1ba44"
+    },
+    {
+      "path": "sensors/audio/numeric_sensor.py",
+      "bytes": 31263,
+      "sha256": "cb5fba2ab03489b048dee415b78b59a75f4a0d25605384c048e19fff483649d2"
+    },
+    {
+      "path": "sensors/reconstruction_payload.py",
+      "bytes": 2449,
+      "sha256": "43a8676eb343531f8b36315a18a570959d7ee67606b6c91e2414a4b521c55e6e"
+    },
+    {
+      "path": "sensors/text/__init__.py",
+      "bytes": 132,
+      "sha256": "26ffbdc14bad7b8d2ec3e8294a00b4f6dedfe06c6bfcc1bdd48ddeed6ecdbbf8"
+    },
+    {
+      "path": "sensors/text/sensor.py",
+      "bytes": 3171,
+      "sha256": "b0e61450dc43e33efcbdeccf352c191201aab52fdc46923b7e990a676007380e"
+    },
+    {
+      "path": "sensors/vision/__init__.py",
+      "bytes": 167,
+      "sha256": "e01a9880a0c082ee9f3250a03b2a098bfd39d4b2ca9cda0c0d3d9e7ce6473fa6"
+    },
+    {
+      "path": "sensors/vision/legacy_bridge.py",
+      "bytes": 4427,
+      "sha256": "229c96ed5fd58834714eeecc0fd2af7decf3062ce1de8f6218d0d3bd57800d3a"
+    },
+    {
+      "path": "sensors/vision/numeric_sensor.py",
+      "bytes": 56771,
+      "sha256": "54ebd6ca92b825423d77f0d75e663ae2013d3256112f0e70f84aab084cb29c50"
+    },
+    {
+      "path": "skill_registry/ap_learned_skill_registry.json",
+      "bytes": 22026,
+      "sha256": "9300926ed722c1d3ca55f94adadbe3306b6406a1bfea6a92d03dd5a0a43cfd78"
+    },
+    {
+      "path": "skill_registry/AP_LearnedSkillRegistry_Report_20260603.md",
+      "bytes": 9048,
+      "sha256": "ac2c919e72d92d14690b8d357c6d57cbe4822d3c4024de77607e7429b5a2615d"
+    },
+    {
+      "path": "skill_registry/packages/countloop0_object_quantity_experience_package.json",
+      "bytes": 4887,
+      "sha256": "683162379967a9134dd2d4c0d65820e0cb7e5201580437435c8dbf1262229cad"
+    },
+    {
+      "path": "skill_registry/packages/elementary_math_nosolver0_skill_package.json",
+      "bytes": 16013,
+      "sha256": "20ab0811d11ceb450b4d58a7d381fd6e78441f6bd3a0a1f7fecfdf0e7741be2c"
+    },
+    {
+      "path": "skill_registry/packages/elementary_math_nosolver1_skill_package.json",
+      "bytes": 23224,
+      "sha256": "9ffd9a69721cbfe5dbe257053152a04c25884072498dab60b957c6a13ab5cbd0"
+    },
+    {
+      "path": "skill_registry/packages/elementary_math_nosolver2_skill_package.json",
+      "bytes": 28818,
+      "sha256": "e89f04741b7f99ce0a7ab49485597751b33432e57d1b395e0923ef0571d58823"
+    },
+    {
+      "path": "skill_registry/packages/elementary_math_nosolver3_skill_package.json",
+      "bytes": 271646,
+      "sha256": "f4a3640ae409cb7b6564630e60241ef327a66599d3f7e2fe1a4e5a4366540f92"
+    },
+    {
+      "path": "skill_registry/packages/elementary_math_nosolver4_skill_package.json",
+      "bytes": 240620,
+      "sha256": "5a65faf2228b90a531da1a135faff55109a9657e465cb8294af4ab0e81436487"
+    },
+    {
+      "path": "skill_registry/packages/math_fullchain1_skill_package.json",
+      "bytes": 45517,
+      "sha256": "4b978fc704af720e7e7069bc942c7a73095c71b82e21c4b4e1b1c66aa38f345f"
+    },
+    {
+      "path": "strict_core/__init__.py",
+      "bytes": 223,
+      "sha256": "e257441f9a014f68ace812ca7f645304b38867e740d75a07439f03e695559136"
+    },
+    {
+      "path": "strict_core/common.py",
+      "bytes": 3355,
+      "sha256": "29ae82e2f2fcde1637ca1de847b0c04b64e878b907b381761927508f47fd4625"
+    },
+    {
+      "path": "strict_core/environments.py",
+      "bytes": 12667,
+      "sha256": "7abd45e1b9707691deb69d2c68d43815328d707a4b35171f8a7a625a8dd3b058"
+    },
+    {
+      "path": "strict_core/experiments.py",
+      "bytes": 22026,
+      "sha256": "b3de9f56bbaee0d9d92e0bb1f296150c7c3eb84452466779db240364d4ddb8b3"
+    },
+    {
+      "path": "strict_core/policies.py",
+      "bytes": 15872,
+      "sha256": "d1ec6e18e0ba771c84057d82b2b8c5441aee57afc14c823885c66dccd6a5c307"
+    },
+    {
+      "path": "strict_core/runtime_bridge.py",
+      "bytes": 9186,
+      "sha256": "f374b79ecc2bc4c70bc5856208ce6f5f80e0e967a455f91ce7e5d7fbae9f9a00"
+    }
+  ]
+}

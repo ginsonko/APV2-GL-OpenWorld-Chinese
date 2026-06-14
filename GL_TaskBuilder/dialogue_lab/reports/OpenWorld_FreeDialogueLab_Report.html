@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>APV2.1 自由对话底座测试平台报告</title>
+<style>
+body{margin:0;background:#f5f7f8;color:#182025;font-family:"Microsoft YaHei",Arial,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px}
+h1{font-size:26px;margin:0 0 8px}
+.sub{color:#5d6970;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.metric{background:white;border:1px solid #dce3e6;border-radius:8px;padding:14px}
+.metric b{display:block;font-size:24px;margin-top:6px}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+li{display:flex;justify-content:space-between;gap:12px;background:white;border:1px solid #dce3e6;border-radius:8px;padding:10px}
+.ok b{color:#087f5b}.bad b{color:#c92a2a}.optional b{color:#5d6970}
+table{width:100%;border-collapse:collapse;background:white;border-radius:8px;overflow:hidden;border:1px solid #dce3e6}
+td{padding:8px 10px;border-bottom:1px solid #edf1f2;font-size:13px}
+code{background:#e8eef0;padding:2px 5px;border-radius:4px}
+</style>
+</head>
+<body><main>
+<h1>APV2.1 自由对话底座测试平台报告</h1>
+<div class="sub">半真实 runtime 试放工具；只展示真实 AP tick、draft、commit 与 observatory 重建，不替学生侧作答。</div>
+<section class="grid">
+<div class="metric">通过状态<b>PASS</b></div>
+<div class="metric">Turn<b>2</b></div>
+<div class="metric">Frame<b>12</b></div>
+<div class="metric">Committed<b>1</b></div>
+</section>
+<h2>记忆持久化</h2>
+<table>
+<tr><td>当前后端</td><td>sqlite_local</td></tr>
+<tr><td>长程 ready</td><td>True</td></tr>
+<tr><td>策略</td><td>SQLite local embedded by default; PostgreSQL/pgvector optional for advanced deployments</td></tr>
+<tr><td>阻断项</td><td>无</td></tr>
+</table>
+<h2>验收清单</h2><ul><li class="ok"><span>frontend_shell_exists</span><b>PASS</b></li>
+<li class="ok"><span>config_persisted</span><b>PASS</b></li>
+<li class="ok"><span>session_persisted</span><b>PASS</b></li>
+<li class="ok"><span>durable_memory_attached</span><b>PASS</b></li>
+<li class="ok"><span>sqlite_memory_attached</span><b>PASS</b></li>
+<li class="ok"><span>memory_persistence_available</span><b>PASS</b></li>
+<li class="ok"><span>jsonl_debug_fallback_not_default</span><b>PASS</b></li>
+<li class="ok"><span>frames_recorded</span><b>PASS</b></li>
+<li class="ok"><span>draft_surface_visible</span><b>PASS</b></li>
+<li class="ok"><span>observatory_reconstruction_present</span><b>PASS</b></li>
+<li class="ok"><span>short_term_slots_present</span><b>PASS</b></li>
+<li class="ok"><span>logs_present</span><b>PASS</b></li>
+<li class="ok"><span>student_side_llm_false</span><b>PASS</b></li>
+<li class="ok"><span>no_hidden_solver_flags</span><b>PASS</b></li></ul>
+<h2>进阶可选项</h2><ul><li class="optional"><span>postgres_pgvector_memory_attached</span><b>OFF</b></li></ul>
+<h2>边界</h2><table><tr><td>student_side_llm</td><td>False</td></tr>
+<tr><td>student_side_provider_called</td><td>False</td></tr>
+<tr><td>answer_table_lookup</td><td>False</td></tr>
+<tr><td>regex_answer_route</td><td>False</td></tr>
+<tr><td>keyword_hard_gate</td><td>False</td></tr>
+<tr><td>full_sentence_macro</td><td>False</td></tr>
+<tr><td>hidden_solver</td><td>False</td></tr>
+<tr><td>calculator_macro</td><td>False</td></tr>
+<tr><td>external_text_role</td><td>ordinary_state_field_SA_only</td></tr>
+<tr><td>ui_role</td><td>read_trace_and_send_user_input_only</td></tr>
+<tr><td>commit_policy</td><td>only_text_commit_event_enters_chat_as_ap_reply</td></tr></table>
+<h2>路径</h2><p><code>C:\Users\Administrator\AppData\Local\Temp\pytest-of-Administrator\pytest-2416\test_free_dialogue_lab_platfor0\dialogue_lab</code></p>
+</main></body></html>

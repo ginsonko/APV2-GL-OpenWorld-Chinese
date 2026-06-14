@@ -1,0 +1,1735 @@
+{
+  "package_schema": "gl_learning_experiment_package/apv22_stage0_6_ladder_v1",
+  "artifact_id": "gl_apv22_stage0_6_learning_ladder",
+  "created_at": "2026-06-10",
+  "boundary": {
+    "artifact_id": "gl_apv22_stage0_6_learning_ladder",
+    "route": "GL staged learning evidence micro-domain",
+    "domain": "unknown_word_micro_domain",
+    "apv22_base_required": true,
+    "base_migration_required": true,
+    "gl_learning_protocol_scope": true,
+    "stage0_6_growth_observation": true,
+    "open_world_maturity_claim": false,
+    "skill37_live_training_run": false,
+    "live_fresh300_run": false,
+    "strict30_substitutes_fresh300": false,
+    "ap_core_runtime_proof_claimed_by_gl": false,
+    "gl_replay_claimed_as_ap_core_proof": false,
+    "product_shell_claimed_as_ap_native_learning": false,
+    "student_side_llm": false,
+    "student_side_live_llm": false,
+    "student_side_provider_called": false,
+    "answer_table_lookup": false,
+    "regex_answer_route": false,
+    "hard_keyword_reply_router": false,
+    "full_sentence_macro": false,
+    "full_sentence_committed_in_one_tick": false,
+    "hidden_solver": false,
+    "external_text_direct_final_reply_condition": false,
+    "external_text_direct_innate_action_bias": false
+  },
+  "summary": {
+    "passed": true,
+    "artifact_id": "gl_apv22_stage0_6_learning_ladder",
+    "stage_count": 7,
+    "stage_pass": 7,
+    "stage_partial": 0,
+    "stage_fail": 0,
+    "base_migration_passed": true,
+    "teacher_off_stage_count": 7,
+    "cold_retest_stage_count": 7,
+    "ablation_stage_count": 7,
+    "student_side_llm_count": 0,
+    "answer_table_lookup_count": 0,
+    "regex_answer_route_count": 0,
+    "full_sentence_macro_count": 0,
+    "hidden_solver_count": 0,
+    "skill37_live_training_run": false,
+    "live_fresh300_run": false,
+    "open_world_maturity_claim": false
+  },
+  "stage_results": [
+    {
+      "stage": 0,
+      "name": "被动观察 / 社会感知",
+      "verdict": "pass",
+      "claim": "Unknown surface text is observed as ordinary state material and packed into short-term narrative slot rows.",
+      "observed": {
+        "input_surface": "yunbud",
+        "slot_labels": [
+          "short_term_slot::summary",
+          "short_term_slot::item::text::yunbud",
+          "short_term_slot::item::text_action::draft_state",
+          "short_term_slot::item::text_revision_opportunity::start_empty_draft",
+          "short_term_slot::order::0::text::yunbud",
+          "short_term_slot::order::1::text_action::draft_state",
+          "short_term_slot::order::2::text_revision_opportunity::start_empty_draft",
+          "short_term_slot::continuity"
+        ],
+        "slot_virtual_mass": 0.1518,
+        "state_pool_readback_labels": [
+          "short_term_slot::summary",
+          "short_term_slot::item::text::yunbud",
+          "short_term_slot::item::text_action::draft_state",
+          "short_term_slot::item::text_revision_opportunity::start_empty_draft",
+          "short_term_slot::order::0::text::yunbud",
+          "short_term_slot::order::1::text_action::draft_state",
+          "short_term_slot::order::2::text_revision_opportunity::start_empty_draft",
+          "short_term_slot::continuity"
+        ],
+        "short_term_slot_snapshot_labels": [
+          "short_term_slot::summary",
+          "short_term_slot::item::text::yunbud",
+          "short_term_slot::item::text_action::draft_state",
+          "short_term_slot::item::text_revision_opportunity::start_empty_draft",
+          "short_term_slot::order::0::text::yunbud",
+          "short_term_slot::order::1::text_action::draft_state",
+          "short_term_slot::order::2::text_revision_opportunity::start_empty_draft",
+          "short_term_slot::continuity"
+        ],
+        "state_memory_label_preview": [
+          "text::yunbud",
+          "feeling::surprise",
+          "action::inspect_residual",
+          "feeling::dissonance",
+          "action::recall_recent_context",
+          "action::scan_visual_field",
+          "control::visual_gaze",
+          "feeling::uncertainty",
+          "action::widen_audio_band",
+          "feeling::pressure",
+          "action_inhibition::llm_think",
+          "action::wait",
+          "expectation_pressure::pressure",
+          "action::widen_visual_focus",
+          "feeling::evidence_gap",
+          "control::auditory_band"
+        ],
+        "ablation_short_term_slot_disabled_item_count": 0
+      },
+      "teacher_off_probe": true,
+      "cold_retest": "not_applicable_stage0_observation_only",
+      "ablation": {
+        "short_term_slot_disabled": true
+      },
+      "failure_boundary": "No final reply may be selected directly from the external text surface."
+    },
+    {
+      "stage": 1,
+      "name": "Echo Imitation",
+      "verdict": "pass",
+      "claim": "The learner can bind a seen token surface to low-granularity character actions.",
+      "observed": {
+        "target_surface": "yunbud",
+        "type_char_count": 6,
+        "event_types": [
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "read_buffer",
+          "commit_reply"
+        ],
+        "final_buffer": "yunbud",
+        "full_sentence_macro_count": 0
+      },
+      "micro_action_trace": [
+        {
+          "event_type": "type_char",
+          "stage": 1,
+          "char_index": 0,
+          "char": "y",
+          "buffer": "y",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 1,
+          "char_index": 1,
+          "char": "u",
+          "buffer": "yu",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 1,
+          "char_index": 2,
+          "char": "n",
+          "buffer": "yun",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 1,
+          "char_index": 3,
+          "char": "b",
+          "buffer": "yunb",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 1,
+          "char_index": 4,
+          "char": "u",
+          "buffer": "yunbu",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 1,
+          "char_index": 5,
+          "char": "d",
+          "buffer": "yunbud",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "read_buffer",
+          "stage": 1,
+          "buffer": "yunbud",
+          "revision": false,
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false
+          }
+        },
+        {
+          "event_type": "commit_reply",
+          "stage": 1,
+          "teacher_off": true,
+          "buffer": "yunbud",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        }
+      ],
+      "teacher_off_probe": true,
+      "cold_retest": "not_required_for_echo_probe",
+      "ablation": {
+        "full_sentence_macro_available": false
+      },
+      "failure_boundary": "A one-step full-sentence action would fail this stage."
+    },
+    {
+      "stage": 2,
+      "name": "Successor Prediction",
+      "verdict": "pass",
+      "claim": "A cue can carry a next-step successor peak and a weaker temporal tail.",
+      "observed": {
+        "cue": "cue::yunbud",
+        "shaped_rows": [
+          {
+            "successor_memory_id": "s1",
+            "lag": 1,
+            "kernel": 1.0,
+            "predicted_labels": [
+              "reply_family::ask_teach"
+            ],
+            "predicted_energy": [
+              1.0
+            ]
+          },
+          {
+            "successor_memory_id": "s2",
+            "lag": 2,
+            "kernel": 0.42,
+            "predicted_labels": [
+              "teacher_content::water_marker"
+            ],
+            "predicted_energy": [
+              0.42
+            ]
+          },
+          {
+            "successor_memory_id": "s3",
+            "lag": 3,
+            "kernel": 0.2688,
+            "predicted_labels": [
+              "reply_family::concise_answer"
+            ],
+            "predicted_energy": [
+              0.2688
+            ]
+          }
+        ],
+        "flat_kernels_when_lag_ablation": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "teacher_off_probe": true,
+      "cold_retest": "successor_shape_retested_by_static_store",
+      "ablation": {
+        "lag_shaping_disabled_flattens_kernel": true
+      },
+      "failure_boundary": "A fixed n-gram or keyword route without lag-shaped C/Cn energy would fail this stage."
+    },
+    {
+      "stage": 3,
+      "name": "Multi-Reply Aggregation",
+      "verdict": "pass",
+      "claim": "The same cue can retrieve multiple plausible response families instead of one fixed answer.",
+      "observed": {
+        "query": [
+          "cue::yunbud"
+        ],
+        "winner_rows": [
+          {
+            "memory_id": "mem-4",
+            "source_text": "calm_soft_ack",
+            "score": 2.668,
+            "reply_families": [
+              "reply_family::soft_ack"
+            ],
+            "state_labels": [
+              "state::calm_companion"
+            ],
+            "keyword_labels": [
+              "keyword::here",
+              "keyword::quiet"
+            ],
+            "matched_labels": [
+              "cue::yunbud"
+            ],
+            "residual_absorption": {
+              "schema_id": "residual_b_recall_round/v1",
+              "round_index": 1,
+              "winner_memory_id": "mem-4",
+              "winner_score": 2.668,
+              "match_efficiency": 0.8817,
+              "matched_labels": [
+                "cue::yunbud"
+              ],
+              "drained_labels": [
+                "cue::yunbud"
+              ],
+              "residual_mass_before": 1.0,
+              "residual_mass_after": 0.277,
+              "policy": "one_b_per_round_matched_sa_absorption"
+            }
+          },
+          {
+            "memory_id": "mem-3",
+            "source_text": "learned_concise_answer",
+            "score": 2.4621,
+            "reply_families": [
+              "reply_family::concise_answer"
+            ],
+            "state_labels": [
+              "state::learned_closure"
+            ],
+            "keyword_labels": [
+              "keyword::water",
+              "keyword::marker"
+            ],
+            "matched_labels": [
+              "cue::yunbud"
+            ],
+            "residual_absorption": {
+              "schema_id": "residual_b_recall_round/v1",
+              "round_index": 2,
+              "winner_memory_id": "mem-3",
+              "winner_score": 2.4621,
+              "match_efficiency": 0.8685,
+              "matched_labels": [
+                "cue::yunbud"
+              ],
+              "drained_labels": [
+                "cue::yunbud"
+              ],
+              "residual_mass_before": 0.277,
+              "residual_mass_after": 0.0797,
+              "policy": "one_b_per_round_matched_sa_absorption"
+            }
+          },
+          {
+            "memory_id": "mem-2",
+            "source_text": "low_grasp_ask_repeat",
+            "score": 2.3914,
+            "reply_families": [
+              "reply_family::ask_repeat"
+            ],
+            "state_labels": [
+              "state::low_grasp"
+            ],
+            "keyword_labels": [
+              "keyword::repeat",
+              "keyword::again"
+            ],
+            "matched_labels": [
+              "cue::yunbud"
+            ],
+            "residual_absorption": {
+              "schema_id": "residual_b_recall_round/v1",
+              "round_index": 3,
+              "winner_memory_id": "mem-2",
+              "winner_score": 2.3914,
+              "match_efficiency": 0.8621,
+              "matched_labels": [
+                "cue::yunbud"
+              ],
+              "drained_labels": [
+                "cue::yunbud"
+              ],
+              "residual_mass_before": 0.0797,
+              "residual_mass_after": 0.0234,
+              "policy": "one_b_per_round_matched_sa_absorption"
+            }
+          },
+          {
+            "memory_id": "mem-1",
+            "source_text": "low_grasp_ask_teach",
+            "score": 2.3735,
+            "reply_families": [
+              "reply_family::ask_teach"
+            ],
+            "state_labels": [
+              "state::low_grasp"
+            ],
+            "keyword_labels": [
+              "keyword::dont_know",
+              "keyword::teach_me"
+            ],
+            "matched_labels": [],
+            "residual_absorption": null
+          }
+        ],
+        "unique_reply_families": [
+          "reply_family::ask_repeat",
+          "reply_family::ask_teach",
+          "reply_family::concise_answer",
+          "reply_family::soft_ack"
+        ],
+        "matched_cue_rounds": 3
+      },
+      "teacher_off_probe": true,
+      "cold_retest": "family_set_recalled_without_teacher_text",
+      "ablation": {
+        "single_answer_route_used": false
+      },
+      "failure_boundary": "A one-prompt-one-answer table would expose only one family and fail this stage."
+    },
+    {
+      "stage": 4,
+      "name": "Process-Paradigm Binding",
+      "verdict": "pass",
+      "claim": "The same external cue shifts response family when the internal process state changes.",
+      "observed": {
+        "top_family_by_probe": {
+          "low_grasp": "reply_family::ask_teach",
+          "learned_closure": "reply_family::concise_answer",
+          "calm_companion": "reply_family::soft_ack",
+          "cue_only_ablation": "reply_family::soft_ack"
+        },
+        "probe_rows": {
+          "low_grasp": [
+            {
+              "memory_id": "mem-1",
+              "source_text": "low_grasp_ask_teach",
+              "score": 8.7634,
+              "reply_families": [
+                "reply_family::ask_teach"
+              ],
+              "state_labels": [
+                "state::low_grasp"
+              ],
+              "keyword_labels": [
+                "keyword::dont_know",
+                "keyword::teach_me"
+              ],
+              "matched_labels": [
+                "cue::yunbud",
+                "keyword::teach_me",
+                "state::low_grasp"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 1,
+                "winner_memory_id": "mem-1",
+                "winner_score": 8.7634,
+                "match_efficiency": 0.985,
+                "matched_labels": [
+                  "cue::yunbud",
+                  "keyword::teach_me",
+                  "state::low_grasp"
+                ],
+                "drained_labels": [
+                  "cue::yunbud",
+                  "keyword::teach_me",
+                  "state::low_grasp"
+                ],
+                "residual_mass_before": 3.25,
+                "residual_mass_after": 0.625,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-2",
+              "source_text": "low_grasp_ask_repeat",
+              "score": 5.9131,
+              "reply_families": [
+                "reply_family::ask_repeat"
+              ],
+              "state_labels": [
+                "state::low_grasp"
+              ],
+              "keyword_labels": [
+                "keyword::repeat",
+                "keyword::again"
+              ],
+              "matched_labels": [
+                "cue::yunbud",
+                "state::low_grasp"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 2,
+                "winner_memory_id": "mem-2",
+                "winner_score": 5.9131,
+                "match_efficiency": 0.8957,
+                "matched_labels": [
+                  "cue::yunbud",
+                  "state::low_grasp"
+                ],
+                "drained_labels": [
+                  "cue::yunbud",
+                  "state::low_grasp"
+                ],
+                "residual_mass_before": 0.625,
+                "residual_mass_after": 0.2728,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-4",
+              "source_text": "calm_soft_ack",
+              "score": 2.5074,
+              "reply_families": [
+                "reply_family::soft_ack"
+              ],
+              "state_labels": [
+                "state::calm_companion"
+              ],
+              "keyword_labels": [
+                "keyword::here",
+                "keyword::quiet"
+              ],
+              "matched_labels": [],
+              "residual_absorption": null
+            }
+          ],
+          "learned_closure": [
+            {
+              "memory_id": "mem-3",
+              "source_text": "learned_concise_answer",
+              "score": 8.7828,
+              "reply_families": [
+                "reply_family::concise_answer"
+              ],
+              "state_labels": [
+                "state::learned_closure"
+              ],
+              "keyword_labels": [
+                "keyword::water",
+                "keyword::marker"
+              ],
+              "matched_labels": [
+                "cue::yunbud",
+                "keyword::water",
+                "state::learned_closure"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 1,
+                "winner_memory_id": "mem-3",
+                "winner_score": 8.7828,
+                "match_efficiency": 0.985,
+                "matched_labels": [
+                  "cue::yunbud",
+                  "keyword::water",
+                  "state::learned_closure"
+                ],
+                "drained_labels": [
+                  "cue::yunbud",
+                  "keyword::water",
+                  "state::learned_closure"
+                ],
+                "residual_mass_before": 3.25,
+                "residual_mass_after": 0.625,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-4",
+              "source_text": "calm_soft_ack",
+              "score": 2.5731,
+              "reply_families": [
+                "reply_family::soft_ack"
+              ],
+              "state_labels": [
+                "state::calm_companion"
+              ],
+              "keyword_labels": [
+                "keyword::here",
+                "keyword::quiet"
+              ],
+              "matched_labels": [
+                "cue::yunbud"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 2,
+                "winner_memory_id": "mem-4",
+                "winner_score": 2.5731,
+                "match_efficiency": 0.6848,
+                "matched_labels": [
+                  "cue::yunbud"
+                ],
+                "drained_labels": [
+                  "cue::yunbud"
+                ],
+                "residual_mass_before": 0.625,
+                "residual_mass_after": 0.4578,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-2",
+              "source_text": "low_grasp_ask_repeat",
+              "score": 2.5285,
+              "reply_families": [
+                "reply_family::ask_repeat"
+              ],
+              "state_labels": [
+                "state::low_grasp"
+              ],
+              "keyword_labels": [
+                "keyword::repeat",
+                "keyword::again"
+              ],
+              "matched_labels": [],
+              "residual_absorption": null
+            }
+          ],
+          "calm_companion": [
+            {
+              "memory_id": "mem-4",
+              "source_text": "calm_soft_ack",
+              "score": 8.7666,
+              "reply_families": [
+                "reply_family::soft_ack"
+              ],
+              "state_labels": [
+                "state::calm_companion"
+              ],
+              "keyword_labels": [
+                "keyword::here",
+                "keyword::quiet"
+              ],
+              "matched_labels": [
+                "cue::yunbud",
+                "keyword::quiet",
+                "state::calm_companion"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 1,
+                "winner_memory_id": "mem-4",
+                "winner_score": 8.7666,
+                "match_efficiency": 0.985,
+                "matched_labels": [
+                  "cue::yunbud",
+                  "keyword::quiet",
+                  "state::calm_companion"
+                ],
+                "drained_labels": [
+                  "cue::yunbud",
+                  "keyword::quiet",
+                  "state::calm_companion"
+                ],
+                "residual_mass_before": 3.25,
+                "residual_mass_after": 0.625,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-1",
+              "source_text": "low_grasp_ask_teach",
+              "score": 2.5576,
+              "reply_families": [
+                "reply_family::ask_teach"
+              ],
+              "state_labels": [
+                "state::low_grasp"
+              ],
+              "keyword_labels": [
+                "keyword::dont_know",
+                "keyword::teach_me"
+              ],
+              "matched_labels": [
+                "cue::yunbud"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 2,
+                "winner_memory_id": "mem-1",
+                "winner_score": 2.5576,
+                "match_efficiency": 0.6835,
+                "matched_labels": [
+                  "cue::yunbud"
+                ],
+                "drained_labels": [
+                  "cue::yunbud"
+                ],
+                "residual_mass_before": 0.625,
+                "residual_mass_after": 0.458,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-2",
+              "source_text": "low_grasp_ask_repeat",
+              "score": 2.5018,
+              "reply_families": [
+                "reply_family::ask_repeat"
+              ],
+              "state_labels": [
+                "state::low_grasp"
+              ],
+              "keyword_labels": [
+                "keyword::repeat",
+                "keyword::again"
+              ],
+              "matched_labels": [],
+              "residual_absorption": null
+            }
+          ],
+          "cue_only_ablation": [
+            {
+              "memory_id": "mem-4",
+              "source_text": "calm_soft_ack",
+              "score": 2.668,
+              "reply_families": [
+                "reply_family::soft_ack"
+              ],
+              "state_labels": [
+                "state::calm_companion"
+              ],
+              "keyword_labels": [
+                "keyword::here",
+                "keyword::quiet"
+              ],
+              "matched_labels": [
+                "cue::yunbud"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 1,
+                "winner_memory_id": "mem-4",
+                "winner_score": 2.668,
+                "match_efficiency": 0.8817,
+                "matched_labels": [
+                  "cue::yunbud"
+                ],
+                "drained_labels": [
+                  "cue::yunbud"
+                ],
+                "residual_mass_before": 1.0,
+                "residual_mass_after": 0.277,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-3",
+              "source_text": "learned_concise_answer",
+              "score": 2.4621,
+              "reply_families": [
+                "reply_family::concise_answer"
+              ],
+              "state_labels": [
+                "state::learned_closure"
+              ],
+              "keyword_labels": [
+                "keyword::water",
+                "keyword::marker"
+              ],
+              "matched_labels": [
+                "cue::yunbud"
+              ],
+              "residual_absorption": {
+                "schema_id": "residual_b_recall_round/v1",
+                "round_index": 2,
+                "winner_memory_id": "mem-3",
+                "winner_score": 2.4621,
+                "match_efficiency": 0.8685,
+                "matched_labels": [
+                  "cue::yunbud"
+                ],
+                "drained_labels": [
+                  "cue::yunbud"
+                ],
+                "residual_mass_before": 0.277,
+                "residual_mass_after": 0.0797,
+                "policy": "one_b_per_round_matched_sa_absorption"
+              }
+            },
+            {
+              "memory_id": "mem-2",
+              "source_text": "low_grasp_ask_repeat",
+              "score": 2.3914,
+              "reply_families": [
+                "reply_family::ask_repeat"
+              ],
+              "state_labels": [
+                "state::low_grasp"
+              ],
+              "keyword_labels": [
+                "keyword::repeat",
+                "keyword::again"
+              ],
+              "matched_labels": [],
+              "residual_absorption": null
+            }
+          ]
+        },
+        "cue_only_ablation_is_ambiguous": true
+      },
+      "teacher_off_probe": true,
+      "cold_retest": "stateful family retained under delayed recall query",
+      "ablation": {
+        "remove_process_state": "cue_only_ablation loses explicit paradigm control"
+      },
+      "failure_boundary": "If cue::yunbud alone directly selected the final family, this would be a surface route, not process binding."
+    },
+    {
+      "stage": 5,
+      "name": "Keyword Organization",
+      "verdict": "pass",
+      "claim": "Teacher-off recall can organize process-relevant keywords before mature grammar.",
+      "observed": {
+        "query": [
+          "cue::yunbud",
+          "state::low_grasp",
+          "keyword::teach_me"
+        ],
+        "winner_rows": [
+          {
+            "memory_id": "mem-1",
+            "source_text": "low_grasp_ask_teach",
+            "score": 8.7634,
+            "reply_families": [
+              "reply_family::ask_teach"
+            ],
+            "state_labels": [
+              "state::low_grasp"
+            ],
+            "keyword_labels": [
+              "keyword::dont_know",
+              "keyword::teach_me"
+            ],
+            "matched_labels": [
+              "cue::yunbud",
+              "keyword::teach_me",
+              "state::low_grasp"
+            ],
+            "residual_absorption": {
+              "schema_id": "residual_b_recall_round/v1",
+              "round_index": 1,
+              "winner_memory_id": "mem-1",
+              "winner_score": 8.7634,
+              "match_efficiency": 0.985,
+              "matched_labels": [
+                "cue::yunbud",
+                "keyword::teach_me",
+                "state::low_grasp"
+              ],
+              "drained_labels": [
+                "cue::yunbud",
+                "keyword::teach_me",
+                "state::low_grasp"
+              ],
+              "residual_mass_before": 3.25,
+              "residual_mass_after": 0.625,
+              "policy": "one_b_per_round_matched_sa_absorption"
+            }
+          },
+          {
+            "memory_id": "mem-2",
+            "source_text": "low_grasp_ask_repeat",
+            "score": 5.9131,
+            "reply_families": [
+              "reply_family::ask_repeat"
+            ],
+            "state_labels": [
+              "state::low_grasp"
+            ],
+            "keyword_labels": [
+              "keyword::repeat",
+              "keyword::again"
+            ],
+            "matched_labels": [],
+            "residual_absorption": null
+          }
+        ],
+        "draft_keywords": [
+          "dont_know",
+          "teach_me",
+          "repeat",
+          "again"
+        ],
+        "micro_action_event_types": [
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "read_buffer",
+          "commit_reply"
+        ],
+        "type_char_count": 18
+      },
+      "micro_action_trace": [
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 0,
+          "char": "d",
+          "buffer": "d",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 1,
+          "char": "o",
+          "buffer": "do",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 2,
+          "char": "n",
+          "buffer": "don",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 3,
+          "char": "t",
+          "buffer": "dont",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 4,
+          "char": " ",
+          "buffer": "dont ",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 5,
+          "char": "k",
+          "buffer": "dont k",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 6,
+          "char": "n",
+          "buffer": "dont kn",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 7,
+          "char": "o",
+          "buffer": "dont kno",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 8,
+          "char": "w",
+          "buffer": "dont know",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 9,
+          "char": " ",
+          "buffer": "dont know ",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 10,
+          "char": "t",
+          "buffer": "dont know t",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 11,
+          "char": "e",
+          "buffer": "dont know te",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 12,
+          "char": "a",
+          "buffer": "dont know tea",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 13,
+          "char": "c",
+          "buffer": "dont know teac",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 14,
+          "char": "h",
+          "buffer": "dont know teach",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 15,
+          "char": " ",
+          "buffer": "dont know teach ",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 16,
+          "char": "m",
+          "buffer": "dont know teach m",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 5,
+          "char_index": 17,
+          "char": "e",
+          "buffer": "dont know teach me",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "read_buffer",
+          "stage": 5,
+          "buffer": "dont know teach me",
+          "revision": false,
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false
+          }
+        },
+        {
+          "event_type": "commit_reply",
+          "stage": 5,
+          "teacher_off": true,
+          "buffer": "dont know teach me",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        }
+      ],
+      "teacher_off_probe": true,
+      "cold_retest": "low_grasp keyword family retained without teacher text",
+      "ablation": {
+        "grammar_polish_disabled": true
+      },
+      "failure_boundary": "A fluent sentence without low-grasp/process keywords would not pass this stage."
+    },
+    {
+      "stage": 6,
+      "name": "Grammar and Style Refinement",
+      "verdict": "pass",
+      "claim": "A process-grounded keyword family can be polished into a short sentence while retaining repair feedback.",
+      "observed": {
+        "cold_retest_query_tick": 80,
+        "top_family": "reply_family::concise_answer",
+        "winner_rows": [
+          {
+            "memory_id": "mem-3",
+            "source_text": "learned_concise_answer",
+            "score": 10.0124,
+            "reply_families": [
+              "reply_family::concise_answer"
+            ],
+            "state_labels": [
+              "state::learned_closure"
+            ],
+            "keyword_labels": [
+              "keyword::water",
+              "keyword::marker"
+            ],
+            "matched_labels": [
+              "cue::yunbud",
+              "keyword::water",
+              "state::learned_closure"
+            ],
+            "residual_absorption": {
+              "schema_id": "residual_b_recall_round/v1",
+              "round_index": 1,
+              "winner_memory_id": "mem-3",
+              "winner_score": 10.0124,
+              "match_efficiency": 0.985,
+              "matched_labels": [
+                "cue::yunbud",
+                "keyword::water",
+                "state::learned_closure"
+              ],
+              "drained_labels": [
+                "cue::yunbud",
+                "keyword::water",
+                "state::learned_closure"
+              ],
+              "residual_mass_before": 3.25,
+              "residual_mass_after": 0.625,
+              "policy": "one_b_per_round_matched_sa_absorption"
+            }
+          },
+          {
+            "memory_id": "mem-4",
+            "source_text": "calm_soft_ack",
+            "score": 2.9333,
+            "reply_families": [
+              "reply_family::soft_ack"
+            ],
+            "state_labels": [
+              "state::calm_companion"
+            ],
+            "keyword_labels": [
+              "keyword::here",
+              "keyword::quiet"
+            ],
+            "matched_labels": [],
+            "residual_absorption": null
+          }
+        ],
+        "polished_text": "yunbud is water marker",
+        "event_types": [
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "type_char",
+          "read_buffer",
+          "erase_char",
+          "commit_reply"
+        ],
+        "repair_state_label": "text_revision_opportunity::negative_feedback::too_long",
+        "positive_text_prediction_allowed": false,
+        "full_sentence_macro_count": 0
+      },
+      "micro_action_trace": [
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 0,
+          "char": "y",
+          "buffer": "y",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 1,
+          "char": "u",
+          "buffer": "yu",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 2,
+          "char": "n",
+          "buffer": "yun",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 3,
+          "char": "b",
+          "buffer": "yunb",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 4,
+          "char": "u",
+          "buffer": "yunbu",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 5,
+          "char": "d",
+          "buffer": "yunbud",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 6,
+          "char": " ",
+          "buffer": "yunbud ",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 7,
+          "char": "i",
+          "buffer": "yunbud i",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 8,
+          "char": "s",
+          "buffer": "yunbud is",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 9,
+          "char": " ",
+          "buffer": "yunbud is ",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 10,
+          "char": "w",
+          "buffer": "yunbud is w",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 11,
+          "char": "a",
+          "buffer": "yunbud is wa",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 12,
+          "char": "t",
+          "buffer": "yunbud is wat",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 13,
+          "char": "e",
+          "buffer": "yunbud is wate",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 14,
+          "char": "r",
+          "buffer": "yunbud is water",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 15,
+          "char": " ",
+          "buffer": "yunbud is water ",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 16,
+          "char": "m",
+          "buffer": "yunbud is water m",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 17,
+          "char": "a",
+          "buffer": "yunbud is water ma",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 18,
+          "char": "r",
+          "buffer": "yunbud is water mar",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 19,
+          "char": "k",
+          "buffer": "yunbud is water mark",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 20,
+          "char": "e",
+          "buffer": "yunbud is water marke",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "type_char",
+          "stage": 6,
+          "char_index": 21,
+          "char": "r",
+          "buffer": "yunbud is water marker",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        },
+        {
+          "event_type": "read_buffer",
+          "stage": 6,
+          "buffer": "yunbud is water marker",
+          "revision": true,
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false
+          }
+        },
+        {
+          "event_type": "erase_char",
+          "stage": 6,
+          "erased_char": "r",
+          "reason": "negative_feedback_repair_state",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false
+          }
+        },
+        {
+          "event_type": "commit_reply",
+          "stage": 6,
+          "teacher_off": true,
+          "buffer": "yunbud is water marker",
+          "action_effect": {
+            "student_side_llm": false,
+            "answer_table_lookup": false,
+            "regex_answer_route": false,
+            "full_sentence_macro": false,
+            "full_sentence_committed_in_one_tick": false
+          }
+        }
+      ],
+      "teacher_off_probe": true,
+      "cold_retest": "passed_with_current_tick_80",
+      "ablation": {
+        "negative_feedback_repair_state_present": true
+      },
+      "failure_boundary": "Grammar polish must not replace process grounding with a full-sentence macro."
+    }
+  ],
+  "self_review": {
+    "schema_id": "gl_stage0_6_self_review/v1",
+    "verdict": "pass",
+    "stage_pass": true,
+    "base_migration_passed": true,
+    "forbidden_false": {
+      "student_side_llm": false,
+      "student_side_live_llm": false,
+      "student_side_provider_called": false,
+      "answer_table_lookup": false,
+      "regex_answer_route": false,
+      "hard_keyword_reply_router": false,
+      "full_sentence_macro": false,
+      "full_sentence_committed_in_one_tick": false,
+      "hidden_solver": false,
+      "external_text_direct_final_reply_condition": false,
+      "external_text_direct_innate_action_bias": false,
+      "ap_core_runtime_proof_claimed_by_gl": false,
+      "gl_replay_claimed_as_ap_core_proof": false,
+      "skill37_live_training_run": false,
+      "live_fresh300_run": false
+    },
+    "checks": {
+      "design_done": true,
+      "review_done": true,
+      "landing_done": true,
+      "strict_acceptance_tests_required": true,
+      "final_summary_required": true,
+      "overclaim_guard": true
+    },
+    "not_claimed": [
+      "open_world_chat_maturity",
+      "fresh300_290_or_more",
+      "ap_core_runtime_persistent_memory_proof",
+      "product_shell_runtime_learning"
+    ]
+  },
+  "output_paths": {
+    "json": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_stage0_6_learning_ladder\\gl_apv22_stage0_6_learning_ladder_report.json",
+    "package": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_stage0_6_learning_ladder\\gl_apv22_stage0_6_learning_ladder_package.json",
+    "markdown": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_stage0_6_learning_ladder\\APV22_GL_stage0_6_learning_ladder_report.md",
+    "html": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_stage0_6_learning_ladder\\APV22_GL_stage0_6_learning_ladder.html",
+    "design_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\docs\\ColdSave_GL_APV22_stage0_6_learning_ladder_design_20260610.md",
+    "self_review_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\docs\\ColdSave_GL_APV22_stage0_6_learning_ladder_self_review_20260610.md",
+    "final_summary_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\docs\\ColdSave_GL_APV22_stage0_6_learning_ladder_final_summary_20260610.md"
+  }
+}

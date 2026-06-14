@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.2 GL 噪声微领域学习阶段实验</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #52616f;
+      --line: #c8d3df;
+      --paper: #f7f9fb;
+      --blue: #1b5e8c;
+      --green: #1f7a5c;
+      --gold: #946200;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; color: var(--ink); background: white; }
+    header { padding: 28px 40px 22px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #f8fbfd 0%, #ffffff 100%); }
+    h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.22; letter-spacing: 0; }
+    .subtitle { max-width: 1080px; font-size: 17px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; max-width: 1160px; }
+    .metric { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: #fff; min-height: 76px; }
+    .metric span { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .metric strong { display: block; font-size: 18px; line-height: 1.35; }
+    main { padding: 22px 40px 36px; }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; max-width: 1180px; }
+    section { border-top: 3px solid var(--blue); padding-top: 12px; margin-bottom: 22px; }
+    h2 { margin: 0 0 10px; font-size: 21px; line-height: 1.35; }
+    p, li { font-size: 15px; line-height: 1.72; }
+    ul { padding-left: 20px; margin-top: 8px; }
+    .callout { background: #f2f7fb; border-left: 4px solid var(--blue); padding: 12px 14px; margin: 10px 0; }
+    .success { background: #f1fbf6; border-left-color: var(--green); }
+    .boundary { background: #fff8e6; border-left-color: var(--gold); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid var(--line); text-align: left; vertical-align: top; padding: 9px 10px; font-size: 14px; line-height: 1.55; }
+    th { background: #eef4f9; }
+    code { background: #eef4f9; padding: 1px 4px; border-radius: 4px; }
+    .wide { max-width: 1180px; }
+    @media (max-width: 900px) {
+      header, main { padding-left: 18px; padding-right: 18px; }
+      .metrics, .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>APV2.2 / GL 噪声微领域学习阶段实验</h1>
+    <p class="subtitle">这页展示的不是“会开放聊天”，而是在一个更接近开放世界的小噪声场里，观察 AP/GL 学习协议的 Stage 0-6 是否仍按预期出现：先观察、再回读复述、形成后继、允许多回复竞争、由内态决定范式、组织关键词，最后做冷回测和风格细化。</p>
+    <div class="metrics"><div class='metric'><span>结论</span><strong>噪声微领域 Stage 0-6 全部可观察</strong></div>
+<div class='metric'><span>阶段</span><strong>7/7 通过</strong></div>
+<div class='metric'><span>噪声</span><strong>旧词、旁人闲聊、重复疲劳</strong></div>
+<div class='metric'><span>边界</span><strong>不是广域开放聊天成熟</strong></div></div>
+  </header>
+  <main>
+    <div class="grid">
+      <section>
+        <h2>实验设计</h2>
+        <p>目标词是 <code>星铃卡 / xinglingcard</code>。噪声包含旧词 <code>yunbud</code>、旁人闲聊、午饭/下雨片段和重复疲劳。实验不把噪声删除，而是看系统能否通过回读、低把握、残余召回和后继预测，把目标词相关 family 重新拉回来。</p>
+        <div class="callout">
+          <b>为什么这样做：</b>真实开放世界不会像课堂一样干净。若学习机制是真的，噪声下应该更慢、回读更多、修订更多，但阶段顺序和冷保持不应断掉。
+        </div>
+      </section>
+      <section>
+        <h2>本轮结论</h2>
+        <div class="callout success">
+          <b>通过：</b>7 个阶段全部通过。关键观察是：同一个 <code>xinglingcard</code> 在 low_grasp、learned_closure、repetition_fatigue 三种内态下进入不同回复范式；延迟到 tick 160 后仍能回到 concise_answer family。
+        </div>
+        <div class="callout boundary">
+          <b>边界：</b>这只是噪声微领域对照，不是广域开放聊天成熟，不是 Skill37 live，也不是 AP-Core runtime 持久记忆证明。
+        </div>
+      </section>
+    </div>
+    <section class="wide">
+      <h2>成功示例</h2>
+      <ul>
+        <li><b>噪声进入状态池：</b>旧词 yunbud、旁人闲聊和目标词 xinglingcard 同时存在，不靠关键词硬删。</li>
+        <li><b>噪声下先回读：</b>Stage 2 的 Δt=1 后继峰指向 <code>action::reread</code>，而不是直接输出旧答案。</li>
+        <li><b>内态决定范式：</b>low_grasp -> ask_teach；learned_closure -> concise_answer；repetition_fatigue -> brief_repeat_boundary。</li>
+        <li><b>冷回测保持：</b>带着 yunbud 旧词噪声，在 tick 160 仍召回 xinglingcard 的 concise_answer family。</li>
+      </ul>
+    </section>
+    <section class="wide">
+      <h2>Stage 0-6 过程证据</h2>
+      <table>
+        <thead><tr><th>阶段</th><th>观察到什么</th><th>成功例子</th><th>结果</th></tr></thead>
+        <tbody><tr><td>Stage 0<br><b>噪声观察</b></td><td>开放噪声没有被清除；目标词、旧记忆和旁人片段都作为普通 SA 进入场。</td><td>先听到旧词 yunbud 和旁人闲聊，再听到 xinglingcard；三者都进入状态池，后续靠内态和回读分辨。</td><td><b>pass</b></td></tr>
+<tr><td>Stage 1<br><b>噪声中复述</b></td><td>在旁人噪声存在时，先回读当前目标，再逐字符复述目标词。</td><td>不是直接提交整句，而是 reread_current_question -&gt; type_char... -&gt; commit_reply。</td><td><b>pass</b></td></tr>
+<tr><td>Stage 2<br><b>噪声后继预测</b></td><td>噪声场中，目标 cue 的下一步先峰值指向回读，再进入求教和内容吸收。</td><td>Δt=1 的 action::reread 最强，说明噪声下先回读当前问题，而不是直接答旧词。</td><td><b>pass</b></td></tr>
+<tr><td>Stage 3<br><b>多后继竞争</b></td><td>噪声没有被抹掉：旧词、旁人噪声和目标词 family 共同竞争，但目标相关 family 保留可召回性。</td><td>同一个场里能看见 old_water_marker、ask_teach、ignore_noise 等多个 family，而不是一条固定答案。</td><td><b>pass</b></td></tr>
+<tr><td>Stage 4<br><b>内态范式绑定</b></td><td>同一目标词在不同内态和噪声背景下进入不同回复范式。</td><td>low_grasp -&gt; ask_teach；learned_closure -&gt; concise_answer；repetition_fatigue -&gt; brief_repeat_boundary。</td><td><b>pass</b></td></tr>
+<tr><td>Stage 5<br><b>噪声恢复关键词</b></td><td>在旧记忆干扰下，系统先回读和修订，再组织低把握求教关键词。</td><td>旁人噪声后不是胡编，而是回读两次、修订一次，再输出 dont_know / teach_me 方向。</td><td><b>pass</b></td></tr>
+<tr><td>Stage 6<br><b>冷回测与风格细化</b></td><td>延迟到更冷的 tick 后，目标词仍能回到 concise_answer family，并形成更自然的短句。</td><td>虽然 query 里仍有 yunbud 旧词噪声，top family 仍回到 xinglingcard 的 concise_answer。</td><td><b>pass</b></td></tr></tbody>
+      </table>
+    </section>
+    <section class="wide">
+      <h2>审查边界</h2>
+      <p><code>student_side_llm=false</code>，<code>answer_table_lookup=false</code>，<code>regex_answer_route=false</code>，<code>full_sentence_macro=false</code>，<code>hidden_solver=false</code>。LLM 只允许作为外部教师/评审/语料来源，学生侧不能靠 LLM 或答案表生成。</p>
+    </section>
+  </main>
+</body>
+</html>

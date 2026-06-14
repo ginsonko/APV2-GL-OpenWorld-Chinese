@@ -1,0 +1,796 @@
+{
+  "schema_id": "gl_apv22_core_loop_base_migration/v1",
+  "artifact_id": "gl_apv22_core_loop_base_migration",
+  "created_at": "2026-06-10",
+  "generated_at": "2026-06-11T02:54:57",
+  "route": "GL base migration for later learning experiments",
+  "formal_protocol": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\APV21_GL_Learning_Protocol_Formal_zh_20260610.md",
+  "ap_core_coldsave": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\APV22_CoreLoop_Prototype_ColdSave_20260610.md",
+  "boundary": {
+    "artifact_id": "gl_apv22_core_loop_base_migration",
+    "route": "GL base migration for learning experiments",
+    "ap_core_base_imported": true,
+    "ap_core_acceptance_reference": true,
+    "gl_learning_protocol_scope": true,
+    "gl_learning_validation_done": false,
+    "teacher_off_required_for_learning_claim": true,
+    "cold_retest_required_for_learning_claim": true,
+    "ablation_required_for_learning_claim": true,
+    "no_leakage_no_solver_audit_required": true,
+    "student_side_llm": false,
+    "student_side_live_llm": false,
+    "student_side_provider_called": false,
+    "answer_table_lookup": false,
+    "regex_answer_route": false,
+    "hard_keyword_reply_router": false,
+    "full_sentence_macro": false,
+    "full_sentence_committed_in_one_tick": false,
+    "hidden_solver": false,
+    "skill37_live_training_run": false,
+    "live_fresh300_run": false,
+    "strict30_substitutes_fresh300": false,
+    "ap_core_runtime_proof_claimed_by_gl": false,
+    "gl_replay_claimed_as_ap_core_proof": false,
+    "product_shell_claimed_as_ap_native_learning": false
+  },
+  "summary": {
+    "passed": true,
+    "artifact_id": "gl_apv22_core_loop_base_migration",
+    "migration_check_count": 9,
+    "migration_check_pass": 9,
+    "migration_check_fail": 0,
+    "ap_core_acceptance_all_passed": true,
+    "ap_core_acceptance_pass": 5,
+    "ap_core_acceptance_partial": 0,
+    "ap_core_acceptance_fail": 0,
+    "reference_acceptance_all_passed": true,
+    "phase_blueprint_stage_count": 7,
+    "gl_learning_validation_done": false,
+    "teacher_off_required_for_learning_claim": true,
+    "cold_retest_required_for_learning_claim": true,
+    "ablation_required_for_learning_claim": true,
+    "no_leakage_no_solver_audit_required": true,
+    "student_side_llm_count": 0,
+    "answer_table_lookup_count": 0,
+    "regex_answer_route_count": 0,
+    "full_sentence_macro_count": 0,
+    "hidden_solver_count": 0,
+    "skill37_live_training_run": false,
+    "live_fresh300_run": false
+  },
+  "ap_core_acceptance_current": {
+    "schema_id": "apv22_core_loop_acceptance/v1",
+    "generated_at": "2026-06-11T02:54:57",
+    "ap_core_scope_only": true,
+    "gl_learning_protocol_scope": false,
+    "experiments": [
+      {
+        "experiment": "FeedbackRepair-1",
+        "design": "Punishment-dominant text is projected into repair context instead of positive text prediction.",
+        "verdict": "pass",
+        "observed": {
+          "payload_labels": [
+            "text::ok",
+            "text_revision_opportunity::negative_feedback::bad"
+          ],
+          "positive_bad_present": false,
+          "repair_present": true,
+          "repair_meta": {
+            "schema_id": "text_revision_opportunity/v1",
+            "event_type": "negative_feedback_repair_context",
+            "token": "bad",
+            "feedback_outcome": "repair",
+            "feedback_punishment": 0.62,
+            "feedback_reward": 0.0,
+            "feedback_correctness": 0.0,
+            "used_in_strict_teacher_off_input": false,
+            "operation": "repair_or_avoid",
+            "source_feedback_outcome": "punished",
+            "prediction_payload_role": "negative_feedback_repair_context",
+            "source_text_label": "text::bad",
+            "positive_text_prediction_allowed": false,
+            "answer_table_lookup": false,
+            "notes": [
+              "negative_feedback_text_not_reserved_as_positive_payload"
+            ]
+          }
+        },
+        "boundary": {
+          "second_feedback_system": false,
+          "uses_reward_punishment_correctness": true,
+          "answer_table_lookup": false,
+          "student_side_llm": false
+        }
+      },
+      {
+        "experiment": "ShortTermSlotContinuity-1",
+        "design": "Each tick's focus packet becomes a narrative inner-sense SA packet with virtual energy.",
+        "verdict": "pass",
+        "observed": {
+          "slot_summary": {
+            "schema_id": "short_term_slot_summary/v1",
+            "tick_index": 2,
+            "slot_virtual_budget": 0.3106,
+            "continuity": 1.0,
+            "continuity_quality": 0.4583,
+            "load_gate": 0.9411,
+            "rhythm_gate": 0.7,
+            "focus_count": 8,
+            "item_count": 8,
+            "summary_ratio": 0.18,
+            "order_ratio": 0.16,
+            "continuity_ratio": 0.14,
+            "rhythm_ratio": 0.1
+          },
+          "slot_item_labels": [
+            "short_term_slot::summary",
+            "short_term_slot::item::text::alpha",
+            "short_term_slot::item::text::beta",
+            "short_term_slot::item::feeling::surprise",
+            "short_term_slot::item::text_action::draft_state",
+            "short_term_slot::item::feeling::dissonance",
+            "short_term_slot::item::expectation_pressure::pressure",
+            "short_term_slot::item::text_revision_opportunity::start_empty_draft",
+            "short_term_slot::item::runtimefelt::simplicity",
+            "short_term_slot::order::0::text::alpha",
+            "short_term_slot::order::1::text::beta",
+            "short_term_slot::order::2::feeling::surprise",
+            "short_term_slot::order::3::text_action::draft_state",
+            "short_term_slot::order::4::feeling::dissonance",
+            "short_term_slot::order::5::expectation_pressure::pressure",
+            "short_term_slot::order::6::text_revision_opportunity::start_empty_draft",
+            "short_term_slot::order::7::runtimefelt::simplicity",
+            "short_term_slot::continuity"
+          ],
+          "slot_virtual_mass": 1.5433,
+          "state_pool_readback_labels": [
+            "short_term_slot::summary",
+            "short_term_slot::item::text::alpha",
+            "short_term_slot::item::text::beta",
+            "short_term_slot::item::feeling::surprise",
+            "short_term_slot::item::text_action::draft_state",
+            "short_term_slot::item::feeling::dissonance",
+            "short_term_slot::item::expectation_pressure::pressure",
+            "short_term_slot::item::text_revision_opportunity::start_empty_draft"
+          ],
+          "state_memory_contains_short_term_slot": true,
+          "short_term_slot_snapshot_labels": [
+            "short_term_slot::summary",
+            "short_term_slot::item::text::alpha",
+            "short_term_slot::item::text::beta",
+            "short_term_slot::item::feeling::surprise",
+            "short_term_slot::item::text_action::draft_state",
+            "short_term_slot::item::feeling::dissonance",
+            "short_term_slot::item::expectation_pressure::pressure",
+            "short_term_slot::item::text_revision_opportunity::start_empty_draft",
+            "short_term_slot::item::runtimefelt::simplicity",
+            "short_term_slot::order::0::text::alpha",
+            "short_term_slot::order::1::text::beta",
+            "short_term_slot::order::2::feeling::surprise",
+            "short_term_slot::order::3::text_action::draft_state",
+            "short_term_slot::order::4::feeling::dissonance",
+            "short_term_slot::order::5::expectation_pressure::pressure",
+            "short_term_slot::order::6::text_revision_opportunity::start_empty_draft",
+            "short_term_slot::order::7::runtimefelt::simplicity",
+            "short_term_slot::continuity"
+          ],
+          "disabled_slot_trace": {
+            "schema_id": "short_term_slot_packet/v1",
+            "tick_index": 0,
+            "enabled": false,
+            "items": [],
+            "slot_summary": {},
+            "policy": "disabled"
+          },
+          "disabled_state_contains_short_term_slot": false
+        },
+        "boundary": {
+          "external_input_directly_as_native_feeling": false,
+          "slot_is_narrative_inner_sense_packet": true
+        }
+      },
+      {
+        "experiment": "ResidualBRecall-1",
+        "design": "B recall selects one winner per round and weakens the SA mass matched by that winner.",
+        "verdict": "pass",
+        "observed": {
+          "residual_winners": [
+            "cluster_ab",
+            "cluster_cd",
+            "cluster_a_only"
+          ],
+          "one_shot_winners": [
+            "cluster_ab",
+            "cluster_cd",
+            "cluster_a_only"
+          ],
+          "residual_absorption_trace": [
+            {
+              "schema_id": "residual_b_recall_round/v1",
+              "round_index": 1,
+              "winner_memory_id": "mem-1",
+              "winner_score": 7.9595,
+              "match_efficiency": 0.985,
+              "matched_labels": [
+                "text::A",
+                "text::B"
+              ],
+              "drained_labels": [
+                "text::A",
+                "text::B"
+              ],
+              "residual_mass_before": 3.55,
+              "residual_mass_after": 1.3545,
+              "policy": "one_b_per_round_matched_sa_absorption"
+            },
+            {
+              "schema_id": "residual_b_recall_round/v1",
+              "round_index": 2,
+              "winner_memory_id": "mem-2",
+              "winner_score": 3.3992,
+              "match_efficiency": 0.7638,
+              "matched_labels": [
+                "text::C"
+              ],
+              "drained_labels": [
+                "text::C"
+              ],
+              "residual_mass_before": 1.3545,
+              "residual_mass_after": 0.7293,
+              "policy": "one_b_per_round_matched_sa_absorption"
+            }
+          ],
+          "distinct_winners": true,
+          "mass_declines": true,
+          "later_reaches_unabsorbed_c": true
+        },
+        "boundary": {
+          "one_shot_top_k_replacement": false,
+          "winner_take_all_only": false
+        }
+      },
+      {
+        "experiment": "SuccessorLag-1",
+        "design": "Successor prediction has a next-tick peak, a sharp second-tick drop, and a decaying tail.",
+        "verdict": "pass",
+        "observed": {
+          "shaped_rows": [
+            {
+              "successor_memory_id": "m1",
+              "lag": 1,
+              "kernel": 1.0,
+              "predicted_labels": [
+                "text::next"
+              ],
+              "predicted_energy": [
+                1.0
+              ]
+            },
+            {
+              "successor_memory_id": "m2",
+              "lag": 2,
+              "kernel": 0.42,
+              "predicted_labels": [
+                "text::second"
+              ],
+              "predicted_energy": [
+                0.42
+              ]
+            },
+            {
+              "successor_memory_id": "m3",
+              "lag": 3,
+              "kernel": 0.2688,
+              "predicted_labels": [
+                "text::third"
+              ],
+              "predicted_energy": [
+                0.2688
+              ]
+            }
+          ],
+          "flat_kernels_when_ablation_disables_lag_shape": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "boundary": {
+          "fixed_ngram_gate": false,
+          "lag_shape_is_energy_distribution": true
+        }
+      },
+      {
+        "experiment": "OpenLoopAblation-1",
+        "design": "A small teacher-off token loop should expose successor prediction while ablations remove their specific traces.",
+        "verdict": "pass",
+        "observed": {
+          "predicted_labels_after_sun": [
+            "text::moon",
+            "text::star",
+            "text::sun",
+            "text_action::draft_state",
+            "text_action::write::moon",
+            "text::moon",
+            "text::star",
+            "text::sun",
+            "text_action::draft_state",
+            "text_action::write::moon",
+            "text::moon",
+            "text::star",
+            "text::sun",
+            "text_action::draft_state",
+            "text_action::write::moon",
+            "text::moon"
+          ],
+          "short_term_slot_labels_enabled": [
+            "short_term_slot::summary",
+            "short_term_slot::item::text::sun",
+            "short_term_slot::item::text::moon",
+            "short_term_slot::item::feeling::dissonance",
+            "short_term_slot::item::expectation_pressure::pressure",
+            "short_term_slot::item::action::stabilize_prediction",
+            "short_term_slot::item::text_revision_opportunity::start_empty_draft",
+            "short_term_slot::item::feeling::surprise",
+            "short_term_slot::item::runtimefelt::simplicity",
+            "short_term_slot::order::0::text::sun",
+            "short_term_slot::order::1::text::moon",
+            "short_term_slot::order::2::feeling::dissonance",
+            "short_term_slot::order::3::expectation_pressure::pressure",
+            "short_term_slot::order::4::action::stabilize_prediction",
+            "short_term_slot::order::5::text_revision_opportunity::start_empty_draft",
+            "short_term_slot::order::6::feeling::surprise"
+          ],
+          "short_term_slot_labels_disabled": [],
+          "slot_ablation_effect": true,
+          "residual_winners": [
+            "moon_quiet",
+            "sun_warm"
+          ],
+          "ordinary_winners": [
+            "moon_quiet",
+            "sun_warm"
+          ],
+          "residual_ablation_effect": true
+        },
+        "boundary": {
+          "teacher_off_probe": true,
+          "student_side_llm": false,
+          "answer_table_lookup": false,
+          "full_sentence_macro": false
+        }
+      }
+    ],
+    "summary": {
+      "pass": 5,
+      "partial": 0,
+      "fail": 0,
+      "all_passed": true,
+      "acceptance_policy": "pass_requires_module_specific_trace_and_expected_behavior"
+    }
+  },
+  "ap_core_acceptance_reference": {
+    "path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\outputs\\apv22_core_loop_acceptance_20260610_201740\\apv22_core_loop_acceptance.json",
+    "schema_id": "apv22_core_loop_acceptance/v1",
+    "summary": {
+      "pass": 5,
+      "partial": 0,
+      "fail": 0,
+      "all_passed": true,
+      "acceptance_policy": "pass_requires_module_specific_trace_and_expected_behavior"
+    }
+  },
+  "migration_checks": [
+    {
+      "check": "APCoreAcceptanceImport-GL",
+      "verdict": "pass",
+      "design": "GL can import and rerun the APV2.2 AP-Core acceptance suite.",
+      "observed": {
+        "schema_id": "apv22_core_loop_acceptance/v1",
+        "summary": {
+          "pass": 5,
+          "partial": 0,
+          "fail": 0,
+          "all_passed": true,
+          "acceptance_policy": "pass_requires_module_specific_trace_and_expected_behavior"
+        },
+        "experiment_names": [
+          "FeedbackRepair-1",
+          "ShortTermSlotContinuity-1",
+          "ResidualBRecall-1",
+          "SuccessorLag-1",
+          "OpenLoopAblation-1"
+        ],
+        "reference_experiment_names": [
+          "FeedbackRepair-1",
+          "ShortTermSlotContinuity-1",
+          "ResidualBRecall-1",
+          "SuccessorLag-1",
+          "OpenLoopAblation-1"
+        ],
+        "reference_all_passed": true
+      }
+    },
+    {
+      "check": "FeedbackRepairState-GL",
+      "verdict": "pass",
+      "design": "Punished text is imported as a reward/punishment-derived repair state, not as positive text payload.",
+      "observed": {
+        "payload_labels": [
+          "text::ok",
+          "text_revision_opportunity::negative_feedback::bad"
+        ],
+        "repair_meta": {
+          "schema_id": "text_revision_opportunity/v1",
+          "event_type": "negative_feedback_repair_context",
+          "token": "bad",
+          "feedback_outcome": "repair",
+          "feedback_punishment": 0.62,
+          "feedback_reward": 0.0,
+          "feedback_correctness": 0.0,
+          "used_in_strict_teacher_off_input": false,
+          "operation": "repair_or_avoid",
+          "source_feedback_outcome": "punished",
+          "prediction_payload_role": "negative_feedback_repair_context",
+          "source_text_label": "text::bad",
+          "positive_text_prediction_allowed": false,
+          "answer_table_lookup": false,
+          "notes": [
+            "negative_feedback_text_not_reserved_as_positive_payload"
+          ]
+        }
+      }
+    },
+    {
+      "check": "ShortTermSlotPacket-GL",
+      "verdict": "pass",
+      "design": "Tick-level narrative slot packets remain readable from GL through state-pool and memory traces.",
+      "observed": {
+        "slot_virtual_mass": 1.5433,
+        "state_pool_readback_labels": [
+          "short_term_slot::summary",
+          "short_term_slot::item::text::alpha",
+          "short_term_slot::item::text::beta",
+          "short_term_slot::item::feeling::surprise",
+          "short_term_slot::item::text_action::draft_state",
+          "short_term_slot::item::feeling::dissonance",
+          "short_term_slot::item::expectation_pressure::pressure",
+          "short_term_slot::item::text_revision_opportunity::start_empty_draft"
+        ],
+        "short_term_slot_snapshot_label_count": 18
+      }
+    },
+    {
+      "check": "ShortTermSlotSkeletonGuard-GL",
+      "verdict": "pass",
+      "design": "GL imports the latest AP short-term-slot builder: even under low capacity, the packet keeps a bounded narrative skeleton instead of dropping order or continuity channels.",
+      "observed": {
+        "capacity": 4,
+        "labels": [
+          "short_term_slot::summary",
+          "short_term_slot::item::text::current_subject",
+          "short_term_slot::order::0::text::current_subject",
+          "short_term_slot::continuity"
+        ],
+        "has_summary": true,
+        "has_item": true,
+        "has_order": true,
+        "has_continuity": true,
+        "policy": "tick_level_narrative_packet_for_internal_state_field_competition",
+        "slot_summary": {
+          "schema_id": "short_term_slot_summary/v1",
+          "tick_index": 37,
+          "slot_virtual_budget": 0.4432,
+          "continuity": 0.82,
+          "continuity_quality": 0.8168,
+          "load_gate": 0.919,
+          "rhythm_gate": 0.7,
+          "focus_count": 4,
+          "item_count": 4,
+          "summary_ratio": 0.18,
+          "order_ratio": 0.16,
+          "continuity_ratio": 0.14,
+          "rhythm_ratio": 0.1
+        }
+      }
+    },
+    {
+      "check": "ResidualBRecall-GL",
+      "verdict": "pass",
+      "design": "One-B-per-round residual recall exposes absorbed and unabsorbed query mass for later learning experiments.",
+      "observed": {
+        "residual_winners": [
+          "cluster_ab",
+          "cluster_cd",
+          "cluster_a_only"
+        ],
+        "first_absorption": {
+          "schema_id": "residual_b_recall_round/v1",
+          "round_index": 1,
+          "winner_memory_id": "mem-1",
+          "winner_score": 7.9595,
+          "match_efficiency": 0.985,
+          "matched_labels": [
+            "text::A",
+            "text::B"
+          ],
+          "drained_labels": [
+            "text::A",
+            "text::B"
+          ],
+          "residual_mass_before": 3.55,
+          "residual_mass_after": 1.3545,
+          "policy": "one_b_per_round_matched_sa_absorption"
+        },
+        "trace_count": 2
+      }
+    },
+    {
+      "check": "SuccessorLagShape-GL",
+      "verdict": "pass",
+      "design": "Lag-shaped C/Cn successor prediction remains available for GL successor-stage experiments.",
+      "observed": {
+        "shaped_kernels": [
+          1.0,
+          0.42,
+          0.2688
+        ],
+        "flat_kernels_when_disabled": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "check": "OpenLoopAblationReference-GL",
+      "verdict": "pass",
+      "design": "GL receives an ablation-ready base; later learning claims still need per-task GL ablations.",
+      "observed": {
+        "predicted_labels_after_sun": [
+          "text::moon",
+          "text::star",
+          "text::sun",
+          "text_action::draft_state",
+          "text_action::write::moon",
+          "text::moon",
+          "text::star",
+          "text::sun",
+          "text_action::draft_state",
+          "text_action::write::moon",
+          "text::moon",
+          "text::star"
+        ],
+        "slot_ablation_effect": true,
+        "residual_ablation_effect": true
+      }
+    },
+    {
+      "check": "LearningPhaseBlueprint-0-6",
+      "verdict": "pass",
+      "design": "The imported base is mapped to protocol stages before any new GL training run.",
+      "observed": {
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "stage_count": 7,
+        "controls_ok": true,
+        "learning_experiments_executed": false
+      }
+    },
+    {
+      "check": "BoundaryGuard-GL",
+      "verdict": "pass",
+      "design": "The migration artifact keeps AP-Core, GL learning validation, and product shell claims separate.",
+      "observed": {
+        "forbidden_false": {
+          "student_side_llm": false,
+          "student_side_live_llm": false,
+          "student_side_provider_called": false,
+          "answer_table_lookup": false,
+          "regex_answer_route": false,
+          "hard_keyword_reply_router": false,
+          "full_sentence_macro": false,
+          "full_sentence_committed_in_one_tick": false,
+          "hidden_solver": false,
+          "skill37_live_training_run": false,
+          "live_fresh300_run": false,
+          "ap_core_runtime_proof_claimed_by_gl": false,
+          "gl_replay_claimed_as_ap_core_proof": false
+        },
+        "required_true": {
+          "ap_core_base_imported": true,
+          "gl_learning_protocol_scope": true,
+          "teacher_off_required_for_learning_claim": true,
+          "cold_retest_required_for_learning_claim": true,
+          "ablation_required_for_learning_claim": true,
+          "no_leakage_no_solver_audit_required": true
+        },
+        "gl_learning_validation_done": false
+      }
+    }
+  ],
+  "phase_experiment_blueprint": [
+    {
+      "stage": 0,
+      "name": "被动观察 / 社会感知",
+      "purpose": "先验证开放输入作为普通 SA 进入状态池，并通过 short-term slot 形成可读的焦点包。",
+      "apv22_base_signals": [
+        "short_term_slot::*",
+        "state_pool_readback",
+        "memory_kind=short_term_slot"
+      ],
+      "minimal_domain": "小范围中文对话观察，先不要求回复正确，只观察主体、顺序、低把握与场景焦点。",
+      "expected_growth": "观察时间更长，回读更多，能保留主体和顺序粗印象。",
+      "failure_boundary": "如果外部文本直接触发最终回复或动作，就不是 Stage 0 学习证据。",
+      "controls": {
+        "teacher_off_probe": "required",
+        "cold_retest": "required before learning claim",
+        "ablation": "required for module contribution",
+        "no_leakage_no_solver_audit": "required",
+        "student_side_llm": false,
+        "answer_table_lookup": false,
+        "regex_answer_route": false,
+        "full_sentence_macro": false
+      }
+    },
+    {
+      "stage": 1,
+      "name": "Echo Imitation",
+      "purpose": "验证看到或听到的材料能绑定到低粒度动作，而不是整句动作宏。",
+      "apv22_base_signals": [
+        "short_term_slot focus rows",
+        "type_char/read_buffer/commit_reply trace",
+        "reward/punishment feedback"
+      ],
+      "minimal_domain": "2-4 字中文短片段复述、未知词词面复述。",
+      "expected_growth": "先能复现局部片段，错误后出现修订机会，而不是直接生成成熟解释。",
+      "failure_boundary": "整句一次性提交、答案表命中或 regex route 均判为失败。",
+      "controls": {
+        "teacher_off_probe": "required",
+        "cold_retest": "required before learning claim",
+        "ablation": "required for module contribution",
+        "no_leakage_no_solver_audit": "required",
+        "student_side_llm": false,
+        "answer_table_lookup": false,
+        "regex_answer_route": false,
+        "full_sentence_macro": false
+      }
+    },
+    {
+      "stage": 2,
+      "name": "Successor Prediction",
+      "purpose": "验证前件到后件的 C/Cn 后继压力，并观察 lag-shaped successor 是否产生近后继峰。",
+      "apv22_base_signals": [
+        "successor_lag_kernel=1.0/0.42/tail",
+        "C/Cn predicted_items",
+        "action_feedback writeback"
+      ],
+      "minimal_domain": "问候后继、用户教学后继、短问短答后继。",
+      "expected_growth": "同一前件多次出现后，后继 family 稳定抬升；Δt=1 比远后继更强。",
+      "failure_boundary": "只记住一条黄金答案但没有后继分布，不能算通过。",
+      "controls": {
+        "teacher_off_probe": "required",
+        "cold_retest": "required before learning claim",
+        "ablation": "required for module contribution",
+        "no_leakage_no_solver_audit": "required",
+        "student_side_llm": false,
+        "answer_table_lookup": false,
+        "regex_answer_route": false,
+        "full_sentence_macro": false
+      }
+    },
+    {
+      "stage": 3,
+      "name": "Multi-Reply Aggregation",
+      "purpose": "验证同一前件可聚合多个合理后继，重叠片段升能，冲突片段保留竞争。",
+      "apv22_base_signals": [
+        "residual one-B-per-round recall",
+        "unabsorbed query mass",
+        "multi successor candidates"
+      ],
+      "minimal_domain": "问候、低把握求教、安静陪伴三类 response family。",
+      "expected_growth": "不再一对一死绑；能看到多个候选 family 的残余竞争。",
+      "failure_boundary": "把 prompt 绑死到单一回复，或把教师句子原文照抄成唯一答案。",
+      "controls": {
+        "teacher_off_probe": "required",
+        "cold_retest": "required before learning claim",
+        "ablation": "required for module contribution",
+        "no_leakage_no_solver_audit": "required",
+        "student_side_llm": false,
+        "answer_table_lookup": false,
+        "regex_answer_route": false,
+        "full_sentence_macro": false
+      }
+    },
+    {
+      "stage": 4,
+      "name": "Process-Paradigm Binding",
+      "purpose": "验证内在认知感受和情绪慢量能调制表达范式，而不是由外部词面硬开关控制。",
+      "apv22_base_signals": [
+        "process-grounded feeling SA",
+        "emotion slow modulation",
+        "residual recall under different state packets"
+      ],
+      "minimal_domain": "低把握、重复疲劳、安静陪伴、关系缓和四类状态。",
+      "expected_growth": "同一句外部输入在不同内态下进入不同回复 family；同一内态跨输入复用相近范式。",
+      "failure_boundary": "情绪或认知感受由关键词直接设置，或直接命令最终答案。",
+      "controls": {
+        "teacher_off_probe": "required",
+        "cold_retest": "required before learning claim",
+        "ablation": "required for module contribution",
+        "no_leakage_no_solver_audit": "required",
+        "student_side_llm": false,
+        "answer_table_lookup": false,
+        "regex_answer_route": false,
+        "full_sentence_macro": false
+      }
+    },
+    {
+      "stage": 5,
+      "name": "Keyword Organization",
+      "purpose": "验证早期可迁移材料能组织成短草稿，允许不够流畅但必须过程相关。",
+      "apv22_base_signals": [
+        "short-term slot continuity",
+        "feedback-derived revision opportunity",
+        "read_buffer/erase_char"
+      ],
+      "minimal_domain": "未知词、边界诚实、请求补充、低把握修订。",
+      "expected_growth": "teacher-off 能输出过程相关关键词，如不懂、教我、这个、再说一下。",
+      "failure_boundary": "只追求成人流畅度却失去过程 anchor，判为过拟合或外部修饰。",
+      "controls": {
+        "teacher_off_probe": "required",
+        "cold_retest": "required before learning claim",
+        "ablation": "required for module contribution",
+        "no_leakage_no_solver_audit": "required",
+        "student_side_llm": false,
+        "answer_table_lookup": false,
+        "regex_answer_route": false,
+        "full_sentence_macro": false
+      }
+    },
+    {
+      "stage": 6,
+      "name": "Grammar and Style Refinement",
+      "purpose": "在保留过程 grounding 的前提下，把关键词草稿修成更自然的中文表达。",
+      "apv22_base_signals": [
+        "rewarded successor family",
+        "negative text repair state",
+        "cold retest retention"
+      ],
+      "minimal_domain": "短答自然度、低把握求助、轻陪伴、关系语气。",
+      "expected_growth": "表达更自然，但仍能回溯到 SA、B/Cn、感受、反馈和低粒度动作链。",
+      "failure_boundary": "表面成熟但靠答案表、整句宏、学生侧 LLM 或隐藏 solver 生成。",
+      "controls": {
+        "teacher_off_probe": "required",
+        "cold_retest": "required before learning claim",
+        "ablation": "required for module contribution",
+        "no_leakage_no_solver_audit": "required",
+        "student_side_llm": false,
+        "answer_table_lookup": false,
+        "regex_answer_route": false,
+        "full_sentence_macro": false
+      }
+    }
+  ],
+  "next_action": [
+    "Split Stage 0-6 learning experiments by the formal GL protocol.",
+    "For each experiment, run teacher-off, cold retest, ablation, and no-leakage/no-solver audit.",
+    "Keep AP-Core runtime evidence, GL learning evidence, and product-shell presentation separate."
+  ],
+  "output_paths": {
+    "json": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_core_loop_base_migration\\gl_apv22_core_loop_base_migration_report.json",
+    "package": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_core_loop_base_migration\\gl_apv22_core_loop_base_migration_package.json",
+    "markdown": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_core_loop_base_migration\\APV22_GL_core_loop_base_migration_report.md",
+    "html": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\experiments\\gl_apv22_core_loop_base_migration\\APV22_GL_core_loop_base_migration.html",
+    "design_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\docs\\ColdSave_GL_APV22_core_loop_base_migration_design_20260610.md",
+    "self_review_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\docs\\ColdSave_GL_APV22_core_loop_base_migration_self_review_20260610.md",
+    "final_summary_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\GL_TaskBuilder\\docs\\ColdSave_GL_APV22_core_loop_base_migration_final_summary_20260610.md"
+  }
+}

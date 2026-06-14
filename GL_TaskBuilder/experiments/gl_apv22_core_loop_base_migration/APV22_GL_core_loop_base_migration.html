@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>GL APV2.2 Core-Loop Base Migration</title>
+  <style>
+    body { font-family: "Microsoft YaHei", Arial, sans-serif; margin: 32px; color: #1f2933; }
+    h1, h2 { color: #102a43; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0 28px; }
+    th, td { border: 1px solid #bcccdc; padding: 8px 10px; vertical-align: top; }
+    th { background: #f0f4f8; text-align: left; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; background: #e6fffa; }
+    .warn { background: #fffbea; border-left: 4px solid #f7c948; padding: 10px 14px; }
+    code { background: #f0f4f8; padding: 1px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>GL APV2.2 Core-Loop Base Migration</h1>
+  <p><span class="pill">passed: True</span></p>
+  <p class="warn">这是 GL 学习实验底座迁移，不是 GL replay 证明 AP-Core runtime 持久记忆，也不是 Skill37 live 训练。</p>
+  <h2>Migration Checks</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Verdict</th><th>Design</th></tr></thead>
+    <tbody><tr><td>APCoreAcceptanceImport-GL</td><td>pass</td><td>GL can import and rerun the APV2.2 AP-Core acceptance suite.</td></tr>
+<tr><td>FeedbackRepairState-GL</td><td>pass</td><td>Punished text is imported as a reward/punishment-derived repair state, not as positive text payload.</td></tr>
+<tr><td>ShortTermSlotPacket-GL</td><td>pass</td><td>Tick-level narrative slot packets remain readable from GL through state-pool and memory traces.</td></tr>
+<tr><td>ShortTermSlotSkeletonGuard-GL</td><td>pass</td><td>GL imports the latest AP short-term-slot builder: even under low capacity, the packet keeps a bounded narrative skeleton instead of dropping order or continuity channels.</td></tr>
+<tr><td>ResidualBRecall-GL</td><td>pass</td><td>One-B-per-round residual recall exposes absorbed and unabsorbed query mass for later learning experiments.</td></tr>
+<tr><td>SuccessorLagShape-GL</td><td>pass</td><td>Lag-shaped C/Cn successor prediction remains available for GL successor-stage experiments.</td></tr>
+<tr><td>OpenLoopAblationReference-GL</td><td>pass</td><td>GL receives an ablation-ready base; later learning claims still need per-task GL ablations.</td></tr>
+<tr><td>LearningPhaseBlueprint-0-6</td><td>pass</td><td>The imported base is mapped to protocol stages before any new GL training run.</td></tr>
+<tr><td>BoundaryGuard-GL</td><td>pass</td><td>The migration artifact keeps AP-Core, GL learning validation, and product shell claims separate.</td></tr></tbody>
+  </table>
+  <h2>Protocol Stage Blueprint</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Name</th><th>Minimal Domain</th><th>Failure Boundary</th></tr></thead>
+    <tbody><tr><td>0</td><td>被动观察 / 社会感知</td><td>小范围中文对话观察，先不要求回复正确，只观察主体、顺序、低把握与场景焦点。</td><td>如果外部文本直接触发最终回复或动作，就不是 Stage 0 学习证据。</td></tr>
+<tr><td>1</td><td>Echo Imitation</td><td>2-4 字中文短片段复述、未知词词面复述。</td><td>整句一次性提交、答案表命中或 regex route 均判为失败。</td></tr>
+<tr><td>2</td><td>Successor Prediction</td><td>问候后继、用户教学后继、短问短答后继。</td><td>只记住一条黄金答案但没有后继分布，不能算通过。</td></tr>
+<tr><td>3</td><td>Multi-Reply Aggregation</td><td>问候、低把握求教、安静陪伴三类 response family。</td><td>把 prompt 绑死到单一回复，或把教师句子原文照抄成唯一答案。</td></tr>
+<tr><td>4</td><td>Process-Paradigm Binding</td><td>低把握、重复疲劳、安静陪伴、关系缓和四类状态。</td><td>情绪或认知感受由关键词直接设置，或直接命令最终答案。</td></tr>
+<tr><td>5</td><td>Keyword Organization</td><td>未知词、边界诚实、请求补充、低把握修订。</td><td>只追求成人流畅度却失去过程 anchor，判为过拟合或外部修饰。</td></tr>
+<tr><td>6</td><td>Grammar and Style Refinement</td><td>短答自然度、低把握求助、轻陪伴、关系语气。</td><td>表面成熟但靠答案表、整句宏、学生侧 LLM 或隐藏 solver 生成。</td></tr></tbody>
+  </table>
+  <h2>Boundary</h2>
+  <p><code>student_side_llm=false</code>, <code>answer_table_lookup=false</code>, <code>regex_answer_route=false</code>, <code>hidden_solver=false</code>.</p>
+</body>
+</html>

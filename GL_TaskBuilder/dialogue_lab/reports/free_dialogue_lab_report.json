@@ -1,0 +1,828 @@
+{
+  "schema_id": "apv21_free_dialogue_lab/v1.acceptance_report",
+  "created_at": "2026-06-14T07:14:28+0800",
+  "session": {
+    "schema_id": "apv21_free_dialogue_lab/v1.public_session",
+    "session_id": "dlg-fbddd313406647eb",
+    "title": "验收会话",
+    "created_at": 1781392466.5613813,
+    "updated_at": 1781392468.1266637,
+    "config": {
+      "max_ticks": 8,
+      "empty_ticks_after_commit": 2,
+      "playback_interval_ms": 100,
+      "warm_load_limit_per_kind": 4096,
+      "trace_mode": "summary",
+      "performance_profile": "realtime",
+      "stop_on_commit": true,
+      "memory_persistence_enabled": true,
+      "image_input_enabled": true,
+      "memory_db_budget_gb": 10.0,
+      "forgetting_enabled": true
+    },
+    "messages": [
+      {
+        "role": "user",
+        "turn_id": "turn-0001",
+        "text": "你好，先测试自由对话。",
+        "created_at": 1781392466.691505,
+        "image": {},
+        "audio": {},
+        "process_sidecar": {}
+      },
+      {
+        "role": "user",
+        "turn_id": "turn-0002",
+        "text": "我教你一个小设定：青团是桌上的植物。",
+        "created_at": 1781392467.6175156,
+        "image": {},
+        "audio": {},
+        "process_sidecar": {}
+      },
+      {
+        "role": "ap",
+        "turn_id": "turn-0002",
+        "text": "。你",
+        "created_at": 1781392468.1266637,
+        "committed": true
+      }
+    ],
+    "turns": [
+      {
+        "turn_id": "turn-0001",
+        "input_text": "你好，先测试自由对话。",
+        "image": {},
+        "audio": {},
+        "process_state_item_count": 0,
+        "process_sidecar_enabled": false,
+        "started_tick": -1,
+        "ended_tick": 8,
+        "frame_count": 8,
+        "committed": false,
+        "commit_text": "",
+        "config": {
+          "max_ticks": 8,
+          "empty_ticks_after_commit": 2,
+          "playback_interval_ms": 100,
+          "warm_load_limit_per_kind": 4096,
+          "trace_mode": "summary",
+          "performance_profile": "realtime",
+          "stop_on_commit": true,
+          "memory_persistence_enabled": true,
+          "image_input_enabled": true,
+          "memory_db_budget_gb": 10.0,
+          "forgetting_enabled": true
+        },
+        "performance": {
+          "target_tick_ms": 100,
+          "total_ms": 857.3049,
+          "audit_reconstruct_ms": 6.8878,
+          "avg_runtime_ms": 68.8046,
+          "max_runtime_ms": 78.7504,
+          "avg_lab_total_ms": 69.5419,
+          "runtime_over_target_count": 0,
+          "full_reconstruct_frame_count": 8,
+          "light_replay_frame_count": 0,
+          "reconstruction_policy": "keyframe_full_reconstruct_with_lightweight_all_tick_replay"
+        },
+        "boundary": {
+          "student_side_llm": false,
+          "student_side_provider_called": false,
+          "answer_table_lookup": false,
+          "regex_answer_route": false,
+          "keyword_hard_gate": false,
+          "full_sentence_macro": false,
+          "hidden_solver": false,
+          "calculator_macro": false,
+          "external_text_role": "ordinary_state_field_SA_only",
+          "ui_role": "read_trace_and_send_user_input_only",
+          "commit_policy": "only_text_commit_event_enters_chat_as_ap_reply"
+        }
+      },
+      {
+        "turn_id": "turn-0002",
+        "input_text": "我教你一个小设定：青团是桌上的植物。",
+        "image": {},
+        "audio": {},
+        "process_state_item_count": 0,
+        "process_sidecar_enabled": false,
+        "started_tick": 8,
+        "ended_tick": 12,
+        "frame_count": 4,
+        "committed": true,
+        "commit_text": "。你",
+        "config": {
+          "max_ticks": 8,
+          "empty_ticks_after_commit": 2,
+          "playback_interval_ms": 100,
+          "warm_load_limit_per_kind": 4096,
+          "trace_mode": "summary",
+          "performance_profile": "realtime",
+          "stop_on_commit": true,
+          "memory_persistence_enabled": true,
+          "image_input_enabled": true,
+          "memory_db_budget_gb": 10.0,
+          "forgetting_enabled": true
+        },
+        "performance": {
+          "target_tick_ms": 100,
+          "total_ms": 508.3934,
+          "audit_reconstruct_ms": 4.1796,
+          "avg_runtime_ms": 76.2566,
+          "max_runtime_ms": 81.6182,
+          "avg_lab_total_ms": 77.1405,
+          "runtime_over_target_count": 0,
+          "full_reconstruct_frame_count": 4,
+          "light_replay_frame_count": 0,
+          "reconstruction_policy": "keyframe_full_reconstruct_with_lightweight_all_tick_replay"
+        },
+        "boundary": {
+          "student_side_llm": false,
+          "student_side_provider_called": false,
+          "answer_table_lookup": false,
+          "regex_answer_route": false,
+          "keyword_hard_gate": false,
+          "full_sentence_macro": false,
+          "hidden_solver": false,
+          "calculator_macro": false,
+          "external_text_role": "ordinary_state_field_SA_only",
+          "ui_role": "read_trace_and_send_user_input_only",
+          "commit_policy": "only_text_commit_event_enters_chat_as_ap_reply"
+        }
+      }
+    ],
+    "logs": [
+      {
+        "at": "2026-06-14T07:14:26+0800",
+        "level": "info",
+        "message": "AP runtime 已挂载",
+        "details": {
+          "warm_load": {
+            "schema_id": "apv21_warm_load/v1",
+            "loaded": 6,
+            "skipped": 0,
+            "indexed": 0,
+            "pending_index_jobs": 0,
+            "process_indexes": true,
+            "replay_learning": false,
+            "learned_relations": 6,
+            "runtime_state": {
+              "schema_id": "apv21_runtime_state_restore/v1",
+              "restored": true,
+              "entry_count": 76,
+              "promoted_count": 0,
+              "current_tick": -1,
+              "token_limit": 24000,
+              "min_support_to_promote": 2
+            },
+            "policy": "bounded_hot_window_loaded_from_authoritative_persistence;no_full_history_load",
+            "persistence_attach": {
+              "schema_id": "apv21_free_dialogue_lab/v1.memory_persistence_attach/v1",
+              "preferred_backend": "sqlite_local",
+              "optional_advanced_backend": "postgresql_pgvector",
+              "backend": "sqlite_local",
+              "attached": true,
+              "ready": true,
+              "fallback": false,
+              "requested_backend": "auto",
+              "jsonl_fallback_allowed": false,
+              "health": {
+                "schema_id": "apv21_dialogue_memory_backend_health/lightweight",
+                "checks": {
+                  "requested_backend": "auto",
+                  "dsn_configured": false,
+                  "psycopg_available": true,
+                  "sqlite_available": true,
+                  "sqlite_path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3"
+                },
+                "blockers": [],
+                "hints": []
+              },
+              "blockers": [],
+              "hints": [
+                "SQLite is the desktop default: no Docker, WSL, server, or credentials required"
+              ],
+              "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+              "run_id": "apv21_free_dialogue_lab_local",
+              "resident_policy": {
+                "load_all_history_into_memory": false,
+                "resident_hot_snapshots_per_kind": 4096,
+                "warm_prefetch_limit": 4096,
+                "hot_layer_snapshots_per_kind": 5120,
+                "warm_layer_snapshots_per_kind": 32768,
+                "memory_db_budget_bytes": 10737418240,
+                "forgetting_enabled": true,
+                "meaning": "sqlite_is_authoritative_local_history;runtime_indexes_are_bounded_rebuildable_working_memory"
+              }
+            }
+          },
+          "memory_backend": "sqlite_local",
+          "memory_ready": true,
+          "blockers": []
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:26+0800",
+        "level": "info",
+        "message": "收到用户输入",
+        "details": {
+          "turn_id": "turn-0001",
+          "text_preview": "你好，先测试自由对话。",
+          "has_image": false,
+          "has_audio": false
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:26+0800",
+        "level": "debug",
+        "message": "tick 进度",
+        "details": {
+          "tick": 1,
+          "offset": 1,
+          "runtime_ms": 50.0439,
+          "selected_actions": "action::wait, action::recall_recent_context, action::stabilize_prediction, action::scan_visual_field"
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:27+0800",
+        "level": "debug",
+        "message": "本轮记忆已批量写入本地持久化库",
+        "details": {
+          "turn_id": "turn-0001",
+          "flushed": 24,
+          "rows_written": 221,
+          "backend": "sqlite_local"
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:27+0800",
+        "level": "warn",
+        "message": "AP 本轮未提交，保留草稿与审计轨迹",
+        "details": {
+          "turn_id": "turn-0001",
+          "draft_preview": "。你"
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:27+0800",
+        "level": "info",
+        "message": "收到用户输入",
+        "details": {
+          "turn_id": "turn-0002",
+          "text_preview": "我教你一个小设定：青团是桌上的植物。",
+          "has_image": false,
+          "has_audio": false
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:27+0800",
+        "level": "debug",
+        "message": "tick 进度",
+        "details": {
+          "tick": 9,
+          "offset": 1,
+          "runtime_ms": 81.6182,
+          "selected_actions": "action::recall_recent_context, action::stabilize_prediction, action::wait, action::release_focus"
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:27+0800",
+        "level": "info",
+        "message": "检测到 text_commit",
+        "details": {
+          "tick": 10,
+          "text_preview": "。你"
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:28+0800",
+        "level": "debug",
+        "message": "本轮记忆已批量写入本地持久化库",
+        "details": {
+          "turn_id": "turn-0002",
+          "flushed": 12,
+          "rows_written": 115,
+          "backend": "sqlite_local"
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:28+0800",
+        "level": "info",
+        "message": "AP 已提交回复",
+        "details": {
+          "turn_id": "turn-0002",
+          "text_preview": "。你"
+        }
+      },
+      {
+        "at": "2026-06-14T07:14:28+0800",
+        "level": "info",
+        "message": "AP runtime 已挂载",
+        "details": {
+          "warm_load": {
+            "schema_id": "apv21_warm_load/v1",
+            "loaded": 45,
+            "skipped": 0,
+            "indexed": 0,
+            "pending_index_jobs": 0,
+            "process_indexes": true,
+            "replay_learning": false,
+            "learned_relations": 0,
+            "runtime_state": {
+              "schema_id": "apv21_runtime_state_restore/v1",
+              "restored": true,
+              "entry_count": 509,
+              "promoted_count": 44,
+              "current_tick": 12,
+              "token_limit": 24000,
+              "min_support_to_promote": 2
+            },
+            "policy": "bounded_hot_window_loaded_from_authoritative_persistence;no_full_history_load",
+            "persistence_attach": {
+              "schema_id": "apv21_free_dialogue_lab/v1.memory_persistence_attach/v1",
+              "preferred_backend": "sqlite_local",
+              "optional_advanced_backend": "postgresql_pgvector",
+              "backend": "sqlite_local",
+              "attached": true,
+              "ready": true,
+              "fallback": false,
+              "requested_backend": "auto",
+              "jsonl_fallback_allowed": false,
+              "health": {
+                "schema_id": "apv21_dialogue_memory_backend_health/lightweight",
+                "checks": {
+                  "requested_backend": "auto",
+                  "dsn_configured": false,
+                  "psycopg_available": true,
+                  "sqlite_available": true,
+                  "sqlite_path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3"
+                },
+                "blockers": [],
+                "hints": []
+              },
+              "blockers": [],
+              "hints": [
+                "SQLite is the desktop default: no Docker, WSL, server, or credentials required"
+              ],
+              "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+              "run_id": "apv21_free_dialogue_lab_local",
+              "resident_policy": {
+                "load_all_history_into_memory": false,
+                "resident_hot_snapshots_per_kind": 4096,
+                "warm_prefetch_limit": 4096,
+                "hot_layer_snapshots_per_kind": 5120,
+                "warm_layer_snapshots_per_kind": 32768,
+                "memory_db_budget_bytes": 10737418240,
+                "forgetting_enabled": true,
+                "meaning": "sqlite_is_authoritative_local_history;runtime_indexes_are_bounded_rebuildable_working_memory"
+              }
+            }
+          },
+          "memory_backend": "sqlite_local",
+          "memory_ready": true,
+          "blockers": []
+        }
+      }
+    ],
+    "warm_load_trace": {
+      "schema_id": "apv21_warm_load/v1",
+      "loaded": 45,
+      "skipped": 0,
+      "indexed": 0,
+      "pending_index_jobs": 0,
+      "process_indexes": true,
+      "replay_learning": false,
+      "learned_relations": 0,
+      "runtime_state": {
+        "schema_id": "apv21_runtime_state_restore/v1",
+        "restored": true,
+        "entry_count": 509,
+        "promoted_count": 44,
+        "current_tick": 12,
+        "token_limit": 24000,
+        "min_support_to_promote": 2
+      },
+      "policy": "bounded_hot_window_loaded_from_authoritative_persistence;no_full_history_load",
+      "persistence_attach": {
+        "schema_id": "apv21_free_dialogue_lab/v1.memory_persistence_attach/v1",
+        "preferred_backend": "sqlite_local",
+        "optional_advanced_backend": "postgresql_pgvector",
+        "backend": "sqlite_local",
+        "attached": true,
+        "ready": true,
+        "fallback": false,
+        "requested_backend": "auto",
+        "jsonl_fallback_allowed": false,
+        "health": {
+          "schema_id": "apv21_dialogue_memory_backend_health/lightweight",
+          "checks": {
+            "requested_backend": "auto",
+            "dsn_configured": false,
+            "psycopg_available": true,
+            "sqlite_available": true,
+            "sqlite_path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3"
+          },
+          "blockers": [],
+          "hints": []
+        },
+        "blockers": [],
+        "hints": [
+          "SQLite is the desktop default: no Docker, WSL, server, or credentials required"
+        ],
+        "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+        "run_id": "apv21_free_dialogue_lab_local",
+        "resident_policy": {
+          "load_all_history_into_memory": false,
+          "resident_hot_snapshots_per_kind": 4096,
+          "warm_prefetch_limit": 4096,
+          "hot_layer_snapshots_per_kind": 5120,
+          "warm_layer_snapshots_per_kind": 32768,
+          "memory_db_budget_bytes": 10737418240,
+          "forgetting_enabled": true,
+          "meaning": "sqlite_is_authoritative_local_history;runtime_indexes_are_bounded_rebuildable_working_memory"
+        }
+      }
+    },
+    "memory_persistence": {
+      "backend": "sqlite_local",
+      "enabled": true,
+      "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+      "exists": true,
+      "run_id": "apv21_free_dialogue_lab_local",
+      "write_count": 3,
+      "error_count": 0,
+      "last_error": "",
+      "pending_buffered_writes": 0,
+      "database_bytes": 856064,
+      "ap_table_bytes": 5099504,
+      "sqlite_wal_bytes": 4210672,
+      "sqlite_shm_bytes": 32768,
+      "retention": {
+        "schema_id": "apv21_memory_retention_summary/v1",
+        "available": true,
+        "tiers": {
+          "core": {
+            "count": 20,
+            "protected": 20
+          },
+          "hot": {
+            "count": 28,
+            "protected": 0
+          }
+        },
+        "budget_bytes": 10737418240,
+        "forgetting_enabled": true,
+        "meaning": "core_skill_facts_and_rewarded_paradigms_are_protected;ordinary_trace_memory_is_budget_managed"
+      },
+      "resident_policy": {
+        "load_all_history_into_memory": false,
+        "resident_hot_snapshots_per_kind": 4096,
+        "warm_prefetch_limit": 4096,
+        "hot_layer_snapshots_per_kind": 5120,
+        "warm_layer_snapshots_per_kind": 32768,
+        "memory_db_budget_bytes": 10737418240,
+        "forgetting_enabled": true,
+        "meaning": "sqlite_is_authoritative_local_history;runtime_indexes_are_bounded_rebuildable_working_memory"
+      },
+      "deployment_profile": "embedded_desktop_default",
+      "write_count_seen_by_memory_store": 3,
+      "error_count_seen_by_memory_store": 0,
+      "last_error_seen_by_memory_store": "",
+      "required": false,
+      "policy": {
+        "authoritative_layer": "attached persistence adapter (SQLite local by default for desktop, PostgreSQL/pgvector for advanced deployments)",
+        "runtime_layer": "bounded in-memory posting/ANN/numeric/relation/transition indexes",
+        "load_all_history_into_memory": false
+      },
+      "persistence_attach": {
+        "schema_id": "apv21_free_dialogue_lab/v1.memory_persistence_attach/v1",
+        "preferred_backend": "sqlite_local",
+        "optional_advanced_backend": "postgresql_pgvector",
+        "backend": "sqlite_local",
+        "attached": true,
+        "ready": true,
+        "fallback": false,
+        "requested_backend": "auto",
+        "jsonl_fallback_allowed": false,
+        "health": {
+          "schema_id": "apv21_dialogue_memory_backend_health/lightweight",
+          "checks": {
+            "requested_backend": "auto",
+            "dsn_configured": false,
+            "psycopg_available": true,
+            "sqlite_available": true,
+            "sqlite_path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3"
+          },
+          "blockers": [],
+          "hints": []
+        },
+        "blockers": [],
+        "hints": [
+          "SQLite is the desktop default: no Docker, WSL, server, or credentials required"
+        ],
+        "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+        "run_id": "apv21_free_dialogue_lab_local",
+        "resident_policy": {
+          "load_all_history_into_memory": false,
+          "resident_hot_snapshots_per_kind": 4096,
+          "warm_prefetch_limit": 4096,
+          "hot_layer_snapshots_per_kind": 5120,
+          "warm_layer_snapshots_per_kind": 32768,
+          "memory_db_budget_bytes": 10737418240,
+          "forgetting_enabled": true,
+          "meaning": "sqlite_is_authoritative_local_history;runtime_indexes_are_bounded_rebuildable_working_memory"
+        }
+      },
+      "long_run_ready": true,
+      "dialogue_lab_policy": {
+        "preferred_backend": "SQLite local embedded by default; PostgreSQL/pgvector optional for advanced deployments",
+        "desktop_default_backend": "SQLite single local database file",
+        "postgres_pgvector_role": "optional_large_scale_or_server_backend",
+        "jsonl_default": "disabled_for_long_free_dialogue",
+        "jsonl_fallback_env": "APV21_DIALOGUE_ALLOW_JSONL_FALLBACK",
+        "session_replay_files_are_not_ap_long_term_memory": true,
+        "legacy_jsonl_fallback_active": false
+      },
+      "legacy_jsonl_fallback": {
+        "count": 0,
+        "bytes": 0,
+        "files": [],
+        "active": false,
+        "note": "历史 JSONL fallback 已停用；仅保留作人工审计/迁移参考，不参与当前 AP 运行。"
+      },
+      "trained_dialogue_seed": {
+        "schema_id": "apv21_free_dialogue_memory_seed_summary/v1",
+        "ready": false,
+        "target": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+        "counts": {
+          "ap_runs": 1,
+          "ap_ticks": 13,
+          "memory_snapshots": 48,
+          "memory_snapshot_items": 0,
+          "memory_state_field_items": 0,
+          "memory_core_items": 0,
+          "memory_posting_tokens": 0,
+          "memory_peak_fts": 44,
+          "memory_vectors": 92,
+          "memory_numeric_features": 19,
+          "memory_relation_features": 70,
+          "memory_transitions": 45,
+          "memory_asset_refs": 0,
+          "memory_retention": 48,
+          "ap_memory_import_receipts": 0
+        },
+        "receipt_count": 0,
+        "latest_receipts": [],
+        "indexed_ready": true,
+        "meaning": "open dialogue lab should warm-load from this persistent DB; receipts prove trained memory was seeded"
+      }
+    },
+    "boundary": {
+      "student_side_llm": false,
+      "student_side_provider_called": false,
+      "answer_table_lookup": false,
+      "regex_answer_route": false,
+      "keyword_hard_gate": false,
+      "full_sentence_macro": false,
+      "hidden_solver": false,
+      "calculator_macro": false,
+      "external_text_role": "ordinary_state_field_SA_only",
+      "ui_role": "read_trace_and_send_user_input_only",
+      "commit_policy": "only_text_commit_event_enters_chat_as_ap_reply"
+    },
+    "running": {
+      "active": false,
+      "turn_id": "",
+      "started_at": 0.0,
+      "config": {},
+      "error": "",
+      "phase": "finished",
+      "progress": {
+        "phase": "finished",
+        "turn_id": "turn-0002",
+        "tick_offset": 4,
+        "max_ticks": 4,
+        "runtime_avg_ms": 76.2566,
+        "runtime_max_ms": 81.6182,
+        "target_tick_ms": 100,
+        "elapsed_ms": 0.0
+      }
+    },
+    "audit": {
+      "schema_id": "apv21_free_dialogue_lab/v1.audit_summary/v1",
+      "target_tick_ms": 100,
+      "avg_runtime_ms": 71.2886,
+      "max_runtime_ms": 81.6182,
+      "avg_lab_total_ms": 72.0748,
+      "avg_audit_rebuild_ms": 0.7861,
+      "avg_audit_rebuild_ms_all_frames": 0.7861,
+      "full_reconstruct_frame_count": 12,
+      "light_replay_frame_count": 0,
+      "reconstruction_policy": "keyframe_full_reconstruct_with_lightweight_all_tick_replay",
+      "max_full_reconstruct_frames": 56,
+      "runtime_over_target_count": 0,
+      "frame_count_retained": 12,
+      "latest_turn_total_ms": 308.5621,
+      "latest_turn_audit_reconstruct_ms": 3.5356,
+      "latest_turn_frame_count": 4,
+      "process_anchor_count_retained": 13,
+      "latest_turn_process_anchor_count": 7,
+      "session_json_bytes": 138009,
+      "audit_jsonl_bytes": 47401,
+      "audit_jsonl_note": "仅用于审计回放，可删除，不是 AP 长期记忆",
+      "asset_bytes": 0,
+      "memory_jsonl_bytes": 0,
+      "memory_jsonl_note": "JSONL 默认禁用；长期自由对话默认使用 SQLite 本地库，PostgreSQL/pgvector 仅作进阶后端",
+      "legacy_jsonl_bytes": 0,
+      "legacy_jsonl_note": "历史 fallback 文件已停用，不影响 AP 当前运行；可在确认无需迁移后人工清理。",
+      "memory_backend": "sqlite_local",
+      "memory_long_run_ready": true,
+      "memory_database_bytes": 856064,
+      "memory_ap_table_bytes": 5099504
+    },
+    "frame_count": 12
+  },
+  "summary": {
+    "passed": true,
+    "long_run_ready": true,
+    "long_run_blockers": [],
+    "conditions": {
+      "frontend_shell_exists": true,
+      "config_persisted": true,
+      "session_persisted": true,
+      "durable_memory_attached": true,
+      "sqlite_memory_attached": true,
+      "memory_persistence_available": true,
+      "jsonl_debug_fallback_not_default": true,
+      "frames_recorded": true,
+      "draft_surface_visible": true,
+      "observatory_reconstruction_present": true,
+      "short_term_slots_present": true,
+      "logs_present": true,
+      "student_side_llm_false": true,
+      "no_hidden_solver_flags": true
+    },
+    "optional_conditions": {
+      "postgres_pgvector_memory_attached": false
+    },
+    "message_count": 3,
+    "turn_count": 2,
+    "frame_count": 12,
+    "latest_tick": 12,
+    "committed_turns": 1,
+    "uncommitted_turns": 1
+  },
+  "memory_persistence": {
+    "backend": "sqlite_local",
+    "enabled": true,
+    "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+    "exists": true,
+    "run_id": "apv21_free_dialogue_lab_local",
+    "write_count": 3,
+    "error_count": 0,
+    "last_error": "",
+    "pending_buffered_writes": 0,
+    "database_bytes": 856064,
+    "ap_table_bytes": 5099504,
+    "sqlite_wal_bytes": 4210672,
+    "sqlite_shm_bytes": 32768,
+    "retention": {
+      "schema_id": "apv21_memory_retention_summary/v1",
+      "available": true,
+      "tiers": {
+        "core": {
+          "count": 20,
+          "protected": 20
+        },
+        "hot": {
+          "count": 28,
+          "protected": 0
+        }
+      },
+      "budget_bytes": 10737418240,
+      "forgetting_enabled": true,
+      "meaning": "core_skill_facts_and_rewarded_paradigms_are_protected;ordinary_trace_memory_is_budget_managed"
+    },
+    "resident_policy": {
+      "load_all_history_into_memory": false,
+      "resident_hot_snapshots_per_kind": 4096,
+      "warm_prefetch_limit": 4096,
+      "hot_layer_snapshots_per_kind": 5120,
+      "warm_layer_snapshots_per_kind": 32768,
+      "memory_db_budget_bytes": 10737418240,
+      "forgetting_enabled": true,
+      "meaning": "sqlite_is_authoritative_local_history;runtime_indexes_are_bounded_rebuildable_working_memory"
+    },
+    "deployment_profile": "embedded_desktop_default",
+    "write_count_seen_by_memory_store": 3,
+    "error_count_seen_by_memory_store": 0,
+    "last_error_seen_by_memory_store": "",
+    "required": false,
+    "policy": {
+      "authoritative_layer": "attached persistence adapter (SQLite local by default for desktop, PostgreSQL/pgvector for advanced deployments)",
+      "runtime_layer": "bounded in-memory posting/ANN/numeric/relation/transition indexes",
+      "load_all_history_into_memory": false
+    },
+    "persistence_attach": {
+      "schema_id": "apv21_free_dialogue_lab/v1.memory_persistence_attach/v1",
+      "preferred_backend": "sqlite_local",
+      "optional_advanced_backend": "postgresql_pgvector",
+      "backend": "sqlite_local",
+      "attached": true,
+      "ready": true,
+      "fallback": false,
+      "requested_backend": "auto",
+      "jsonl_fallback_allowed": false,
+      "health": {
+        "schema_id": "apv21_dialogue_memory_backend_health/lightweight",
+        "checks": {
+          "requested_backend": "auto",
+          "dsn_configured": false,
+          "psycopg_available": true,
+          "sqlite_available": true,
+          "sqlite_path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3"
+        },
+        "blockers": [],
+        "hints": []
+      },
+      "blockers": [],
+      "hints": [
+        "SQLite is the desktop default: no Docker, WSL, server, or credentials required"
+      ],
+      "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+      "run_id": "apv21_free_dialogue_lab_local",
+      "resident_policy": {
+        "load_all_history_into_memory": false,
+        "resident_hot_snapshots_per_kind": 4096,
+        "warm_prefetch_limit": 4096,
+        "hot_layer_snapshots_per_kind": 5120,
+        "warm_layer_snapshots_per_kind": 32768,
+        "memory_db_budget_bytes": 10737418240,
+        "forgetting_enabled": true,
+        "meaning": "sqlite_is_authoritative_local_history;runtime_indexes_are_bounded_rebuildable_working_memory"
+      }
+    },
+    "long_run_ready": true,
+    "dialogue_lab_policy": {
+      "preferred_backend": "SQLite local embedded by default; PostgreSQL/pgvector optional for advanced deployments",
+      "desktop_default_backend": "SQLite single local database file",
+      "postgres_pgvector_role": "optional_large_scale_or_server_backend",
+      "jsonl_default": "disabled_for_long_free_dialogue",
+      "jsonl_fallback_env": "APV21_DIALOGUE_ALLOW_JSONL_FALLBACK",
+      "session_replay_files_are_not_ap_long_term_memory": true,
+      "legacy_jsonl_fallback_active": false
+    },
+    "legacy_jsonl_fallback": {
+      "count": 0,
+      "bytes": 0,
+      "files": [],
+      "active": false,
+      "note": "历史 JSONL fallback 已停用；仅保留作人工审计/迁移参考，不参与当前 AP 运行。"
+    },
+    "trained_dialogue_seed": {
+      "schema_id": "apv21_free_dialogue_memory_seed_summary/v1",
+      "ready": false,
+      "target": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.sqlite3",
+      "counts": {
+        "ap_runs": 1,
+        "ap_ticks": 13,
+        "memory_snapshots": 48,
+        "memory_snapshot_items": 0,
+        "memory_state_field_items": 0,
+        "memory_core_items": 0,
+        "memory_posting_tokens": 0,
+        "memory_peak_fts": 44,
+        "memory_vectors": 92,
+        "memory_numeric_features": 19,
+        "memory_relation_features": 70,
+        "memory_transitions": 45,
+        "memory_asset_refs": 0,
+        "memory_retention": 48,
+        "ap_memory_import_receipts": 0
+      },
+      "receipt_count": 0,
+      "latest_receipts": [],
+      "indexed_ready": true,
+      "meaning": "open dialogue lab should warm-load from this persistent DB; receipts prove trained memory was seeded"
+    }
+  },
+  "boundary": {
+    "student_side_llm": false,
+    "student_side_provider_called": false,
+    "answer_table_lookup": false,
+    "regex_answer_route": false,
+    "keyword_hard_gate": false,
+    "full_sentence_macro": false,
+    "hidden_solver": false,
+    "calculator_macro": false,
+    "external_text_role": "ordinary_state_field_SA_only",
+    "ui_role": "read_trace_and_send_user_input_only",
+    "commit_policy": "only_text_commit_event_enters_chat_as_ap_reply"
+  },
+  "paths": {
+    "data_dir": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab",
+    "jsonl_fallback_path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\memory\\apv21_dialogue_memory.jsonl",
+    "session_file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\sessions\\dlg-fbddd313406647eb.json",
+    "full_frames_jsonl": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pytest-of-Administrator\\pytest-2416\\test_free_dialogue_lab_platfor0\\dialogue_lab\\sessions\\dlg-fbddd313406647eb.frames.jsonl"
+  }
+}

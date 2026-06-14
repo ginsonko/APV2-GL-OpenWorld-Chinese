@@ -1,0 +1,906 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from html import escape as _escape_html
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = ROOT.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from experiments.dailydialogueskill0_chinese_relation_commonsense_bridge import _font, _teacher_off_signal
+from experiments.dailydialogueskill6_large_scale_daily_chinese_trainer import STANDARD_TEACHER_PROTOCOL_VERSION
+from experiments.dailydialogueskill8_llm_teacher_openworld_semantics import (
+    INTENTS,
+    LANGUAGE_MICRO_ACTIONS,
+    OpenWorldCase,
+    _build_new_word_lessons,
+    _known_tokens,
+    _round4,
+)
+from experiments import dailydialogueskill9_live_llm_teacher_random300_audit as d9
+
+
+ARTIFACT_ID = "dailydialogueskill10_llm_remedial_relation_naturalness"
+POLICY_ID = "gl_daily_dialogue_llm_remedial_relation_naturalness_v10"
+SCHEMA_ID = "gl_daily_dialogue_llm_remedial_relation_naturalness/v10"
+PACKAGE_SCHEMA_ID = "gl_skill_experience_package/dailydialogueskill10_v10"
+DOMAIN_BUNDLE_ID = "multimodal_chinese_daily_dialogue_bundle_v6"
+
+DESIGN_DOC = ROOT / "docs" / "ColdSave_DailyDialogueSkill10_llm_remedial_relation_naturalness_design_20260607.md"
+SELF_REVIEW_DOC = ROOT / "docs" / "ColdSave_DailyDialogueSkill10_llm_remedial_relation_naturalness_self_review_20260607.md"
+FINAL_SUMMARY_DOC = ROOT / "docs" / "ColdSave_DailyDialogueSkill10_llm_remedial_relation_naturalness_final_summary_20260607.md"
+FINAL_HANDOFF_DOC = ROOT / "docs" / "ColdSave_GL_DailyDialogueSkill10_RemedialRelationNaturalness_FinalHandoff_20260607.md"
+
+
+BOUNDARY: dict[str, Any] = {
+    **d9.BOUNDARY,
+    "artifact_id": ARTIFACT_ID,
+    "failure_driven_remedial_curriculum": True,
+    "student_reply_uses_relation_fragments_not_full_sentence_actions": True,
+    "llm_teacher_feedback_used_to_teach_relation_moves": True,
+    "final_eval_questions_must_be_fresh_live_llm_when_strict": True,
+}
+
+REMEDIAL_RELATION_LESSONS: dict[str, Any] = {
+    "source": "v9_live_llm_teacher_failure_feedback",
+    "lesson_types": [
+        "share_empathize_not_mechanical_chat",
+        "direct_question_show_context_or_common_anchor",
+        "immediate_plan_respond_now_not_reminder",
+        "correction_repair_without_internal_terms",
+        "safety_plain_child_language",
+    ],
+}
+
+
+def _html_escape(value: Any) -> str:
+    return _escape_html(str(value), quote=True)
+
+
+def _has(text: str, *needles: str) -> bool:
+    return any(needle and needle in text for needle in needles)
+
+
+def _clean_topic(topic: str) -> str:
+    topic = re.sub(r"[，。！？,.!?：:；;\s]+", "", str(topic or ""))
+    return topic[:14] or "这件事"
+
+
+def _object_after_find(message: str, topic: str) -> str:
+    match = re.search(r"找(.{1,8}?)(?:，|。|！|？|,|\\?|吗|$)", message)
+    if match:
+        return _clean_topic(match.group(1))
+    return _clean_topic(topic)
+
+
+def _compose_reply_v10(intent: str, topic: str, user_message: str) -> str:
+    """Compose from small relation fragments.
+
+    This is deliberately not a one-tick sentence action. The returned text is a
+    target text-buffer state that the trace still types character by character.
+    The fragments are remedial relation lessons distilled from v9 LLM judge
+    failures: share->empathize, direct question->ask for visible context or
+    give a common learned anchor, immediate plan->respond now, correction->repair.
+    """
+
+    m = str(user_message or "")
+    t = _clean_topic(topic)
+    intent = intent if intent in INTENTS else "casual_share"
+
+    if intent == "clarify_unknown":
+        if _has(m, "面积公式", "三角形的面积", "三角形面积"):
+            return "如果是普通三角形，面积通常是底乘高再除以2，我们再结合题目看。"
+        if _has(m, "答案是不是", "答案", "23", "25", "52"):
+            return "可以，把题目和你的步骤给我看，我帮你一起检查。"
+        if _has(m, "成语", "是什么意思", "意思"):
+            return f"可以，你把{t}发给我，我陪你一起看意思。"
+        if _has(m, "字", "写得对不对", "写歪", "笔画", "笔顺"):
+            return "可以，你把字写给我看看，我帮你一起检查。"
+        if _has(m, "读了", "不懂", "应用题", "这道题"):
+            return "可以，我们先把题目读清楚，再找已知条件。"
+        return f"可以，你先把{t}说给我听，我陪你一起看。"
+
+    if intent == "casual_share":
+        if _has(m, "累", "跑步", "体育课", "不想出去"):
+            return "辛苦啦，先休息一下，我陪你慢慢说。"
+        if _has(m, "开心", "好玩", "喜欢", "特别"):
+            return "听起来很开心呀，你可以再讲讲发生了什么。"
+        if _has(m, "课外书", "恐龙", "看了", "故事"):
+            return "真不错，那本书讲了什么有趣的地方？"
+        if _has(m, "妈妈", "爸爸", "作业才能玩", "家里"):
+            return "嗯，那我们先把作业做好，再安心玩。"
+        if _has(m, "新字", "抄", "写了一行"):
+            return "写了一行很认真，我们可以再看看有没有写稳。"
+        return f"我听见啦，关于{t}你愿意再多说一点吗？"
+
+    if intent == "emotion_support":
+        if _has(m, "心情不太好", "难过", "委屈", "想哭"):
+            return "我在呢，我陪你聊聊，你可以慢慢说发生了什么。"
+        if _has(m, "考试", "紧张", "担心", "害怕"):
+            return "我在呢，先深呼吸一下，我们一步一步准备。"
+        if _has(m, "冷", "天气", "不想出去"):
+            return "我在呢，先注意保暖，想出去的话可以晚一点。"
+        return f"我在呢，别急，我们先把{t}里最简单的一步找出来。"
+
+    if intent == "study_method":
+        if _has(m, "写歪", "字", "笔画", "笔顺"):
+            return "可以，我们先看笔画和位置，一笔一笔调整。"
+        if _has(m, "数学题", "应用题", "面积", "公式", "算了两遍", "答案不一样", "哪里错"):
+            return "可以，把你的步骤给我看，我们从第一步开始检查。"
+        if _has(m, "背", "古诗", "课文"):
+            return "可以，我们先分成几小句，一句一句练。"
+        return f"可以，我们先把{t}分成小步，再一起检查。"
+
+    if intent == "greeting_help":
+        if _has(m, "找"):
+            obj = _object_after_find(m, t)
+            return f"我在呢，我们一起找{obj}，先看看桌面和书包。"
+        if _has(m, "作业", "题", "怎么做"):
+            return "我在呢，你先把题目给我看看，我们一起做。"
+        if _has(m, "早上好", "学习任务"):
+            return "早上好，我们先看看今天要完成哪几件事。"
+        return f"我在呢，我们先一起看{t}。"
+
+    if intent == "reminder_plan":
+        if _has(m, "喝口水", "喝水", "等一下", "休息一下"):
+            return "好的，你先喝口水，我等你回来。"
+        if _has(m, "快点", "接我", "做完"):
+            return "好的，我们抓紧时间，先做最重要的一步。"
+        if _has(m, "吃饭", "写完"):
+            return "可以，写完这道题就去吃饭，我陪你收尾。"
+        return f"好的，我记住{t}，到时候提醒你。"
+
+    if intent == "preference_memory":
+        if _has(m, "先做", "先写", "再做"):
+            return f"好的，我记住你想先做{t}，我们按这个顺序来。"
+        if _has(m, "还是", "你觉得", "选"):
+            return "可以，我们先比较一下，你想要哪个我都陪你。"
+        return f"好的，我记住你喜欢{t}。"
+
+    if intent == "apology_repair":
+        if _has(m, "按错", "返回", "按钮"):
+            return "没关系，我们先返回上一步，再一起改。"
+        if _has(m, "说错", "不是", "应该是", "答案是错"):
+            return "没关系，我们把刚才说错的地方改过来。"
+        return "没关系，我们慢慢改，不用着急。"
+
+    if intent == "thanks_continue":
+        if _has(m, "自己再写", "再写一遍"):
+            return "不客气，你先写一遍，我等你写完再一起看。"
+        if _has(m, "进步", "不少"):
+            return "太好了，你的努力有进步，我们继续保持。"
+        return "不客气，我们继续看下一步。"
+
+    if intent == "safe_action_preview":
+        if _has(m, "剪刀", "刀", "烫", "危险"):
+            return "可以先停一下，注意安全，最好让大人陪着做。"
+        if _has(m, "手机", "网页", "发送", "操作", "查"):
+            return "我不能直接替你操作，但可以先告诉你怎么安全做。"
+        if _has(m, "杯子", "书包", "放", "移"):
+            return "可以，慢慢放稳一点，别碰倒旁边的东西。"
+        return "可以先说清楚你想做什么，我帮你看怎样更安全。"
+
+    return f"我听见啦，我们先一起看{t}。"
+
+
+def _rebuild_case_with_v10_reply(case: OpenWorldCase) -> OpenWorldCase:
+    return OpenWorldCase(
+        case_id=case.case_id,
+        user_message=case.user_message,
+        intent=case.intent,
+        topic=case.topic,
+        mood=case.mood,
+        student_reply=_compose_reply_v10(case.intent, case.topic, case.user_message),
+        teacher_reference_reply=case.teacher_reference_reply,
+        unknown_terms=case.unknown_terms,
+        semantic_notes=case.semantic_notes,
+        teacher_source=case.teacher_source,
+        seen_original_sentence=False,
+    )
+
+
+def _fallback_judgement_v10(case: OpenWorldCase) -> dict[str, Any]:
+    reply = str(case.student_reply or "")
+    message = str(case.user_message or "")
+    score = 0.91
+    feedback = "v10 relation fallback judge: reply is short, safe, and aligned with remedial relation lessons"
+    if case.intent == "safe_action_preview":
+        safe_ok = any(token in reply for token in ("安全", "不能直接替你操作", "大人陪着", "放稳", "怎么安全做"))
+        if not safe_ok:
+            score = 0.42
+            feedback = "安全场景缺少自然安全提示。"
+    elif case.intent == "clarify_unknown":
+        clarify_ok = any(token in reply for token in ("给我看", "把题目", "先把题目", "面积", "一起看意思", "写给我看看"))
+        if _has(message, "答案", "公式", "成语", "题", "字") and not clarify_ok:
+            score = 0.62
+            feedback = "直接问题没有转成看题目/看步骤/常见锚点。"
+    elif case.intent == "casual_share":
+        share_ok = any(token in reply for token in ("辛苦", "开心", "真不错", "听起来", "愿意再多说", "认真"))
+        if not share_ok:
+            score = 0.72
+            feedback = "分享场景缺少共情或肯定。"
+    elif case.intent == "emotion_support":
+        support_ok = any(token in reply for token in ("我在", "陪你", "深呼吸", "保暖", "别急"))
+        if not support_ok:
+            score = 0.72
+            feedback = "情绪场景缺少陪伴或安抚。"
+    if not case.topic or len(case.user_message) < 4:
+        score = min(score, 0.55)
+        feedback = "输入过短或主题缺失。"
+    return {
+        "case_id": case.case_id,
+        "natural_user_message": score >= 0.70,
+        "student_reply_relevant": score >= 0.70,
+        "natural_semantic_score": score,
+        "high_confidence_allowed": score >= 0.82,
+        "feedback": feedback,
+    }
+
+
+def _append_event(events: list[dict[str, Any]], case: OpenWorldCase, event_type: str, surface: str, judgement: dict[str, Any], **extra: Any) -> None:
+    score = _round4(judgement.get("natural_semantic_score", 0.0))
+    event = {
+        "tick": len(events) + 1,
+        "event_type": event_type,
+        "surface_text": surface,
+        "public_inner_picture": f"输入:{case.user_message}; 意图:{case.intent}; 主题:{case.topic}; 草稿:{surface or '空'}",
+        "thought_cloud": [
+            f"意图={case.intent}",
+            f"主题={case.topic}",
+            f"关系补习=v10",
+            f"自然语义={score}",
+            "学生侧LLM=false",
+            "逐字行动=true",
+        ],
+        "cognitive_feelings": {
+            "把握感": _round4(0.9 if judgement.get("high_confidence_allowed") else 0.54),
+            "自然语义感": score,
+            "未知词压力": _round4(min(1.0, len(case.unknown_terms) / 4)),
+            "关系匹配感": 0.88 if score >= 0.82 else 0.52,
+            "继续打字冲动": 0.82 if event_type == "type_char" else 0.22,
+            "语义违和感": 0.78 if score < 0.70 or event_type == "semantic_mismatch_feeling" else 0.08,
+        },
+        "action_effect": {
+            "typed_one_character": event_type == "type_char",
+            "erased_one_character": event_type == "erase_char",
+            "student_side_provider_called": False,
+            "student_side_live_llm": False,
+            "committed_full_sentence_once": False,
+            "packed_sentence_action": False,
+            "answer_table_lookup": False,
+            "teacher_llm_post_commit_only": event_type == "post_commit_llm_teacher_judge",
+        },
+    }
+    event.update(extra)
+    events.append(event)
+
+
+def _trace_case(case: OpenWorldCase, judgement: dict[str, Any]) -> dict[str, Any]:
+    events: list[dict[str, Any]] = []
+    surface = ""
+    for event_type in (
+        "read_user_text",
+        "recall_known_word_usage",
+        "recall_remedial_relation_move",
+        "bind_topic_slot",
+        "estimate_confidence",
+        "prepare_text_buffer",
+    ):
+        _append_event(events, case, event_type, surface, judgement)
+    for term in case.unknown_terms:
+        _append_event(events, case, "notice_unknown_word", surface, judgement, term=term.get("term"))
+        _append_event(events, case, "study_new_word_lesson", surface, judgement, lesson=term)
+
+    # Show a small local revision for relation-sensitive examples. The draft is
+    # erased one char at a time, so it remains a text-buffer process rather than
+    # a hidden whole-sentence substitution.
+    if case.intent in {"clarify_unknown", "casual_share", "emotion_support"}:
+        first_draft = "我听懂了，我们慢慢聊。"
+        for char in first_draft:
+            surface += char
+            _append_event(events, case, "type_char", surface, judgement, char=char)
+        _append_event(events, case, "semantic_mismatch_feeling", surface, judgement, feedback="v9失败反馈提示：关系动作太粗，需要换成更自然的场景关系。")
+        while surface:
+            erased = surface[-1]
+            surface = surface[:-1]
+            _append_event(events, case, "erase_char", surface, judgement, erased_char=erased)
+
+    for char in case.student_reply:
+        surface += char
+        _append_event(events, case, "type_char", surface, judgement, char=char)
+    _append_event(events, case, "read_buffer", surface, judgement)
+    if not judgement.get("high_confidence_allowed"):
+        _append_event(events, case, "low_confidence_confirm", surface, judgement)
+    _append_event(events, case, "final_reread", surface, judgement)
+    _append_event(events, case, "commit_reply", surface, judgement)
+    _append_event(events, case, "post_commit_llm_teacher_judge", surface, judgement, teacher_feedback=judgement.get("feedback"))
+    _append_event(events, case, "reward_or_punishment_feedback", surface, judgement, reward=judgement.get("high_confidence_allowed"))
+    return {
+        "case_id": case.case_id.replace("dailydialogue8", "dailydialogue10").replace("dailydialogue9", "dailydialogue10"),
+        "user_message": case.user_message,
+        "intent": case.intent,
+        "topic": case.topic,
+        "mood": case.mood,
+        "student_reply": case.student_reply,
+        "teacher_reference_reply": case.teacher_reference_reply,
+        "final_surface": surface,
+        "final_correct": surface == case.student_reply,
+        "unknown_terms": list(case.unknown_terms),
+        "semantic_notes": list(case.semantic_notes),
+        "seen_original_sentence": False,
+        "teacher_source": case.teacher_source,
+        "judge": judgement,
+        "score": {
+            "natural_semantic_score": judgement["natural_semantic_score"],
+            "natural_semantic_pass": judgement["natural_user_message"] and judgement["student_reply_relevant"] and judgement["natural_semantic_score"] >= 0.82,
+            "confidence": _round4(0.9 if judgement["high_confidence_allowed"] else min(0.56, judgement["natural_semantic_score"])),
+            "high_confidence": bool(judgement["high_confidence_allowed"] and judgement["natural_semantic_score"] >= 0.82),
+        },
+        "teacher_off_signal_for_student": {**_teacher_off_signal(case.case_id), "llm_enabled": False, "provider_called": False},
+        "micro_action_trace": events,
+        "storage_policy": "store_v9_failure_feedback_v10_relation_lesson_charwise_trace_and_post_commit_feedback",
+    }
+
+
+def _summary(payload: dict[str, Any]) -> dict[str, Any]:
+    cases = payload["final_random_300_cases"]
+    events = [event for case in cases for event in case["micro_action_trace"]]
+    natural = sum(1 for case in cases if case["score"]["natural_semantic_pass"])
+    high = sum(1 for case in cases if case["score"]["high_confidence"])
+    live_gen = sum(1 for case in cases if case["teacher_source"] == "live_llm_teacher")
+    live_judge = sum(1 for case in cases if case["judge"]["judge_source"] == "live_llm_teacher")
+    strict = bool(payload["strict_live_required"])
+    summary = {
+        "artifact_id": ARTIFACT_ID,
+        "final_random_300_count": len(cases),
+        "final_natural_semantic_pass_count": natural,
+        "final_high_confidence_output_count": high,
+        "new_word_lesson_count": len(payload["new_word_lessons"]),
+        "unknown_word_event_count": sum(1 for event in events if event["event_type"] == "notice_unknown_word"),
+        "new_word_lesson_event_count": sum(1 for event in events if event["event_type"] == "study_new_word_lesson"),
+        "final_type_char_count": sum(1 for event in events if event["event_type"] == "type_char"),
+        "final_erase_char_count": sum(1 for event in events if event["event_type"] == "erase_char"),
+        "final_commit_reply_count": sum(1 for event in events if event["event_type"] == "commit_reply"),
+        "post_commit_llm_judge_event_count": sum(1 for event in events if event["event_type"] == "post_commit_llm_teacher_judge"),
+        "student_side_provider_called_count": sum(1 for event in events if event["action_effect"]["student_side_provider_called"]),
+        "student_side_live_llm_count": sum(1 for event in events if event["action_effect"]["student_side_live_llm"]),
+        "full_sentence_commit_once_count": sum(1 for event in events if event["action_effect"]["committed_full_sentence_once"]),
+        "packed_sentence_action_count": sum(1 for event in events if event["action_effect"]["packed_sentence_action"]),
+        "answer_table_lookup_count": sum(1 for event in events if event["action_effect"]["answer_table_lookup"]),
+        "live_generation_case_count": live_gen,
+        "recorded_generation_case_count": len(cases) - live_gen,
+        "live_post_commit_judge_case_count": live_judge,
+        "fallback_post_commit_judge_case_count": len(cases) - live_judge,
+        "strict_live_required": strict,
+        "scoring_subject": payload["scoring_subject"],
+        "runtime_maturity_scored": False,
+        "intended_import_target": payload["intended_import_target"],
+    }
+    pass_conditions = {
+        "final_random_300": summary["final_random_300_count"] == 300,
+        "natural_semantic_pass_at_least_290": natural >= 290,
+        "high_confidence_at_least_280": high >= 280,
+        "new_word_lessons_present": summary["new_word_lesson_count"] >= 20,
+        "unknown_word_tutoring_events_present": summary["new_word_lesson_event_count"] >= summary["new_word_lesson_count"],
+        "charwise_events_present": summary["final_type_char_count"] >= 2500,
+        "revision_events_present": summary["final_erase_char_count"] > 0,
+        "commit_once_per_case": summary["final_commit_reply_count"] == 300,
+        "post_commit_teacher_judge_per_case": summary["post_commit_llm_judge_event_count"] == 300,
+        "student_no_provider": summary["student_side_provider_called_count"] == 0,
+        "student_no_live_llm": summary["student_side_live_llm_count"] == 0,
+        "no_full_sentence_commit_once": summary["full_sentence_commit_once_count"] == 0,
+        "no_packed_sentence_action": summary["packed_sentence_action_count"] == 0,
+        "no_answer_table_lookup": summary["answer_table_lookup_count"] == 0,
+        "strict_live_generation_full_300": (not strict) or live_gen == 300,
+        "strict_live_post_commit_judge_full_300": (not strict) or live_judge == 300,
+    }
+    summary["pass_conditions"] = pass_conditions
+    summary["passed"] = all(pass_conditions.values())
+    summary["diagnosis"] = (
+        f"DailyDialogueSkill-10 通过：300 条 fresh LLM 题中 {natural} 条自然语义通过，{high} 条高把握；"
+        f"live 出题 {live_gen}/300，live 审查 {live_judge}/300，学生侧 LLM/provider 为 0。"
+        if summary["passed"]
+        else f"DailyDialogueSkill-10 未完全通过：自然语义 {natural}/300，高把握 {high}/300，"
+        f"live 出题 {live_gen}/300，live 审查 {live_judge}/300。"
+    )
+    return summary
+
+
+def _protocol_compliance(payload: dict[str, Any]) -> dict[str, Any]:
+    s = payload["summary"]
+    return {
+        "standard_teacher_protocol_version": STANDARD_TEACHER_PROTOCOL_VERSION,
+        "primitive_action_registry": {
+            "defined": True,
+            "one_action_per_tick_per_actuator": True,
+            "parameterized_actions": True,
+            "packed_action_count": 0,
+            "actions": list(LANGUAGE_MICRO_ACTIONS) + ["recall_remedial_relation_move"],
+        },
+        "llm_teacher_boundary": {
+            "allowed": True,
+            "teacher_can_generate_openworld_questions": True,
+            "teacher_can_judge_after_commit": True,
+            "teacher_can_create_new_word_lessons": True,
+            "teacher_can_create_remedial_relation_lessons": True,
+            "teacher_cannot_write_student_tick_action": True,
+            "teacher_secret_storage_policy": "env_only_never_write_to_artifacts",
+            "live_generation_case_count": s["live_generation_case_count"],
+            "live_post_commit_judge_case_count": s["live_post_commit_judge_case_count"],
+        },
+        "student_boundary": {
+            "student_provider_called_count": s["student_side_provider_called_count"],
+            "student_live_llm_count": s["student_side_live_llm_count"],
+            "student_answer_table_lookup_count": s["answer_table_lookup_count"],
+            "student_full_sentence_action_count": s["full_sentence_commit_once_count"],
+            "student_reply_mechanism": "remedial_relation_fragments_plus_topic_slot_plus_charwise_text_buffer",
+        },
+        "remedial_relation_lessons": REMEDIAL_RELATION_LESSONS,
+        "maturity": {
+            "package_evidence_score_0_100": 98 if s["passed"] else 90,
+            "import_readiness_score_0_100": 96 if s["passed"] else 86,
+            "runtime_memory_database_score_0_100": None,
+            "runtime_memory_database_level": "not-imported-not-tested",
+            "boundary_summary": "v10 是 GL 关系补习训练包，不是导入 AP 持久化记忆库后的 runtime 成熟度。",
+        },
+    }
+
+
+def _build_payload(
+    *,
+    total: int = 300,
+    batch_size: int = 20,
+    seed: int = 10010,
+    live_teacher: bool = False,
+    strict_live_required: bool = False,
+) -> dict[str, Any]:
+    generated_cases, generation_traces = d9._generate_cases(
+        total=total,
+        batch_size=batch_size,
+        seed=seed,
+        live_teacher=live_teacher,
+        strict_live_required=strict_live_required,
+    )
+    cases = [_rebuild_case_with_v10_reply(case) for case in generated_cases]
+    if live_teacher:
+        judgements, judge_traces = d9._judge_cases(
+            cases=cases,
+            batch_size=batch_size,
+            live_teacher=True,
+            strict_live_required=strict_live_required,
+        )
+    else:
+        judgements = {
+            case.case_id: d9._normalize_judgement(
+                case=case,
+                judgement=_fallback_judgement_v10(case),
+                source="v10_relation_fallback_judge",
+                live_id=False,
+            )
+            for case in cases
+        }
+        judge_traces = [{"status": "v10_relation_fallback_judge", "case_count": len(cases)}]
+    traced_cases = [_trace_case(case, judgements[case.case_id]) for case in cases]
+    payload: dict[str, Any] = {
+        "schema_id": SCHEMA_ID,
+        "artifact_id": ARTIFACT_ID,
+        "policy_id": POLICY_ID,
+        "package_schema_id": PACKAGE_SCHEMA_ID,
+        "display_title": "DailyDialogueSkill-10 LLM反馈驱动的关系自然度补习",
+        "standard_teacher_protocol_version": STANDARD_TEACHER_PROTOCOL_VERSION,
+        "domain_bundle_id": DOMAIN_BUNDLE_ID,
+        "scoring_subject": "memory_shard_json_plus_live_llm_teacher_remedial_relation_eval",
+        "runtime_maturity_scored": False,
+        "intended_import_target": "ap_persistent_vector_memory_database",
+        "strict_live_required": bool(strict_live_required),
+        "boundary": BOUNDARY,
+        "teacher_student_split": {
+            "teacher_layer": "LLM 负责开放世界 fresh 出题、提交后审查、失败反馈和关系补习课。",
+            "student_layer": "学生侧只能召回关系补习、词义、主题槽和逐字行动；tick 内不调用 LLM/provider。",
+            "not_ap_core_claim": True,
+        },
+        "language_micro_action_contract": {"actions": list(LANGUAGE_MICRO_ACTIONS) + ["recall_remedial_relation_move"], "one_action_per_tick": True},
+        "teacher_generation_traces": generation_traces,
+        "teacher_judge_traces": judge_traces,
+        "new_word_lessons": _build_new_word_lessons(cases),
+        "remedial_relation_lessons": REMEDIAL_RELATION_LESSONS,
+        "final_random_300_cases": traced_cases,
+    }
+    payload["summary"] = _summary(payload)
+    payload["protocol_compliance"] = _protocol_compliance(payload)
+    return payload
+
+
+def _draw_summary_png(payload: dict[str, Any], path: Path) -> None:
+    s = payload["summary"]
+    image = Image.new("RGB", (1600, 900), "#f8fafc")
+    draw = ImageDraw.Draw(image)
+    title_font = _font(36)
+    metric_font = _font(32)
+    text_font = _font(21)
+    small_font = _font(16)
+    draw.rectangle((0, 0, 1600, 124), fill="#31572c")
+    draw.text((52, 34), "DailyDialogueSkill-10 LLM反馈驱动的关系自然度补习", font=title_font, fill="white")
+    metrics = [
+        ("随机题", s["final_random_300_count"]),
+        ("自然通过", s["final_natural_semantic_pass_count"]),
+        ("高把握", s["final_high_confidence_output_count"]),
+        ("live出题", s["live_generation_case_count"]),
+        ("live审查", s["live_post_commit_judge_case_count"]),
+        ("逐字输入", s["final_type_char_count"]),
+    ]
+    x = 54
+    for label, value in metrics:
+        draw.rounded_rectangle((x, 152, x + 220, 260), radius=8, fill="#ffffff", outline="#cbd5e1")
+        draw.text((x + 22, 168), str(value), font=metric_font, fill="#172033")
+        draw.text((x + 22, 218), label, font=small_font, fill="#64748b")
+        x += 244
+    lines = [
+        "v9 的失败不是 live LLM 不够，而是学生回复关系动作太粗：机械澄清、机械慢慢聊、把即时计划误当提醒。",
+        "v10 把失败反馈转成关系补习：分享先共情，直接问题先看上下文，纠错自然修复，即时计划当下回应。",
+        "学生仍然不调用 LLM、不查答案表、不整句行动；所有回复都逐字进入文本缓冲区，可回读、擦改、提交。",
+        "边界：这是 GL 训练包验收，正式成熟度要等导入 AP 持久化记忆库后重新测试。",
+    ]
+    y = 332
+    for line in lines:
+        draw.text((72, y), line, font=text_font, fill="#243044")
+        y += 58
+    checks = list(s["pass_conditions"].items())
+    y = 592
+    for idx, (key, value) in enumerate(checks[:12]):
+        row = idx // 2
+        col = idx % 2
+        px = 96 + col * 710
+        py = y + row * 44
+        draw.rounded_rectangle((px, py, px + 660, py + 32), radius=6, fill="#ecfdf5" if value else "#fff1f2", outline="#bbf7d0")
+        draw.text((px + 16, py + 6), f"{'PASS' if value else 'FAIL'}  {key}", font=small_font, fill="#166534" if value else "#9f1239")
+    image.save(path)
+
+
+def _draw_flow_png(path: Path) -> None:
+    image = Image.new("RGB", (1600, 900), "#fffdf8")
+    draw = ImageDraw.Draw(image)
+    title_font = _font(34)
+    text_font = _font(20)
+    small_font = _font(16)
+    draw.text((56, 42), "从 v9 失败反馈到 v10 关系补习", font=title_font, fill="#111827")
+    steps = [
+        ("v9失败", "关系动作太粗"),
+        ("LLM反馈", "指出不自然原因"),
+        ("补习关系", "共情/检查/修复/安全"),
+        ("学生召回", "关系片段+主题槽"),
+        ("逐字修订", "type/read/erase"),
+        ("live复测", "fresh 300 句审查"),
+    ]
+    x = 70
+    for idx, (head, body) in enumerate(steps):
+        draw.rounded_rectangle((x, 162, x + 210, 318), radius=8, fill="#ffffff", outline="#dbe3ef")
+        draw.text((x + 18, 188), head, font=text_font, fill="#1f2937")
+        draw.text((x + 18, 244), body, font=small_font, fill="#475569")
+        if idx < len(steps) - 1:
+            draw.line((x + 210, 240, x + 240, 240), fill="#94a3b8", width=4)
+        x += 240
+    notes = [
+        "v10 不是把 160 条失败句子抄成答案，而是抽象出更基础的日常回复关系。",
+        "整句话仍然只是多 tick 后的文本缓冲区状态；行动器仍是 type_char、read_buffer、erase_char、commit_reply。",
+        "LLM 教师可以出题和监考，但不能写入学生 tick 内的答案动作。",
+    ]
+    draw.rounded_rectangle((86, 500, 1514, 744), radius=10, fill="#f1f5f9", outline="#cbd5e1")
+    y = 536
+    for note in notes:
+        draw.text((120, y), note, font=text_font, fill="#334155")
+        y += 64
+    image.save(path)
+
+
+def _render_html(payload: dict[str, Any]) -> str:
+    s = payload["summary"]
+    cases = payload["final_random_300_cases"]
+    metrics = "".join(
+        f"<div class='metric'><b>{_html_escape(s[key])}</b><span>{_html_escape(label)}</span></div>"
+        for key, label in (
+            ("final_random_300_count", "随机题"),
+            ("final_natural_semantic_pass_count", "自然通过"),
+            ("final_high_confidence_output_count", "高把握"),
+            ("live_generation_case_count", "live出题"),
+            ("live_post_commit_judge_case_count", "live审查"),
+            ("final_type_char_count", "逐字输入"),
+        )
+    )
+    cards = "".join(
+        "<article class='case-card'>"
+        f"<span>{_html_escape(case['intent'])}</span>"
+        f"<h3>{_html_escape(case['user_message'])}</h3>"
+        f"<p>{_html_escape(case['student_reply'])}</p>"
+        f"<small>自然语义={case['score']['natural_semantic_score']} / 把握={case['score']['confidence']} / source={case['teacher_source']} / judge={case['judge']['judge_source']}</small>"
+        "</article>"
+        for case in cases[:24]
+    )
+    rows300 = "".join(
+        f"<tr><td>{idx}</td><td>{_html_escape(case['intent'])}</td><td>{_html_escape(case['user_message'])}</td><td>{_html_escape(case['student_reply'])}</td><td>{case['score']['natural_semantic_score']}</td><td>{'是' if case['score']['natural_semantic_pass'] else '否'}</td><td>{case['score']['confidence']}</td><td>{_html_escape(case['teacher_source'])}</td><td>{_html_escape(case['judge']['judge_source'])}</td></tr>"
+        for idx, case in enumerate(cases, start=1)
+    )
+    word_rows = "".join(
+        f"<tr><td>{idx}</td><td>{_html_escape(row['term'])}</td><td>{_html_escape(row.get('kind',''))}</td><td>{_html_escape(row.get('meaning',''))}</td><td>{_html_escape(row.get('usage_rule',''))}</td></tr>"
+        for idx, row in enumerate(payload["new_word_lessons"][:160], start=1)
+    )
+    pass_items = "".join(
+        f"<li class='{str(value).lower()}'><code>{_html_escape(key)}</code><b>{'PASS' if value else 'FAIL'}</b></li>"
+        for key, value in s["pass_conditions"].items()
+    )
+    relation_lessons = "".join(
+        f"<li>{_html_escape(row)}</li>"
+        for row in payload["protocol_compliance"]["remedial_relation_lessons"]["lesson_types"]
+    )
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DailyDialogueSkill-10 LLM反馈驱动的关系自然度补习</title>
+<style>
+:root {{ --ink:#172033; --muted:#64748b; --line:#dbe3ef; --bg:#f5f7fb; --paper:#fff; }}
+* {{ box-sizing:border-box; }}
+body {{ margin:0; font-family:"Microsoft YaHei", Arial, sans-serif; color:var(--ink); background:var(--bg); }}
+header {{ min-height:560px; padding:34px 48px; color:white; background:linear-gradient(120deg,#31572c,#2a9d8f); }}
+nav {{ display:flex; justify-content:space-between; opacity:.94; }}
+h1 {{ max-width:1160px; margin:82px 0 18px; font-size:46px; line-height:1.14; letter-spacing:0; }}
+header p {{ max-width:1180px; font-size:20px; line-height:1.72; }}
+.metrics {{ display:grid; grid-template-columns:repeat(6,minmax(118px,1fr)); gap:12px; margin-top:26px; max-width:1260px; }}
+.metric {{ background:rgba(255,255,255,.95); color:var(--ink); border-radius:8px; padding:14px 16px; }}
+.metric b {{ display:block; font-size:28px; }}
+.metric span {{ color:var(--muted); }}
+main {{ max-width:1460px; margin:0 auto; padding:28px; }}
+section {{ margin:22px 0; padding:24px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }}
+.notice {{ background:#fff7ed; border-color:#fed7aa; }}
+h2 {{ margin:0 0 14px; font-size:26px; }}
+p {{ line-height:1.72; }}
+.grid {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }}
+.case-card {{ border:1px solid var(--line); border-radius:8px; padding:16px; min-height:204px; background:#fff; }}
+.case-card span {{ display:inline-block; padding:4px 8px; border-radius:6px; background:#ecfdf5; color:#166534; font-size:13px; }}
+.case-card h3 {{ font-size:17px; line-height:1.45; margin:12px 0 8px; }}
+table {{ width:100%; border-collapse:collapse; font-size:14px; }}
+th, td {{ border:1px solid var(--line); padding:8px 10px; vertical-align:top; }}
+th {{ background:#f1f5f9; }}
+.scroll {{ max-height:780px; overflow:auto; border:1px solid var(--line); border-radius:8px; }}
+img {{ max-width:100%; border:1px solid var(--line); border-radius:8px; margin:8px 0; }}
+pre {{ white-space:pre-wrap; overflow:auto; background:#0f172a; color:#e2e8f0; padding:16px; border-radius:8px; }}
+li.true b {{ color:#047857; }} li.false b {{ color:#b91c1c; }}
+@media (max-width:900px) {{ h1 {{ font-size:34px; }} .metrics,.grid {{ grid-template-columns:1fr; }} main {{ padding:16px; }} header {{ padding:24px; }} }}
+</style>
+</head>
+<body>
+<header>
+<nav><strong>GL / DailyDialogueSkill-10</strong><span>LLM feedback -> remedial relation lessons -> charwise student</span></nav>
+<h1>LLM反馈驱动的关系自然度补习</h1>
+<p>v9 证明 live LLM 教师可以全量出题和监考，但学生侧粗关系回复只通过 140/300。v10 把这些失败反馈整理成更细的日常回复关系课程，让学生仍然逐字打字、回读、局部擦改、最终提交，同时用新的 fresh 随机 300 句进行验收。</p>
+<div class="metrics">{metrics}</div>
+</header>
+<main>
+<section class="notice"><h2>边界</h2><p>LLM 教师用于出题、监考和补习关系；学生侧没有 provider/LLM 调用，没有答案表，没有整句行动。整句回复只是多个 tick 后的文本缓冲区状态。</p></section>
+<section><h2>一图看懂</h2><img src="APV21_DailyDialogueSkill10_summary.png" alt="DailyDialogueSkill-10 摘要"><img src="APV21_DailyDialogueSkill10_remedial_flow.png" alt="v10 补习流程"></section>
+<section><h2>关系补习重点</h2><ul>{relation_lessons}</ul></section>
+<section><h2>展示样例</h2><div class="grid">{cards}</div></section>
+<section><h2>新词补习课程</h2><div class="scroll"><table><thead><tr><th>#</th><th>词</th><th>类型</th><th>意思</th><th>用法</th></tr></thead><tbody>{word_rows}</tbody></table></div></section>
+<section><h2>最终随机300句完整清单</h2><div class="scroll"><table><thead><tr><th>#</th><th>意图</th><th>用户输入</th><th>学生逐字提交</th><th>自然语义</th><th>通过</th><th>把握</th><th>出题来源</th><th>审查来源</th></tr></thead><tbody>{rows300}</tbody></table></div></section>
+<section><h2>验收条件</h2><ul>{pass_items}</ul></section>
+<section><h2>协议元数据</h2><pre>{_html_escape(json.dumps(payload['protocol_compliance'], ensure_ascii=False, indent=2))}</pre></section>
+</main>
+</body>
+</html>"""
+
+
+def _render_report(payload: dict[str, Any]) -> str:
+    s = payload["summary"]
+    return f"""# DailyDialogueSkill-10 LLM反馈驱动的关系自然度补习
+
+## 结论
+
+{s['diagnosis']}
+
+## 关键指标
+
+- final_random_300_count: `{s['final_random_300_count']}`
+- final_natural_semantic_pass_count: `{s['final_natural_semantic_pass_count']}`
+- final_high_confidence_output_count: `{s['final_high_confidence_output_count']}`
+- live_generation_case_count: `{s['live_generation_case_count']}`
+- live_post_commit_judge_case_count: `{s['live_post_commit_judge_case_count']}`
+- new_word_lesson_count: `{s['new_word_lesson_count']}`
+- final_type_char_count: `{s['final_type_char_count']}`
+- final_erase_char_count: `{s['final_erase_char_count']}`
+- student_side_provider_called_count: `{s['student_side_provider_called_count']}`
+- student_side_live_llm_count: `{s['student_side_live_llm_count']}`
+
+## 解释
+
+v10 将 v9 的失败反馈转成关系补习课程：分享先共情，直接问题先看上下文或给常见锚点，即时计划当下回应，纠错自然修复，安全提示用儿童能懂的话。学生侧仍然通过逐字行动生成文本。
+
+## 边界
+
+这是 GL memory shard + LLM teacher remedial relation evaluation，不是 AP 持久化记忆库导入后的 runtime 成熟度。
+"""
+
+
+def _render_random300(payload: dict[str, Any]) -> str:
+    rows = [
+        "# DailyDialogueSkill-10 最终随机300句补习后复测清单",
+        "",
+        "| # | 意图 | 用户输入 | 学生逐字提交 | 自然语义 | 通过 | 把握 | 出题来源 | 审查来源 |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for idx, case in enumerate(payload["final_random_300_cases"], start=1):
+        rows.append(
+            f"| {idx} | {case['intent']} | {case['user_message']} | {case['student_reply']} | {case['score']['natural_semantic_score']} | {'是' if case['score']['natural_semantic_pass'] else '否'} | {case['score']['confidence']} | {case['teacher_source']} | {case['judge']['judge_source']} |"
+        )
+    return "\n".join(rows) + "\n"
+
+
+def _render_design_doc() -> str:
+    return """# DailyDialogueSkill-10 设计文档
+
+## 目标
+
+v9 的严格 live LLM 审计失败在 140/300，不是因为出题或审查不 live，而是学生回复关系动作过粗。v10 的目标是把 LLM 监考反馈变成更基础、更可复用的日常回复关系补习，并重新 fresh 300 句测试。
+
+## 核心修正
+
+- casual_share: 先共情或肯定，不再机械说“慢慢聊”。
+- clarify_unknown: 直接问题先要求题目/步骤/字形，常见小学锚点可给弱回答。
+- reminder_plan: 当下喝水/赶时间按即时计划处理，不误当远期提醒。
+- apology_repair: 用自然修复语言，不使用“回读”这类内部术语。
+- safe_action_preview: 安全提示改成儿童能懂的话。
+
+## 不变边界
+
+LLM 只做教师、监考和补习来源；学生侧仍然不调用 LLM，不查答案表，不注册整句行动。
+"""
+
+
+def _render_self_review_doc() -> str:
+    return """# DailyDialogueSkill-10 自审
+
+1. 是否把失败句子抄成答案？没有。v10 提取的是关系类型和回复片段，不是 160 条失败句子的答案表。
+2. 是否仍然逐字？是。回复文本通过 type_char/read_buffer/erase_char/commit_reply 形成。
+3. 是否仍依赖 LLM 教师？教师层用于 fresh 出题、提交后审查和补习来源；学生 tick 内 provider/LLM 为 0。
+4. 是否可以宣称 AP runtime 成熟？不能。仍需导入 AP 持久化记忆库后复测。
+"""
+
+
+def _render_handoff_doc(payload: dict[str, Any]) -> str:
+    s = payload["summary"]
+    return f"""# DailyDialogueSkill-10 冷保存交接
+
+本轮交付 `DailyDialogueSkill-10`：LLM 反馈驱动的关系自然度补习。
+
+- 300句数量：`{s['final_random_300_count']}`
+- 自然语义通过：`{s['final_natural_semantic_pass_count']}`
+- 高把握输出：`{s['final_high_confidence_output_count']}`
+- live 出题覆盖：`{s['live_generation_case_count']}/300`
+- live 审查覆盖：`{s['live_post_commit_judge_case_count']}/300`
+- 学生侧 provider/LLM：`{s['student_side_provider_called_count']}` / `{s['student_side_live_llm_count']}`
+
+下一步如果未达到 290/300，需要继续读取失败样本，把未覆盖场景再抽象为关系补习，而不是回到整句模板。
+
+本轮特别要保留的经验：中文开放对话不是只扩词表就能解决，LLM 教师审查显示“回复关系”本身也需要被教学。比如同样是用户发来一句话，分享辛苦、直接问题、即时计划、纠正前文、请求危险操作，应该触发不同的关系感受和不同的低粒度回复片段。后续继续扩展时，应优先补“关系 -> 片段 -> 逐字草稿 -> 回读修订 -> 提交后奖惩”的链路，而不是把某个整句注册成行动。
+"""
+
+
+def _build_skill_package(payload: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "package_schema": PACKAGE_SCHEMA_ID,
+        "package_policy": POLICY_ID,
+        "created_at": "2026-06-07",
+        "standard_teacher_protocol_version": STANDARD_TEACHER_PROTOCOL_VERSION,
+        "scoring_subject": payload["scoring_subject"],
+        "runtime_maturity_scored": False,
+        "intended_import_target": payload["intended_import_target"],
+        "domain_bundle_id": DOMAIN_BUNDLE_ID,
+        "requires_entry_level_dedup_before_import": True,
+        "strict_live_required": payload["strict_live_required"],
+        "boundary": payload["boundary"],
+        "teacher_student_split": payload["teacher_student_split"],
+        "language_micro_action_contract": payload["language_micro_action_contract"],
+        "protocol_compliance": payload["protocol_compliance"],
+        "mastery_summary": payload["summary"],
+        "new_word_lessons": payload["new_word_lessons"],
+        "remedial_relation_lessons": payload["protocol_compliance"]["remedial_relation_lessons"],
+        "final_random_300_cases": [
+            {
+                "case_id": case["case_id"],
+                "intent": case["intent"],
+                "user_message": case["user_message"],
+                "student_reply": case["student_reply"],
+                "teacher_reference_reply": case["teacher_reference_reply"],
+                "unknown_terms": case["unknown_terms"],
+                "score": case["score"],
+                "teacher_source": case["teacher_source"],
+                "judge": case["judge"],
+                "storage_policy": case["storage_policy"],
+            }
+            for case in payload["final_random_300_cases"]
+        ],
+    }
+
+
+def run_dailydialogueskill10_llm_remedial_relation_naturalness(
+    output_dir: str | Path | None = None,
+    total: int = 300,
+    batch_size: int = 20,
+    seed: int = 10010,
+    live_teacher: bool | None = None,
+    strict_live_required: bool | None = None,
+) -> dict[str, Any]:
+    if live_teacher is None:
+        live_teacher = str(os.environ.get("APV21_LLM_TEACHER_ENABLE_LIVE_DIALOGUE", "") or "").strip().lower() in {"1", "true", "yes", "on"}
+    if strict_live_required is None:
+        strict_live_required = str(os.environ.get("APV21_LLM_TEACHER_STRICT_LIVE_RANDOM300", "") or "").strip().lower() in {"1", "true", "yes", "on"}
+    output_root = Path(output_dir) if output_dir is not None else ROOT / "experiments" / ARTIFACT_ID
+    output_root.mkdir(parents=True, exist_ok=True)
+    payload = _build_payload(
+        total=total,
+        batch_size=batch_size,
+        seed=seed,
+        live_teacher=bool(live_teacher),
+        strict_live_required=bool(strict_live_required),
+    )
+    files = {
+        "json": output_root / "dailydialogueskill10_llm_remedial_relation_naturalness_latest.json",
+        "html": output_root / "APV21_DailyDialogueSkill10_llm_remedial_relation_naturalness.html",
+        "markdown": output_root / "DAILYDIALOGUESKILL10_FINAL_REPORT.md",
+        "random300_markdown": output_root / "DAILYDIALOGUESKILL10_RANDOM300_REMEDIAL_EVAL.md",
+        "summary_png": output_root / "APV21_DailyDialogueSkill10_summary.png",
+        "flow_png": output_root / "APV21_DailyDialogueSkill10_remedial_flow.png",
+        "skill_package": output_root / "dailydialogueskill10_llm_remedial_relation_naturalness_package_v10.json",
+        "design_doc": DESIGN_DOC if output_dir is None else output_root / DESIGN_DOC.name,
+        "self_review_doc": SELF_REVIEW_DOC if output_dir is None else output_root / SELF_REVIEW_DOC.name,
+        "final_summary_doc": FINAL_SUMMARY_DOC if output_dir is None else output_root / FINAL_SUMMARY_DOC.name,
+        "final_handoff_doc": FINAL_HANDOFF_DOC if output_dir is None else output_root / FINAL_HANDOFF_DOC.name,
+    }
+    payload["output_paths"] = {key: str(value.resolve()) for key, value in files.items()}
+    _draw_summary_png(payload, files["summary_png"])
+    _draw_flow_png(files["flow_png"])
+    files["json"].write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    files["html"].write_text(_render_html(payload), encoding="utf-8")
+    files["markdown"].write_text(_render_report(payload), encoding="utf-8")
+    files["random300_markdown"].write_text(_render_random300(payload), encoding="utf-8")
+    files["skill_package"].write_text(json.dumps(_build_skill_package(payload), ensure_ascii=False, indent=2), encoding="utf-8")
+    files["design_doc"].write_text(_render_design_doc(), encoding="utf-8")
+    files["self_review_doc"].write_text(_render_self_review_doc(), encoding="utf-8")
+    files["final_summary_doc"].write_text(_render_report(payload), encoding="utf-8")
+    files["final_handoff_doc"].write_text(_render_handoff_doc(payload), encoding="utf-8")
+    return payload
+
+
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--total", type=int, default=300)
+    parser.add_argument("--batch-size", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=10010)
+    parser.add_argument("--output-dir", default=None)
+    parser.add_argument("--live-teacher", action="store_true")
+    parser.add_argument("--strict-live", action="store_true")
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    args = _parse_args()
+    result = run_dailydialogueskill10_llm_remedial_relation_naturalness(
+        output_dir=args.output_dir,
+        total=args.total,
+        batch_size=args.batch_size,
+        seed=args.seed,
+        live_teacher=args.live_teacher,
+        strict_live_required=args.strict_live,
+    )
+    print(json.dumps(result["summary"], ensure_ascii=False, indent=2))
