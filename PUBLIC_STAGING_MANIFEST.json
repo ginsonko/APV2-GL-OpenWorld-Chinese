@@ -1,9 +1,9 @@
 {
   "schema_id": "apv2_public_repo_staging_manifest/v1",
   "repo_id": "APV2-GL-OpenWorld-Chinese",
-  "generated_at": "2026-06-14T22:57:37",
-  "file_count": 758,
-  "total_bytes": 35978305,
+  "generated_at": "2026-06-14T23:38:36",
+  "file_count": 759,
+  "total_bytes": 36199844,
   "items": [
     {
       "path": ".gitignore",
@@ -82,13 +82,13 @@
     },
     {
       "path": "config/defaults.py",
-      "bytes": 19479,
-      "sha256": "4c18c2667d55964506bcfad2e85ca8c595c24032da21a0e7ab1403b3c0beaaa0"
+      "bytes": 19611,
+      "sha256": "707912ecc96985c6193f850d7dd6acc8e27a4622c2ec03f41bd2b89756e821ba"
     },
     {
       "path": "config/performance_profiles.py",
-      "bytes": 20909,
-      "sha256": "8f18571af59ade3fb86d6ba238050a3da8b4eeac2fb58027d4b2f4dbdf9d8868"
+      "bytes": 21631,
+      "sha256": "21dea4bda0286e0240fe6c1d02b1afbf20fea26d31a9e5c3cef9a9737ee257bb"
     },
     {
       "path": "config/persistence.py",
@@ -132,8 +132,8 @@
     },
     {
       "path": "core/action/planner.py",
-      "bytes": 353317,
-      "sha256": "788fb506f0e756ed4b8d8d50b3f6e52047ac103415994f376a498aacc4aca6e9"
+      "bytes": 354693,
+      "sha256": "ea83d937aff941ffa8e54b0eb642719721e1828da43cd1e8cfae5b7b174c63f1"
     },
     {
       "path": "core/action/registry.py",
@@ -147,8 +147,8 @@
     },
     {
       "path": "core/action/text_actuator.py",
-      "bytes": 60843,
-      "sha256": "1c05214e66c82e35cdce609521544d4f44bd909a3c6f9432ea44b90e40ccfaa2"
+      "bytes": 61201,
+      "sha256": "3880c3bf9bd0883640e3a28d52bf31955674283ec3a6d00327225944e3c5772b"
     },
     {
       "path": "core/attention/__init__.py",
@@ -232,8 +232,8 @@
     },
     {
       "path": "core/runtime/engine.py",
-      "bytes": 343306,
-      "sha256": "f75d3d2a2285d83ad2f46b3c684c15fb0ec80d17d13af085f8e40683f153d4ab"
+      "bytes": 344494,
+      "sha256": "9bd5933a78fe97330c9234e3c170fec8efd54174fc0e6ddccfb56a853aaf8121"
     },
     {
       "path": "core/state_pool/__init__.py",
@@ -282,13 +282,18 @@
     },
     {
       "path": "docs/Release_APV2_FinalPaper_20260614.md",
-      "bytes": 22674,
-      "sha256": "54960e1ea0b15757ff32e1e80bec96b21c7aeb79db7f7cc891d8a76dde9dac3b"
+      "bytes": 27243,
+      "sha256": "11abbd6327da907566469e7a28482f490328f081edc681734048864c10e7dc06"
+    },
+    {
+      "path": "docs/Release_APV2_LongTechnicalReport_20260614.md",
+      "bytes": 212789,
+      "sha256": "262c77354bbfb8566a4cc30a67cc02b10bd1c6549405e3d3074b1d588d4d1cc6"
     },
     {
       "path": "docs/Release_APV2_NewsArticle_20260614.md",
-      "bytes": 6115,
-      "sha256": "b740ac0287cdd8a383d13af156f970599d564e834b7166abc2b3ae2d7ea706cf"
+      "bytes": 6119,
+      "sha256": "1a224769f5d2f640dd65ee9f428275f52e0b4aa98f774ce9822b75d2eab29ab9"
     },
     {
       "path": "education/__init__.py",
@@ -3632,8 +3637,8 @@
     },
     {
       "path": "memory/store/memory_store.py",
-      "bytes": 318401,
-      "sha256": "34b770fb4106aed0dc03fb32b500b8e07c2f00188cf4263553ca6b4c6432b887"
+      "bytes": 318798,
+      "sha256": "a13f813af5c5b8418e0c7009f93885fd9be8404a65981efe5f4507c972e25f37"
     },
     {
       "path": "NOTICE.md",
@@ -3667,8 +3672,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 2976,
-      "sha256": "4837ae09e395a70a42dd4a3586da4b045325c16dcc77b646eb2254b16e3aeb5b"
+      "bytes": 2980,
+      "sha256": "6523696726c6fc9cd99e67ffb86f3773bf1fd0c9d1e3420b0a3b91552796d1ad"
     },
     {
       "path": "sensors/__init__.py",

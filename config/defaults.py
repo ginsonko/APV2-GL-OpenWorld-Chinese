@@ -129,6 +129,8 @@ class MemoryConfig:
     # high-grasp primary Bn and only deepen when grasp is low.
     residual_recall_deepen_grasp_threshold: float = 1.01
     residual_recall_min_primary_rows: int = 1
+    slow_residual_recall_enabled: bool = True
+    long_term_recall_kinds: tuple[str, ...] = ("state", "focus", "short_term_slot")
     # Temporal applicability is a slow humanlike memory-age modulator. It does
     # not delete old memories and does not filter SA types; it only changes how
     # much current grasp an old all-SA snapshot receives before Bn/Cn energy

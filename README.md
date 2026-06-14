@@ -6,7 +6,7 @@ This repository contains the GL learning and validation layer for APV2 open-worl
 
 ## 发布锚点 / Release Anchors
 
-- Official release tag: `apv2-release-20260614-final-cn-pdf`
+- Official release tag: `apv2-release-20260614-final-longreport`
 - Repository manifest: `PUBLIC_STAGING_MANIFEST.json`
 - Protocol entry: `GL_TaskBuilder/EDUCATION_PROTOCOL.md`
 - Experiment reports: `GL_TaskBuilder/docs/`
