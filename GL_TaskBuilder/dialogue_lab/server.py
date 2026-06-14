@@ -644,6 +644,8 @@ class FreeDialogueLabApp:
                 target_reply_preview=target_reply[:120],
                 feedback_reason=reason,
                 feedback_kind=feedback_kind,
+                feedback_scope="contextual_memory_only",
+                feedback_repair_intent="context_specific_user_feedback",
             )
             started = time.perf_counter()
             trace = session.runtime.process_multimodal_tick("", memory_bootstrap=False, trace_mode=session.config.trace_mode)

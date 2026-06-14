@@ -441,13 +441,46 @@ def score_reply(case: dict[str, Any], reply: str, turn: dict[str, Any]) -> dict[
         "process_anchor_labels": list(turn.get("process_anchor_labels", []) or [])[:24],
         "process_anchor_count": int(turn.get("process_anchor_count", 0) or 0),
         "avg_runtime_ms": float((turn.get("performance", {}) or {}).get("avg_runtime_ms", 0.0) or 0.0),
+        "turn_id": turn.get("turn_id"),
     }
+
+
+def _feedback_window_from_trace(trace: dict[str, Any]) -> dict[str, Any]:
+    action_trace = dict((trace or {}).get("action", {}) or {})
+    selected_actions = [
+        dict(row)
+        for row in list(action_trace.get("selected_actions", []) or [])[:6]
+        if isinstance(row, dict)
+    ]
+    causal_window = dict(action_trace.get("causal_window", {}) or {})
+    text_events = list(((trace.get("text_output", {}) or {}).get("recent_events", [])) or [])
+    event_types = [str((event or {}).get("event_type", "") or "") for event in text_events if isinstance(event, dict)]
+    action_ids = [str(row.get("action_id", "") or "") for row in selected_actions]
+    return {
+        "schema_id": "fresh300_feedback_window/v1",
+        "tick_index": int(trace.get("tick_index", -1) or -1),
+        "selected_actions": selected_actions,
+        "causal_window": causal_window,
+        "action_ids": action_ids,
+        "text_event_types": event_types,
+        "visible_text": str(((trace.get("text_output", {}) or {}).get("visible_text", "")) or ""),
+        "commit_text": _commit_from_trace(trace),
+    }
+
+
+def _is_useful_feedback_window(window: dict[str, Any]) -> bool:
+    action_ids = {str(action_id or "") for action_id in list(window.get("action_ids", []) or [])}
+    event_types = {str(event_type or "") for event_type in list(window.get("text_event_types", []) or [])}
+    text_actions = {"action::text_insert", "action::text_replace", "action::text_delete", "action::text_commit"}
+    text_events = {"insert", "replace", "delete", "commit"}
+    return bool(action_ids.intersection(text_actions) or event_types.intersection(text_events))
 
 
 def run_turn_fast(app: FreeDialogueLabApp, session: Any, text: str, *, config: LabConfig) -> dict[str, Any]:
     with app._lock:
         session, job = app._prepare_turn_locked({"session_id": session.session_id, "text": text, "config_overrides": asdict(config)})
     frames: list[dict[str, Any]] = []
+    feedback_windows: list[dict[str, Any]] = []
     commit_text = ""
     started = time.perf_counter()
     frame_start_index = len(session.frames)
@@ -460,6 +493,9 @@ def run_turn_fast(app: FreeDialogueLabApp, session: Any, text: str, *, config: L
         config=job["config"],
     ):
         frames.append(frame)
+        feedback_window = _feedback_window_from_trace(trace)
+        if _is_useful_feedback_window(feedback_window):
+            feedback_windows.append(feedback_window)
         if event_commit and not commit_text:
             commit_text = event_commit
         with app._lock:
@@ -516,6 +552,7 @@ def run_turn_fast(app: FreeDialogueLabApp, session: Any, text: str, *, config: L
             "commit_text": commit_text,
             "process_anchor_labels": process_anchor_labels[:32],
             "process_anchor_count": int(process_anchor_count),
+            "feedback_windows": feedback_windows[-16:],
             "config": asdict(job["config"]),
             "performance": _turn_performance_summary(frames, total_ms=(time.perf_counter() - started) * 1000.0, audit_reconstruct_ms=0.0),
             "boundary": app._boundary_flags(),
@@ -866,6 +903,184 @@ def demonstrate_categories(
     return turns
 
 
+def _select_feedback_window(turn: dict[str, Any]) -> dict[str, Any]:
+    windows = [dict(row) for row in list(turn.get("feedback_windows", []) or []) if isinstance(row, dict)]
+    if not windows:
+        return {}
+    for predicate in (
+        lambda row: "commit" in set(row.get("text_event_types", []) or []) or "action::text_commit" in set(row.get("action_ids", []) or []),
+        lambda row: bool(set(row.get("action_ids", []) or []).intersection({"action::text_insert", "action::text_replace", "action::text_delete"})),
+        lambda row: bool(set(row.get("text_event_types", []) or []).intersection({"insert", "replace", "delete"})),
+        lambda row: True,
+    ):
+        for row in reversed(windows):
+            if predicate(row):
+                return row
+    return windows[-1]
+
+
+def _contextual_demo_target(case: dict[str, Any], result: dict[str, Any]) -> str:
+    category = str(case.get("category", "") or result.get("category", "") or "")
+    reply = str(result.get("reply", "") or "").strip()
+    demos = list(CATEGORY_REPLY_DEMOS.get(category, []) or [])
+    if not demos:
+        return ""
+    fragments = expected_fragments(category)
+    ranked: list[tuple[int, int, str]] = []
+    for demo in demos:
+        text = str(demo or "").strip()
+        if not text or text == reply:
+            continue
+        matched = sum(1 for fragment in fragments if fragment and fragment in text)
+        ranked.append((-matched, len(text), text))
+    if not ranked:
+        return demos[0]
+    ranked.sort()
+    return ranked[0][2]
+
+
+def apply_contextual_punishment(
+    app: FreeDialogueLabApp,
+    session: Any,
+    *,
+    case: dict[str, Any],
+    result: dict[str, Any],
+    turn: dict[str, Any],
+    config: LabConfig,
+) -> dict[str, Any]:
+    if session.runtime is None:
+        return {"schema_id": "fresh300_contextual_refinement_feedback/v1", "applied": False, "reason": "runtime_missing"}
+    window = _select_feedback_window(turn)
+    if not window:
+        return {"schema_id": "fresh300_contextual_refinement_feedback/v1", "applied": False, "reason": "feedback_window_missing"}
+    selected_actions = [dict(row) for row in list(window.get("selected_actions", []) or []) if isinstance(row, dict)]
+    causal_window = dict(window.get("causal_window", {}) or {})
+    setattr(
+        session.runtime,
+        "_pending_action_feedback",
+        {
+            "selected_actions": selected_actions,
+            "feedback_context": {},
+            "causal_window": causal_window,
+        },
+    )
+    feedback_trace = session.runtime.queue_external_feedback(
+        reward=0.0,
+        punishment=0.64,
+        correctness=0.0,
+        confidence=1.0,
+        source="fresh300_contextual_refinement",
+        notes=[
+            "teacher_on_contextual_refinement",
+            "punish_wrong_winning_reply_in_this_context",
+            "not_keyword_rule",
+            "not_reply_blacklist",
+            "next_eval_must_use_fresh_bank",
+        ],
+        target_turn_id=str(turn.get("turn_id", "") or ""),
+        target_input_preview=str(case.get("input_text", "") or "")[:120],
+        target_reply_preview=str(result.get("reply", "") or "")[:120],
+        dialogue_category=str(case.get("category", "") or ""),
+        failed_reasons=[str(reason) for reason in list(result.get("reasons", []) or [])[:8]],
+        dominates_internal_prediction=True,
+        feedback_scope="contextual_memory_only",
+        feedback_kind="punish",
+        feedback_repair_intent="context_specific_reply_boundary_refinement",
+    )
+    started = time.perf_counter()
+    trace = session.runtime.process_multimodal_tick("", memory_bootstrap=False, trace_mode=config.trace_mode)
+    runtime_ms = (time.perf_counter() - started) * 1000.0
+    frame = app._build_light_frame(
+        session,
+        trace=trace,
+        turn_id=f"{turn.get('turn_id', '')}-contextual-punish",
+        offset=0,
+        runtime_ms=runtime_ms,
+    )
+    flush_trace = {}
+    persistence_adapter = getattr(getattr(session.runtime, "memory", None), "_persistence", None)
+    flusher = getattr(persistence_adapter, "flush", None)
+    if callable(flusher):
+        flush_trace = dict(flusher() or {})
+    with app._lock:
+        session.frames.append(frame)
+        session.frames = session.frames[-MAX_SESSION_FRAMES:]
+        session.logs.append(
+            _log(
+                "info",
+                "Fresh 失败样本已写入上下文惩罚反馈",
+                turn_id=str(turn.get("turn_id", "") or ""),
+                category=str(case.get("category", "") or ""),
+                reply_preview=str(result.get("reply", "") or "")[:80],
+            )
+        )
+        session.updated_at = time.time()
+        app._save_session(session)
+        app._write_index()
+    return {
+        "schema_id": "fresh300_contextual_refinement_feedback/v1",
+        "applied": True,
+        "case_id": case.get("case_id"),
+        "category": case.get("category"),
+        "target_turn_id": turn.get("turn_id"),
+        "wrong_reply": result.get("reply"),
+        "reasons": list(result.get("reasons", []) or []),
+        "feedback_trace": feedback_trace,
+        "feedback_tick": int(trace.get("tick_index", -1) or -1),
+        "selected_action_ids": [str(row.get("action_id", "") or "") for row in selected_actions],
+        "window_tick": int(window.get("tick_index", -1) or -1),
+        "flush_trace": flush_trace,
+        "policy": "teacher_on_feedback_uses_ap_action_outcome_chain;no_keyword_route;no_reply_blacklist",
+    }
+
+
+def refine_failed_results(
+    app: FreeDialogueLabApp,
+    session: Any,
+    evaluated_rows: list[dict[str, Any]],
+    *,
+    config: LabConfig,
+    passes: int,
+) -> list[dict[str, Any]]:
+    turns: list[dict[str, Any]] = []
+    for pass_index in range(max(0, int(passes))):
+        for row in evaluated_rows:
+            result = dict(row.get("result", {}) or {})
+            if result.get("passed"):
+                continue
+            case = dict(row.get("case", {}) or {})
+            turn = dict(row.get("turn", {}) or {})
+            punishment_turn = apply_contextual_punishment(
+                app,
+                session,
+                case=case,
+                result=result,
+                turn=turn,
+                config=config,
+            )
+            punishment_turn["contextual_refinement_pass"] = pass_index + 1
+            turns.append(punishment_turn)
+            target = _contextual_demo_target(case, result)
+            if target:
+                demo_payload = app.new_session(
+                    f"contextual-refine {case.get('category','')} {case.get('case_id','')} pass {pass_index + 1}"
+                )
+                demo_session = app._sessions[demo_payload["session_id"]]
+                demo_turn = run_teacher_guided_demo(
+                    app,
+                    demo_session,
+                    category=str(case.get("category", "") or ""),
+                    prompt=str(case.get("input_text", "") or ""),
+                    target=target,
+                    config=config,
+                )
+                demo_turn["contextual_refinement_pass"] = pass_index + 1
+                demo_turn["contextual_refinement_target_for_case"] = case.get("case_id")
+                demo_turn["contextual_refinement_wrong_reply"] = result.get("reply")
+                turns.append(demo_turn)
+    return turns
+
+
 def _parse_category_filter(raw: str) -> set[str] | None:
     text = str(raw or "").strip()
     if not text:
@@ -913,6 +1128,7 @@ def run_cycle(
     empty_ticks_after_commit: int,
     lesson_passes: int,
     teacher_demo_passes: int,
+    contextual_refinement_passes: int,
     reset: bool,
 ) -> dict[str, Any]:
     if reset and data_dir.exists():
@@ -955,14 +1171,26 @@ def run_cycle(
         for case in bank:
             seen_hashes.add(str(case["hash"]))
         results: list[dict[str, Any]] = []
+        evaluated_rows: list[dict[str, Any]] = []
         round_started = time.perf_counter()
         for case in bank:
             turn = run_turn_fast(app, session, str(case["input_text"]), config=config)
-            results.append(score_reply(case, str(turn.get("commit_text", "") or ""), turn))
+            result = score_reply(case, str(turn.get("commit_text", "") or ""), turn)
+            results.append(result)
+            evaluated_rows.append({"case": case, "turn": turn, "result": result})
         summary = summarize_results(results)
         failed_categories = {str(row.get("category", "") or "") for row in results if not row.get("passed")}
         remedial_turns: list[dict[str, Any]] = []
         if failed_categories and round_index + 1 < int(rounds):
+            remedial_turns.extend(
+                refine_failed_results(
+                    app,
+                    session,
+                    evaluated_rows,
+                    config=config,
+                    passes=contextual_refinement_passes,
+                )
+            )
             remedial_turns.extend(
                 demonstrate_categories(
                     app,
@@ -974,7 +1202,15 @@ def run_cycle(
                     attempt_limit_per_category=teacher_demo_attempt_limit_per_category,
                 )
             )
-            remedial_turns.extend(teach_categories(app, session, failed_categories, config=config, lesson_passes=1))
+            remedial_turns.extend(
+                teach_categories(
+                    app,
+                    session,
+                    failed_categories,
+                    config=config,
+                    lesson_passes=max(0, int(lesson_passes)),
+                )
+            )
         all_rounds.append(
             {
                 "round_index": round_index + 1,
@@ -985,6 +1221,7 @@ def run_cycle(
                 "failed_categories": sorted(failed_categories),
                 "duration_ms": round((time.perf_counter() - round_started) * 1000.0, 4),
                 "remedial_turn_count_after_round": len(remedial_turns),
+                "contextual_refinement_turn_count_after_round": sum(1 for turn in remedial_turns if str(turn.get("schema_id", "") or "").startswith("fresh300_contextual_refinement") or turn.get("contextual_refinement_target_for_case")),
             }
         )
     _save_seen(seen_path, seen_hashes)
@@ -1002,6 +1239,11 @@ def run_cycle(
         "teacher_demo_categories": sorted(categories_to_teach),
         "teacher_demo_limit_per_category": int(teacher_demo_limit_per_category),
         "teacher_demo_attempt_limit_per_category": int(teacher_demo_attempt_limit_per_category),
+        "contextual_refinement_passes": int(contextual_refinement_passes),
+        "contextual_refinement_turn_count": sum(
+            int(round_payload.get("contextual_refinement_turn_count_after_round", 0) or 0)
+            for round_payload in all_rounds
+        ),
         "seed_memory": seed_memory_trace,
         "rounds": all_rounds,
         "latest_summary": all_rounds[-1]["summary"] if all_rounds else {},
@@ -1019,7 +1261,8 @@ def run_cycle(
             "runtime_process_anchors_category_labels": False,
             "runtime_process_anchors_hard_reply_route": False,
             "failed_teacher_demo_persisted_as_positive_sample": False,
-            "remedial_lessons_reuse_failed_exact_inputs": False,
+            "contextual_refinement_uses_failed_context_teacher_on": bool(int(contextual_refinement_passes) > 0),
+            "remedial_lessons_reuse_failed_exact_inputs": bool(int(contextual_refinement_passes) > 0),
             "fresh_bank_exact_input_reuse": False,
         },
         "stage_loop": {
@@ -1090,12 +1333,14 @@ code{{background:#eef2f7;padding:1px 4px;border-radius:4px}}
 <section class="metric">
 <div><span>最新轮通过</span><b>{int(latest.get('passed',0))}/{int(latest.get('total',0))}</b></div>
 <div><span>通过率</span><b>{float(latest.get('pass_rate',0.0))*100:.1f}%</b></div>
-<div><span>逐字示范 turn</span><b>{int(payload.get('teacher_demo_turn_count',0))}</b></div>
-<div><span>成功示范</span><b>{int(payload.get('teacher_demo_success_count',0))}</b></div>
-<div><span>自然说明 turn</span><b>{int(payload.get('pretest_lesson_turn_count',0))}</b></div>
-<div><span>本地持久化</span><b>{html_escape(str(memory.get('backend','')))}</b></div>
+  <div><span>逐字示范 turn</span><b>{int(payload.get('teacher_demo_turn_count',0))}</b></div>
+  <div><span>成功示范</span><b>{int(payload.get('teacher_demo_success_count',0))}</b></div>
+  <div><span>上下文奖惩细化</span><b>{int(payload.get('contextual_refinement_turn_count',0))}</b></div>
+  <div><span>自然说明 turn</span><b>{int(payload.get('pretest_lesson_turn_count',0))}</b></div>
+  <div><span>本地持久化</span><b>{html_escape(str(memory.get('backend','')))}</b></div>
 </section>
 <section><h2>边界</h2><p>student-side LLM: <code>{boundary.get('student_side_llm')}</code>；答案表: <code>{boundary.get('answer_table_lookup')}</code>；正则答案路由: <code>{boundary.get('regex_answer_route')}</code>；整句宏: <code>{boundary.get('full_sentence_macro')}</code>；隐藏求解器: <code>{boundary.get('hidden_solver')}</code>。</p></section>
+<section><h2>奖惩细化说明</h2><p>失败样本只在 teacher-on 补习阶段用于绑定上下文负反馈和低粒度逐字示范；下一轮验收必须换全新 bank，不把补习过的原题重测当作 Fresh 通过。反馈写入 AP 行动后果链路，不是关键词规则、回复黑名单或整句宏。</p></section>
 <section><h2>类别结果</h2><table><thead><tr><th>类别</th><th>通过</th><th>失败</th></tr></thead><tbody>{category_rows}</tbody></table></section>
 <section><h2>优秀样例</h2><div class="cards">{example_cards or '<p>暂无通过样例。</p>'}</div></section>
 <section><h2>失败样例</h2><div class="cards">{failure_cards or '<p>本轮没有失败样例。</p>'}</div></section>
@@ -1117,6 +1362,7 @@ def main() -> int:
     parser.add_argument("--teacher-demo-categories", type=str, default="")
     parser.add_argument("--teacher-demo-limit-per-category", type=int, default=1)
     parser.add_argument("--teacher-demo-attempt-limit-per-category", type=int, default=1)
+    parser.add_argument("--contextual-refinement-passes", type=int, default=1)
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--seed-memory-db", type=Path, default=DEFAULT_SEED_MEMORY_DB)
     parser.add_argument("--no-seed-memory-db", action="store_true")
@@ -1135,6 +1381,7 @@ def main() -> int:
         empty_ticks_after_commit=max(0, int(args.empty_ticks_after_commit)),
         lesson_passes=max(0, int(args.lesson_passes)),
         teacher_demo_passes=max(0, int(args.teacher_demo_passes)),
+        contextual_refinement_passes=max(0, int(args.contextual_refinement_passes)),
         reset=bool(args.reset),
     )
     print(json.dumps({k: payload[k] for k in ("schema_id", "created_at", "latest_summary", "output_paths", "data_dir") if k in payload}, ensure_ascii=False, indent=2))

@@ -1,14 +1,14 @@
 {
   "schema_id": "apv2_public_repo_staging_manifest/v1",
   "repo_id": "APV2-GL-OpenWorld-Chinese",
-  "generated_at": "2026-06-14T21:23:45",
+  "generated_at": "2026-06-14T22:31:01",
   "file_count": 758,
-  "total_bytes": 35953869,
+  "total_bytes": 35975688,
   "items": [
     {
       "path": ".gitignore",
-      "bytes": 200,
-      "sha256": "a1c810bd54125073354bbcdcfbc4314b761a933b1c9dac5537c9e76b51c144d9"
+      "bytes": 112,
+      "sha256": "0314cc8897c2dc354ce15c644998f1291826fb3360f4b5e53c23053cc5536953"
     },
     {
       "path": "channels/__init__.py",
@@ -132,8 +132,8 @@
     },
     {
       "path": "core/action/planner.py",
-      "bytes": 351788,
-      "sha256": "9025275332d091324bae7c1ec29c3616c2d861788ee44f48d5dc43ff5a254f62"
+      "bytes": 353317,
+      "sha256": "788fb506f0e756ed4b8d8d50b3f6e52047ac103415994f376a498aacc4aca6e9"
     },
     {
       "path": "core/action/registry.py",
@@ -282,13 +282,13 @@
     },
     {
       "path": "docs/Release_APV2_FinalPaper_20260614.md",
-      "bytes": 18143,
-      "sha256": "231eece9535470f234d0454b3623540b007554c55d89f19a9d263da664b6d28e"
+      "bytes": 22660,
+      "sha256": "4d17f571ac1f7191458f81ff6d35a80cd4f0261fd59b1d5fa908cd797d8ac8d4"
     },
     {
       "path": "docs/Release_APV2_NewsArticle_20260614.md",
-      "bytes": 5299,
-      "sha256": "68795e9e790ae9d58e1d37f8d8f76bba77d3dd6ed28997e5c0ceb67deab6d348"
+      "bytes": 6108,
+      "sha256": "ac29d44c0b2929776799e3701859168867e1add077b2586ae235e58589669f11"
     },
     {
       "path": "education/__init__.py",
@@ -1107,8 +1107,8 @@
     },
     {
       "path": "GL_TaskBuilder/dialogue_lab/free_dialogue_fresh300_training.py",
-      "bytes": 57602,
-      "sha256": "bff31dd752dc5f2f2df96c3f7ed1b5d58e19f5c31a998e282c7ba25dac770118"
+      "bytes": 69111,
+      "sha256": "0a235ebc35a3ba296fa7bfaa78bcd1766a08e9854a9d5b217e7588371af08a2b"
     },
     {
       "path": "GL_TaskBuilder/dialogue_lab/integrate_gl_successful_skills.py",
@@ -1142,8 +1142,8 @@
     },
     {
       "path": "GL_TaskBuilder/dialogue_lab/server.py",
-      "bytes": 135008,
-      "sha256": "7f679444a3c0f6f4aae8017f4e8e730401e123fb28aebedbf0032f80b37c1372"
+      "bytes": 135140,
+      "sha256": "fa7ca9e5fd44271dc793867129e6d18df93b0f16e016c99ca399d7bb1f9895a2"
     },
     {
       "path": "GL_TaskBuilder/dialogue_lab/short_term_slot_interoceptor_probe.py",
@@ -3477,8 +3477,8 @@
     },
     {
       "path": "LICENSE",
-      "bytes": 2417,
-      "sha256": "e1db998d75606eff4858a0e0f13994a1906766547e2990bf188fa8a7007b080a"
+      "bytes": 4131,
+      "sha256": "9d266255a9aa3caae27b0ba0b010427d85486a8ad826d367edb69e11f6401e30"
     },
     {
       "path": "memory/__init__.py",
@@ -3637,8 +3637,8 @@
     },
     {
       "path": "NOTICE.md",
-      "bytes": 977,
-      "sha256": "9f2a8107418ed7e16852b98fdb9894c1060c459b4dd91eea8861c170180a94d1"
+      "bytes": 1303,
+      "sha256": "750c30811514a395e33730c9dc8568c86ad1eb9395c2e920c7b763facea8d84d"
     },
     {
       "path": "observatory/__init__.py",
@@ -3667,8 +3667,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1598,
-      "sha256": "c7173b006e200207764b48ddb5599230dc9527a38be5db041d2d869718e3bafb"
+      "bytes": 2969,
+      "sha256": "81cdaa6a9c83708305735979efc84bfadf88a3a4bf172747a886dd7b8a41a9e4"
     },
     {
       "path": "sensors/__init__.py",
