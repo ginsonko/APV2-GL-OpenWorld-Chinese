@@ -1,9 +1,9 @@
 {
   "schema_id": "apv2_public_repo_staging_manifest/v1",
   "repo_id": "APV2-GL-OpenWorld-Chinese",
-  "generated_at": "2026-06-14T23:44:20",
-  "file_count": 759,
-  "total_bytes": 36204082,
+  "generated_at": "2026-06-14T23:56:24",
+  "file_count": 760,
+  "total_bytes": 36207011,
   "items": [
     {
       "path": ".gitignore",
@@ -74,6 +74,11 @@
       "path": "channels/time/channel.py",
       "bytes": 8231,
       "sha256": "3b66461e92531d4188f10eb73bb190cea6dff94299260e91086004a19b2693b4"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 1542,
+      "sha256": "ba3c45535e10da781221a9234a673612b9d4f6ea8f59cad66a211fc5cd0c06ee"
     },
     {
       "path": "config/__init__.py",
@@ -282,13 +287,13 @@
     },
     {
       "path": "docs/Release_APV2_FinalPaper_20260614.md",
-      "bytes": 27243,
-      "sha256": "11abbd6327da907566469e7a28482f490328f081edc681734048864c10e7dc06"
+      "bytes": 28637,
+      "sha256": "f2ff077191b3b9d64e91d82e1827d79232cfc735318341d5bfdee0abf1f72d30"
     },
     {
       "path": "docs/Release_APV2_LongTechnicalReport_20260614.md",
-      "bytes": 212789,
-      "sha256": "262c77354bbfb8566a4cc30a67cc02b10bd1c6549405e3d3074b1d588d4d1cc6"
+      "bytes": 212555,
+      "sha256": "74424bec80b213e36e26a29d15ba967e84bc476bc4243016cc1d7a985b0269d9"
     },
     {
       "path": "docs/Release_APV2_NewsArticle_20260614.md",
@@ -3637,8 +3642,8 @@
     },
     {
       "path": "memory/store/memory_store.py",
-      "bytes": 322421,
-      "sha256": "216ee7cdd797c12222e958a8fb93c27cb15a8037a24a9c2745cb0bb78c558394"
+      "bytes": 322648,
+      "sha256": "5908e1841c4384070762a800cade89509af892e43c222dbd969ac8d51a096e2c"
     },
     {
       "path": "NOTICE.md",
