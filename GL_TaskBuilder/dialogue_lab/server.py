@@ -1003,6 +1003,9 @@ class FreeDialogueLabApp:
                 limit_per_kind=session.config.warm_load_limit_per_kind,
                 learn_relations_from_loaded=True,
             )
+            boundary_marker = getattr(runtime.memory, "mark_successor_boundary", None)
+            if callable(boundary_marker):
+                session.warm_load_trace["post_warm_load_successor_boundary"] = boundary_marker(reason="dialogue_runtime_attach_after_warm_load")
         else:
             attach_report = {
                 "backend": "none",
@@ -1014,6 +1017,9 @@ class FreeDialogueLabApp:
             session.warm_load_trace = {"loaded": 0, "policy": "disabled_by_lab_config"}
         session.warm_load_trace["persistence_attach"] = attach_report
         runtime.process_text_tick("", memory_bootstrap=True, trace_mode="summary")
+        boundary_marker = getattr(runtime.memory, "mark_successor_boundary", None)
+        if callable(boundary_marker):
+            session.warm_load_trace["post_bootstrap_successor_boundary"] = boundary_marker(reason="dialogue_runtime_attach_after_bootstrap_tick")
         flusher = getattr(runtime.memory._persistence, "flush", None)
         if callable(flusher):
             flusher()
